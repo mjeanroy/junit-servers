@@ -65,7 +65,7 @@ public final class Preconditions {
 	/// @return Original iterable.
 	/// @throws NullPointerException If `values` is `null` or contains a `null` value.
 	public static <T> Iterable<T> doesNotContainNull(Iterable<T> values, String name) {
-		notNull(values, "name");
+		notNull(values, name);
 
 		int i = 0;
 

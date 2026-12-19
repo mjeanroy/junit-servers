@@ -57,6 +57,16 @@ class PreconditionsTest {
 	}
 
 	@Test
+	void it_should_throw_exception_if_iterable_is_null() {
+		List<String> inputs = null;
+		String name = "inputs";
+
+		assertThatThrownBy(() -> Preconditions.doesNotContainNull(inputs, name))
+			.isExactlyInstanceOf(NullPointerException.class)
+			.hasMessage("inputs must not be null");
+	}
+
+	@Test
 	void it_should_return_iterable_if_no_value_are_null() {
 		List<String> inputs = asList("1", "2", "3");
 		String name = "inputs";
