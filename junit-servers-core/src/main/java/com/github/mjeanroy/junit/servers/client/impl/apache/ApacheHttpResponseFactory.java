@@ -24,7 +24,6 @@
 
 package com.github.mjeanroy.junit.servers.client.impl.apache;
 
-import com.github.mjeanroy.junit.servers.client.impl.DefaultHttpResponse;
 import org.apache.http.HttpResponse;
 
 /// Factory to produce [com.github.mjeanroy.junit.servers.client.HttpResponse] from [HttpResponse].

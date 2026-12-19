@@ -25,7 +25,6 @@
 package com.github.mjeanroy.junit.servers.client.impl.ning;
 
 import com.github.mjeanroy.junit.servers.client.HttpResponse;
-import com.github.mjeanroy.junit.servers.client.impl.DefaultHttpResponse;
 import com.ning.http.client.Response;
 
 /// Factory that produces [HttpResponse] from (ning) async-http-client [Response] instances.
