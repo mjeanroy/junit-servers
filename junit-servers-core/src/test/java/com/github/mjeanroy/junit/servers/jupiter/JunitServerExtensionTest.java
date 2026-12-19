@@ -42,6 +42,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import static com.github.mjeanroy.junit.servers.client.HttpClientStrategy.NING_ASYNC_HTTP_CLIENT;
 import static com.github.mjeanroy.junit.servers.jupiter.JunitServerExtensionLifecycle.GLOBAL;
 import static com.github.mjeanroy.junit.servers.testing.JupiterExtensionTesting.runTests;
@@ -146,6 +149,24 @@ class JunitServerExtensionTest {
 		runTests(
 			ItShouldInjectAnnotatedFieldBeforeEachTest.class
 		);
+	}
+
+	@Test
+	void it_should_clear_annotated_field_after_each_test() {
+		ItShouldClearAnnotatedFieldAfterEachTest.instances.clear();
+		ItShouldClearAnnotatedFieldAfterEachTest.clients.clear();
+
+		runTests(
+			ItShouldClearAnnotatedFieldAfterEachTest.class
+		);
+
+		assertThat(ItShouldClearAnnotatedFieldAfterEachTest.clients)
+			.hasSize(2)
+			.are(new Condition<>(HttpClient::isDestroyed, "destroyed"));
+
+		assertThat(ItShouldClearAnnotatedFieldAfterEachTest.instances)
+			.hasSize(2)
+			.are(new Condition<>(test -> test.httpClient == null, "cleared"));
 	}
 
 	@Test
@@ -306,6 +327,33 @@ class JunitServerExtensionTest {
 			assertThat(server).isNotNull();
 			assertThat(configuration).isNotNull().isSameAs(server.getConfiguration());
 			assertThat(httpClient).isNotNull();
+		}
+	}
+
+	@SuppressWarnings("JUnitMalformedDeclaration")
+	@ExtendWith(JunitServerExtension.class)
+	static class ItShouldClearAnnotatedFieldAfterEachTest {
+		private static final List<ItShouldClearAnnotatedFieldAfterEachTest> instances = new ArrayList<>();
+		private static final List<HttpClient> clients = new ArrayList<>();
+
+		@TestHttpClient
+		private HttpClient httpClient;
+
+		@Test
+		void test1() {
+			capture();
+		}
+
+		@Test
+		void test2() {
+			capture();
+		}
+
+		private void capture() {
+			assertThat(httpClient).isNotNull();
+			assertThat(httpClient.isDestroyed()).isFalse();
+			instances.add(this);
+			clients.add(httpClient);
 		}
 	}
 

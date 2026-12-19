@@ -257,7 +257,7 @@ public class JunitServerExtension implements BeforeAllCallback, AfterAllCallback
 	@Override
 	public void afterEach(ExtensionContext context) {
 		findContextInStore(context).getAnnotationsHandler().afterEach(
-			context.getRequiredTestClass()
+			context.getRequiredTestInstance()
 		);
 
 		// According to JUnit documentation:
