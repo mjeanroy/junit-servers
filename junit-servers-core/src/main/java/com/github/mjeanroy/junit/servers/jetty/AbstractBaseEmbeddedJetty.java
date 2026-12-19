@@ -273,7 +273,7 @@ public abstract class AbstractBaseEmbeddedJetty<
 	@Override
 	protected final void doStop() {
 		try {
-			log.debug("Stopping embedded jettu");
+			log.debug("Stopping embedded jetty");
 			server.stop();
 
 			log.debug("Clearing jetty webapp context");

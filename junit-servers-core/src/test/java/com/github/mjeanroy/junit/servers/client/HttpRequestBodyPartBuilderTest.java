@@ -177,7 +177,7 @@ class HttpRequestBodyPartBuilderTest {
 
 		assertThatThrownBy(() -> builder.addHeader("Content-Type", "application/json"))
 			.isInstanceOf(IllegalArgumentException.class)
-			.hasMessage("Header 'Content-Type' is forbidden, please specify Content-Type wuth request body");
+			.hasMessage("Header 'Content-Type' is forbidden, please specify Content-Type with request body");
 	}
 
 	@Test

@@ -177,7 +177,7 @@ public abstract class AbstractEmbeddedTomcat<
 				tomcatParentClassLoader = new CompositeClassLoader(parentClassLoader, threadCl);
 			}
 			else {
-				log.debug("Using current thread classload as tomcat parent classloader");
+				log.debug("Using current thread classloader as tomcat parent classloader");
 				tomcatParentClassLoader = threadCl;
 			}
 

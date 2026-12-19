@@ -111,7 +111,7 @@ final class HttpRequestBodyPartBuilder {
 
 		if (Objects.equals(key, "content-type")) {
 			log.error("Attempt to add content-type header: {}", header);
-			throw new IllegalArgumentException(String.format("Header '%s' is forbidden, please specify Content-Type wuth request body", header.getName()));
+			throw new IllegalArgumentException(String.format("Header '%s' is forbidden, please specify Content-Type with request body", header.getName()));
 		}
 
 		if (headers.containsKey(key)) {
