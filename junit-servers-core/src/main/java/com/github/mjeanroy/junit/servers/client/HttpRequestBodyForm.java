@@ -34,7 +34,8 @@ import java.util.Objects;
 
 import static java.util.Collections.unmodifiableList;
 
-/// An implementation of [HttpRequestBody] for form url-encoded request bodies.
+/// An implementation of [HttpRequestBody] for form url-encoded request bodies (the body is
+/// serialized as `name1=value1&name2=value2`, using UTF-8).
 public final class HttpRequestBodyForm implements HttpRequestBody {
 
 	/// Form parameters.
@@ -63,7 +64,7 @@ public final class HttpRequestBodyForm implements HttpRequestBody {
 		return Ios.toUtf8Bytes(rawBody);
 	}
 
-	/// Get [#parameters]
+	/// Get [#parameters] (non-modifiable collection).
 	///
 	/// @return [#parameters]
 	public Collection<HttpParameter> getParameters() {

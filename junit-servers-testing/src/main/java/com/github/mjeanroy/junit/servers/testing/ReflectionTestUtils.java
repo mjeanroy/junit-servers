@@ -29,7 +29,7 @@ import org.apache.commons.lang3.reflect.FieldUtils;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-/// Static field utilities, used for testing only.
+/// Static reflection utilities, used for testing only.
 public final class ReflectionTestUtils {
 
 	// Ensure non instantiation.
@@ -76,8 +76,8 @@ public final class ReflectionTestUtils {
 	/// Get private method on given class.
 	///
 	/// @param klass The class.
-	/// @param name The field name.
-	/// @return The field.
+	/// @param name The method name.
+	/// @return The method.
 	public static Method getPrivateMethod(Class<?> klass, String name) {
 		try {
 			return klass.getDeclaredMethod(name);

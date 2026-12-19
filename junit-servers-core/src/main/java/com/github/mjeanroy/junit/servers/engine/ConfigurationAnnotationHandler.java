@@ -44,10 +44,11 @@ class ConfigurationAnnotationHandler extends AbstractAnnotationHandler {
 	private static final Logger log = LoggerFactory.getLogger(ConfigurationAnnotationHandler.class);
 
 	/// Create new handler.
+	///
 	/// @param configuration Server configuration.
 	/// @param <CONFIGURATION> Type of configuration instance.
 	/// @return Handler.
-	/// @throws NullPointerException if configuration is null.
+	/// @throws NullPointerException If `configuration` is `null`.
 	static <CONFIGURATION extends AbstractConfiguration> AnnotationHandler newConfigurationAnnotationHandler(CONFIGURATION configuration) {
 		return new ConfigurationAnnotationHandler(notNull(configuration, "configuration"));
 	}

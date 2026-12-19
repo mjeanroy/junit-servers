@@ -33,14 +33,14 @@ import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notBl
 /// Static cookie utilities.
 public final class Cookies {
 
-	/// The cookie separator used when multiple cookies needs to be sent to a server
+	/// The cookie separator used when multiple cookies need to be sent to a server
 	/// in an HTTP request.
 	private static final String SEPARATOR = "; ";
 
 	/// The character separating the name and the value of a cookie.
 	private static final String NAME_VALUE_SEPARATOR = "=";
 
-	/// The character separating cookies fields in the `Set-Cookie` header.
+	/// The character separating cookie fields in the `Set-Cookie` header.
 	private static final String FIELD_SEPARATOR = ";";
 
 	// Ensure non instantiation.
@@ -49,18 +49,16 @@ public final class Cookies {
 
 	/// Create cookie with a name and a value, all other parameters will
 	/// use the default values:
-	/// - The webapp path is initialized with `"src/main/webapp"`
-	/// - The path is initialized with `"/"`
-	/// - The port is initialized with zero.
+	/// - The domain is `null`.
+	/// - The path is `null`.
 	/// - The cookie is not secured.
-	/// - The cookie is not http-only.
+	/// - The cookie is not HTTP-only.
+	/// - The cookie expires value is `null`.
 	/// - The cookie max-age is `null`.
 	///
 	/// @param name Cookie name.
 	/// @param value Cookie value.
 	/// @return Cookie.
-	/// @throws NullPointerException if name or value is null.
-	/// @throws IllegalArgumentException if name is empty or blank.
 	public static Cookie cookie(String name, String value) {
 		return new Cookie.Builder(name, value).build();
 	}
@@ -74,10 +72,8 @@ public final class Cookies {
 	/// @param expires Cookie expires value.
 	/// @param maxAge Cookie max age value.
 	/// @param secure Secure flag.
-	/// @param httpOnly Http flag.
+	/// @param httpOnly HTTP-only flag.
 	/// @return Cookie.
-	/// @throws NullPointerException if name or value is null.
-	/// @throws IllegalArgumentException if name is empty or blank.
 	public static Cookie cookie(String name, String value, String domain, String path, Long expires, Long maxAge, boolean secure, boolean httpOnly) {
 		Cookie.Builder builder = new Cookie.Builder(name, value)
 			.domain(domain)
@@ -98,7 +94,7 @@ public final class Cookies {
 
 
 	/// Create a secured cookie, it means that cookie will have
-	/// secure flag and http only flag set to true.
+	/// secure flag and HTTP-only flag set to `true`.
 	///
 	/// @param name Cookie name.
 	/// @param value Cookie value.
@@ -107,31 +103,30 @@ public final class Cookies {
 	/// @param expires Cookie expires value.
 	/// @param maxAge Cookie max age.
 	/// @return Cookie.
-	/// @throws NullPointerException if name or value is null.
-	/// @throws IllegalArgumentException if name is empty or blank.
 	public static Cookie secureCookie(String name, String value, String domain, String path, Long expires, Long maxAge) {
 		return Cookies.cookie(name, value, domain, path, expires, maxAge, true, true);
 	}
 
 	/// Create a session cookie, it means that cookie will have
-	/// secure flag and http only flag set to true and expires / max age values
-	/// are set to zero.
+	/// secure flag and HTTP-only flag set to `true`, expires value set to `-1` and
+	/// max age value set to zero.
 	///
 	/// @param name Cookie name.
 	/// @param value Cookie value.
 	/// @param domain Cookie domain.
 	/// @param path Cookie path.
 	/// @return Cookie.
-	/// @throws NullPointerException if name or value is null.
-	/// @throws IllegalArgumentException if name is empty or blank.
 	public static Cookie sessionCookie(String name, String value, String domain, String path) {
 		return Cookies.cookie(name, value, domain, path, -1L, 0L, true, true);
 	}
 
-	/// Create a cookie from header value.
+	/// Create a cookie from a `Set-Cookie` header value, such as:
+	/// `name=value; Domain=foo.com; Path=/; Max-Age=3600; Secure; HttpOnly`.
 	///
 	/// @param rawValue Header value.
 	/// @return Cookie.
+	/// @throws NullPointerException If `rawValue` is `null`.
+	/// @throws IllegalArgumentException If `rawValue` is blank, or does not contain a valid name and value.
 	public static Cookie read(String rawValue) {
 		notBlank(rawValue, "Cookie value");
 
@@ -189,7 +184,8 @@ public final class Cookies {
 	}
 
 	/// Serialize cookies as a string that is ready to be sent to a server over an HTTP
-	/// request (a.k.a value of `Cookie` header).
+	/// request (i.e. value of `Cookie` header): only name and value of each cookie are serialized,
+	/// such as: `name1=value1; name2=value2`.
 	///
 	/// @param cookies Cookies to serialize.
 	/// @return The final value.

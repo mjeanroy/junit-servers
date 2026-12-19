@@ -28,11 +28,11 @@ import com.github.mjeanroy.junit.servers.annotations.TestServer;
 import com.github.mjeanroy.junit.servers.tomcat8.EmbeddedTomcat;
 import org.junit.runner.RunWith;
 
-/// Simple abstraction that define a server rule using tomcat as embedded server.
+/// Simple abstract test class, run with [TomcatServerJunit4Runner], using tomcat as embedded server.
 @RunWith(TomcatServerJunit4Runner.class)
 public abstract class AbstractTomcatJunit4Test {
 
-	/// The started embedded server.
+	/// The started embedded server (injected before each test).
 	@TestServer
 	public static EmbeddedTomcat server;
 

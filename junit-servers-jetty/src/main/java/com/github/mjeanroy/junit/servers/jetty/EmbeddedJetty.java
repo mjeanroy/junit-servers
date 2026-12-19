@@ -47,6 +47,7 @@ public class EmbeddedJetty extends AbstractEmbeddedJetty<EmbeddedJettyConfigurat
 	/// Build embedded jetty server.
 	///
 	/// @param configuration Server configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	public EmbeddedJetty(EmbeddedJettyConfiguration configuration) {
 		super(configuration);
 		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJetty.class);

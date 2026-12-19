@@ -47,6 +47,7 @@ public class CompositeClassLoader extends ClassLoader {
 	///
 	/// @param parent Parent classloader.
 	/// @param fallback Fallback classloader.
+	/// @throws NullPointerException If `fallback` is `null`.
 	public CompositeClassLoader(ClassLoader parent, ClassLoader fallback) {
 		super(parent);
 		this.fallback = notNull(fallback, "Fallback classloader");

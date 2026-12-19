@@ -32,10 +32,10 @@ import java.lang.reflect.Parameter;
 import java.util.List;
 import java.util.Optional;
 
-/// A fake [ParameterContext] implementation using a map as internal implementation.
+/// A fake [ParameterContext] implementation wrapping a given [Parameter].
 public class FakeJunitParameterContext implements ParameterContext {
 
-	/// The internal map implementation.
+	/// The wrapped parameter.
 	private final Parameter parameter;
 
 	/// Create fake JUnit [ParameterContext] from given parameter.

@@ -36,26 +36,27 @@ import java.util.Iterator;
 import java.util.ServiceLoader;
 
 /// Available strategies that can be used to build
-/// appropriate implementation of http client.
+/// appropriate implementation of HTTP client.
 ///
 /// Currently, following strategies are available:
 /// - [HttpClientStrategy#ASYNC_HTTP_CLIENT]: use the [async-http-client](https://github.com/AsyncHttpClient/async-http-client) library.
-/// - [HttpClientStrategy#OK_HTTP3]: use [OkHttp](http://square.github.io/okhttp) library.
-/// - [HttpClientStrategy#NING_ASYNC_HTTP_CLIENT]: use [async-http-client from ning](https://github.com/ning/async-http-client) library.
-/// - [HttpClientStrategy#APACHE_HTTP_CLIENT]: use [apache http-client](https://hc.apache.org/) library.
+/// - [HttpClientStrategy#OK_HTTP3]: use the [OkHttp](https://square.github.io/okhttp) library.
+/// - [HttpClientStrategy#NING_ASYNC_HTTP_CLIENT]: use the [async-http-client from ning](https://github.com/ning/async-http-client) library.
+/// - [HttpClientStrategy#APACHE_HTTP_CLIENT]: use the [apache http-client](https://hc.apache.org/) library.
 /// - [HttpClientStrategy#AUTO]: use classpath detection and choose the best available strategy (see below).
 ///
 /// **How the "best" strategy is selected:**
 ///
-/// Classpath detection is implemented in this order:
+/// First, if a custom [HttpClientProvider] is registered (using the standard SPI), it is used.
+///
+/// Otherwise, classpath detection is implemented in this order:
 /// 1. If OkHttp library is detected, this strategy is automatically selected.
-/// 2. If async-http-client is detected, this strategy is automatically (note that this strategy will be skipped
-///    with a jdk &lt; 8, since this library requires Java 8).
+/// 2. If async-http-client is detected, this strategy is automatically selected.
 /// 3. Third test is ning-async-http-client, and it will be selected if library is detected.
 /// 4. Finally, apache httpcomponent will be selected if available.
-/// 5. If none of these libraries are available, an exception will be thrown.
+/// 5. If none of these libraries are available, an [UnsupportedOperationException] will be thrown.
 public enum HttpClientStrategy {
-	/// Build http client using [OkHttp](http://square.github.io/okhttp/) library.
+	/// Build HTTP client using [OkHttp](https://square.github.io/okhttp/) library.
 	OK_HTTP3("OkHttp") {
 		@Override
 		public boolean support() {
@@ -73,9 +74,7 @@ public enum HttpClientStrategy {
 		}
 	},
 
-	/// Build http client using [AsyncHttpClient](https://github.com/AsyncHttpClient/async-http-client) library.
-	///
-	/// **This strategy requires Java 8.**
+	/// Build HTTP client using [AsyncHttpClient](https://github.com/AsyncHttpClient/async-http-client) library.
 	ASYNC_HTTP_CLIENT("AsyncHttpClient") {
 		@Override
 		public boolean support() {
@@ -93,7 +92,7 @@ public enum HttpClientStrategy {
 		}
 	},
 
-	/// Build http client using [(Ning) AsyncHttpClient](https://github.com/ning/async-http-client) library.
+	/// Build HTTP client using [(Ning) AsyncHttpClient](https://github.com/ning/async-http-client) library.
 	NING_ASYNC_HTTP_CLIENT("(Ning) AsyncHttpClient") {
 		@Override
 		public boolean support() {
@@ -111,7 +110,7 @@ public enum HttpClientStrategy {
 		}
 	},
 
-	/// Build http client using [ApacheHttpClient](https://hc.apache.org/) library.
+	/// Build HTTP client using [ApacheHttpClient](https://hc.apache.org/) library.
 	APACHE_HTTP_CLIENT("Apache HttpComponent") {
 		@Override
 		public boolean support() {
@@ -130,7 +129,8 @@ public enum HttpClientStrategy {
 	},
 
 	/// Detect class available on classpath and use appropriate strategy to
-	/// build http client client implementation:
+	/// build HTTP client implementation (note that a custom [HttpClientProvider], registered
+	/// using the standard SPI, is always used first):
 	/// 1. Try [HttpClientStrategy#OK_HTTP3].
 	/// 2. Try [HttpClientStrategy#ASYNC_HTTP_CLIENT].
 	/// 3. Try [HttpClientStrategy#NING_ASYNC_HTTP_CLIENT].
@@ -188,9 +188,9 @@ public enum HttpClientStrategy {
 		}
 	};
 
-	/// Look into [HttpClientProvider] available using the standard Service Provider Interface.
+	/// Look for [HttpClientProvider] available using the standard Service Provider Interface.
 	///
-	/// @return Custom [HttpClientProvider], `null` if no one exists.
+	/// @return The first custom [HttpClientProvider] found, `null` if none exists.
 	private static HttpClientProvider findProviders() {
 		ServiceLoader<HttpClientProvider> providers = ServiceLoader.load(HttpClientProvider.class);
 		Iterator<HttpClientProvider> it = providers.iterator();
@@ -202,9 +202,8 @@ public enum HttpClientStrategy {
 
 	/// A flag that can be used to know if async-http-client is available.
 	///
-	/// The following conditions must be met:
-	/// - The runtime must be executed on, at least, **Java 8**.
-	/// - The async-http-client library must be available on the classpath.
+	/// For now, the only condition is that the async-http-client library is available
+	/// on the classpath.
 	///
 	/// @see HttpClientStrategy#ASYNC_HTTP_CLIENT_CLASS
 	private static final boolean SUPPORT_ASYNC_HTTP_CLIENT = Classes.isPresent(ASYNC_HTTP_CLIENT_CLASS);
@@ -252,21 +251,21 @@ public enum HttpClientStrategy {
 		this.library = library;
 	}
 
-	/// Return the http client implementation.
+	/// Create a new HTTP client, using the default configuration.
 	///
 	/// @param server Embedded server.
-	/// @return Http client.
+	/// @return HTTP client.
 	/// @throws UnsupportedOperationException If the runtime environment does not allow the strategy (such as: the library has not been imported).
 	public HttpClient build(EmbeddedServer<? extends AbstractConfiguration> server) {
 		checkSupport();
 		return instantiate(server);
 	}
 
-	/// Return the http client implementation.
+	/// Create a new HTTP client, using given configuration.
 	///
 	/// @param configuration HTTP Client configuration.
 	/// @param server Embedded server.
-	/// @return Http client.
+	/// @return HTTP client.
 	/// @throws UnsupportedOperationException If the runtime environment does not allow the strategy (such as: the library has not been imported).
 	public HttpClient build(HttpClientConfiguration configuration, EmbeddedServer<? extends AbstractConfiguration> server) {
 		checkSupport();
@@ -289,16 +288,16 @@ public enum HttpClientStrategy {
 	/// @return `true` if the strategy can be instantiated, `false` otherwise.
 	public abstract boolean support();
 
-	/// Instantiate strategy.
+	/// Create a new HTTP client, using the default configuration.
 	///
 	/// @param server The target server.
-	/// @return The new http client instance.
+	/// @return The new HTTP client instance.
 	abstract HttpClient instantiate(EmbeddedServer<? extends AbstractConfiguration> server);
 
-	/// Instantiate strategy with custom configuration.
+	/// Create a new HTTP client with custom configuration.
 	///
 	/// @param configuration HTTP Client configuration.
 	/// @param server The target server.
-	/// @return The new http client instance.
+	/// @return The new HTTP client instance.
 	abstract HttpClient instantiate(HttpClientConfiguration configuration, EmbeddedServer<? extends AbstractConfiguration> server);
 }

@@ -38,6 +38,8 @@ import static java.util.Collections.unmodifiableList;
 import static java.util.Collections.unmodifiableMap;
 
 /// HTTP Client configuration that can be used to configure instances of [HttpClient].
+///
+/// This class is immutable, use [Builder] to create new instances.
 public final class HttpClientConfiguration {
 
 	/// Default value for [HttpClientConfiguration#followRedirect].
@@ -54,13 +56,13 @@ public final class HttpClientConfiguration {
 		return DEFAULT_CONFIGURATION;
 	}
 
-	/// Set of default headers that will be added for each HTTP requests.
+	/// Set of default headers that will be added to each HTTP request.
 	private final Map<String, HttpHeader> defaultHeaders;
 
-	/// List of cookies that will be added for each HTTP requests.
+	/// List of cookies that will be added to each HTTP request.
 	private final List<Cookie> defaultCookies;
 
-	/// Flag that can enable/disable automatic redirection handling.
+	/// Flag that can enable/disable automatic redirection handling (enabled by default).
 	private final boolean followRedirect;
 
 	// Private constructor: use the builder instead.
@@ -95,7 +97,7 @@ public final class HttpClientConfiguration {
 		return followRedirect;
 	}
 
-	/// Get builder from given instance.
+	/// Create a new builder initialized with the values of this configuration.
 	///
 	/// @return The builder.
 	public Builder builder() {
@@ -138,10 +140,10 @@ public final class HttpClientConfiguration {
 		/// @see HttpClientConfiguration#DEFAULT_FOLLOW_REDIRECT
 		private boolean followRedirect;
 
-		/// The set of default headers that will be added for each HTTP request.
+		/// The set of default headers that will be added to each HTTP request.
 		private final Map<String, HttpHeader> defaultHeaders;
 
-		/// The list of cookies that will be added for each HTTP request.
+		/// The list of cookies that will be added to each HTTP request.
 		private final List<Cookie> defaultCookies;
 
 		/// Create builder with default values.
@@ -153,7 +155,7 @@ public final class HttpClientConfiguration {
 			this.defaultCookies = new ArrayList<>();
 		}
 
-		/// Add new default header: if a header with the same name as already been added, it
+		/// Add new default header: if a header with the same name has already been added, it
 		/// will be overwritten with this new header.
 		///
 		/// @param header The header.
@@ -165,7 +167,7 @@ public final class HttpClientConfiguration {
 			return this;
 		}
 
-		/// Add new default header: if a header with the same name as already been added, it
+		/// Add new default header: if a header with the same name has already been added, it
 		/// will be overwritten with this new header.
 		///
 		/// @param name Header name.
@@ -195,7 +197,6 @@ public final class HttpClientConfiguration {
 		/// @param name Cookie name.
 		/// @param value Cookie value.
 		/// @return The builder (for chaining).
-		/// @throws NullPointerException If `name` or `value` are `null`.
 		/// @see Cookies#cookie(String, String)
 		/// @see #addDefaultCookie(Cookie)
 		public Builder addDefaultCookie(String name, String value) {
@@ -211,7 +212,7 @@ public final class HttpClientConfiguration {
 			return this;
 		}
 
-		/// Add all default headers.
+		/// Add all default headers: headers with the same name as an already added header will overwrite it.
 		///
 		/// @param defaultHeaders Default headers to add.
 		/// @return The builder (for chaining).
@@ -239,9 +240,9 @@ public final class HttpClientConfiguration {
 			return this;
 		}
 
-		/// Update [#followRedirect]
+		/// Update [#followRedirect].
 		///
-		/// @param followRedirect New [#followRedirect]
+		/// @param followRedirect New [#followRedirect] value.
 		/// @return The builder (for chaining).
 		public Builder followRedirect(boolean followRedirect) {
 			this.followRedirect = followRedirect;

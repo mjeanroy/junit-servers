@@ -32,7 +32,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/// An annotation to capture `System.out` stream during test, and allow to retrieve what
+/// An annotation to capture `System.out` stream during test, and to retrieve what
 /// has been printed by injecting [CaptureSystemOut] into tests.
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)

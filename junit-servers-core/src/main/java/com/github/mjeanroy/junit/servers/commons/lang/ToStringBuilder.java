@@ -27,7 +27,7 @@ package com.github.mjeanroy.junit.servers.commons.lang;
 import java.nio.file.Path;
 import java.util.Map;
 
-/// Static utility to create easily toString implementation.
+/// Utility to easily create `toString` implementations.
 ///
 /// **Internal API**: these methods are part of the internal API and may be removed, have their signature change,
 /// or have their access level decreased from public to protected, package, or private in future versions without notice.
@@ -65,7 +65,7 @@ public final class ToStringBuilder {
 
 	/// Create initial builder.
 	///
-	/// @param klass The class name.
+	/// @param klass The class (its simple name will be used in the output).
 	/// @return The builder.
 	public static ToStringBuilder create(Class<?> klass) {
 		return new ToStringBuilder(klass.getSimpleName());
@@ -138,7 +138,7 @@ public final class ToStringBuilder {
 		return appendValue(name, value);
 	}
 
-	/// Append new boolean value.
+	/// Append new iterable value.
 	///
 	/// @param name The name of the field.
 	/// @param values The collection of values.
@@ -169,8 +169,8 @@ public final class ToStringBuilder {
 		return appendFormattedValue(name, formatValue(path));
 	}
 
-	/// Format value (i.e wrapped string with double quote for example), and append
-	/// the field the final output.
+	/// Format value (e.g. wrap string with double quotes), and append
+	/// the field to the final output.
 	///
 	/// @param name Field name.
 	/// @param value The value.
@@ -180,6 +180,7 @@ public final class ToStringBuilder {
 	}
 
 	/// Append formatted value to the final output.
+	///
 	/// @param name Field name.
 	/// @param value Field value.
 	/// @return The current builder.
@@ -201,11 +202,11 @@ public final class ToStringBuilder {
 	}
 
 	/// Format value:
-	/// - Returns `null` if `value` is null.
-	/// - Wrapped value inside double quote if it is a string value.
+	/// - Returns `null` if `value` is `null`.
+	/// - Returns value wrapped inside double quotes if it is a string value.
 	/// - Returns the result of `toString` function otherwise.
 	///
-	/// @param value The value to raw.
+	/// @param value The value to format.
 	/// @return The formatted value.
 	private static String formatValue(Object value) {
 		if (value == null) {

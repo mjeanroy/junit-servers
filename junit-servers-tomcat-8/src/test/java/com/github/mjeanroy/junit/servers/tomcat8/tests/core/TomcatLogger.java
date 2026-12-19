@@ -30,8 +30,8 @@ import org.slf4j.LoggerFactory;
 
 import java.util.Objects;
 
-/// An implementation of Java Util Logging for Tomcat, delegating all call to
-/// a slf4j logger.
+/// An implementation of the Tomcat JULI [Log] interface, delegating all calls to
+/// an SLF4J logger.
 ///
 /// Note that this class will automatically be loaded by tomcat using the Service Provider
 /// Interface.
@@ -40,12 +40,12 @@ public class TomcatLogger implements Log {
 	/// The internal SLF4J Logger.
 	private final Logger logger;
 
-	// this constructor is important, otherwise the ServiceLoader cannot start
+	// This constructor is important, otherwise the ServiceLoader cannot instantiate this class.
 	public TomcatLogger() {
 		logger = LoggerFactory.getLogger(TomcatLogger.class);
 	}
 
-	// this constructor is needed by the LogFactory implementation
+	// This constructor is needed by the LogFactory implementation.
 	public TomcatLogger(String name) {
 		logger = LoggerFactory.getLogger(name);
 	}

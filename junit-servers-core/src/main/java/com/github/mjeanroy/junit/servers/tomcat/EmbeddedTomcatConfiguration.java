@@ -27,7 +27,7 @@ package com.github.mjeanroy.junit.servers.tomcat;
 /// Tomcat configuration settings.
 public class EmbeddedTomcatConfiguration extends AbstractEmbeddedTomcatConfiguration {
 
-	/// Get configuration builder.
+	/// Create a new configuration builder.
 	///
 	/// @return Builder.
 	public static Builder builder() {

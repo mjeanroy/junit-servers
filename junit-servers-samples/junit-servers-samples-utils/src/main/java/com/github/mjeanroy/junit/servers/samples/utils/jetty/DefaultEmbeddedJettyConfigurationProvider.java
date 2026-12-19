@@ -29,6 +29,9 @@ import com.github.mjeanroy.junit.servers.jetty.EmbeddedJettyConfigurationProvide
 
 import static com.github.mjeanroy.junit.servers.samples.utils.jetty.JettyTestUtils.createJettyConfiguration;
 
+/// Configuration provider creating the default embedded Jetty configuration used in samples.
+///
+/// @see JettyTestUtils#createJettyConfiguration()
 public class DefaultEmbeddedJettyConfigurationProvider implements EmbeddedJettyConfigurationProvider {
 
 	@Override

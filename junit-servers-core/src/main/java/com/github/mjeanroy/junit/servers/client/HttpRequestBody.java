@@ -34,7 +34,7 @@ public interface HttpRequestBody {
 	/// @return The content type.
 	String getContentType();
 
-	/// The request body.
+	/// The request body, as an array of bytes.
 	///
 	/// @return Request body.
 	/// @throws IOException If an error occurs while reading request body.

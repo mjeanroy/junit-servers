@@ -56,24 +56,24 @@ public abstract class AbstractConfiguration {
 	/// The default port: zero means that a random port will be assigned.
 	static final int DEFAULT_PORT = 0;
 
-	/// Server Path.
-	/// This path is "/" by default, but it can be customized (and path
-	/// suffix will have to be used to query application url).
+	/// Server path (i.e. the context path).
+	/// This path is "/" by default, but it can be customized (in which case, the path
+	/// will have to be used as a prefix to query the application).
 	private final String path;
 
 	/// Webapp Path.
 	///
-	/// By default, the path follow maven convention and is
+	/// By default, the path follows the Maven convention and is
 	/// set to "src/main/webapp".
 	///
-	/// Path should be customized if project do not follow maven
-	/// convention or webapp path must be set to maven sub-module.
+	/// Path should be customized if the project does not follow the Maven
+	/// convention or if the webapp is located in a Maven sub-module.
 	private final String webapp;
 
 	/// Server port, default is to use a random port.
 	///
-	/// Use this configuration port to define a specific port, otherwise
-	/// use a random port to be sure application start on an
+	/// Use this configuration to define a specific port, otherwise
+	/// a random port is used, to be sure that the application starts on an
 	/// available port.
 	private final int port;
 
@@ -82,36 +82,37 @@ public abstract class AbstractConfiguration {
 	/// The path will be added to application classpath
 	/// before server is started.
 	///
-	/// This additional classpath entry is useful to start
-	/// application configured with java configuration instead
-	/// of "classic" web.xml file.
+	/// This additional classpath entry is useful to start an
+	/// application configured with Java configuration instead
+	/// of a "classic" web.xml file.
 	private final String classpath;
 
-	/// Additional parent (classloader) classpath.
+	/// Additional classloader used to load the application classes (may be `null`).
 	///
-	/// The path will be added to application parent classloader classpath
-	/// before server is started.
+	/// When set, classes and resources are first looked up in this classloader, then in the current
+	/// thread context classloader.
 	private final ClassLoader parentClassLoader;
 
-	/// Map of environment properties to set before server start.
+	/// Map of system properties to set before server starts.
 	///
 	/// These properties could also be set / unset using
-	/// a custom hooks but since it is a common tasks, this is
+	/// custom hooks but since it is a common task, this is
 	/// supported under the hood.
 	///
-	/// Note that custom properties will be set before embedded server
-	/// is started and removed after server is stopped.
+	/// Note that these properties will be set (using [System#setProperty(String, String)]) before the
+	/// embedded server is started, and restored to their previous values (or cleared if they were not set)
+	/// after the server is stopped.
 	private final Map<String, String> envProperties;
 
 	/// Execution hooks.
 	///
 	/// These hooks will be executed during server start and stop
-	/// phases.
+	/// phases, in the order they were added.
 	///
-	/// Be careful that these hooks should be thread safe.
+	/// Be careful: these hooks should be thread safe.
 	private final List<Hook> hooks;
 
-	/// The path to the custom descriptor file (a.k.a web.xml).
+	/// The path to the custom descriptor file (a.k.a. web.xml), may be `null`.
 	private final String overrideDescriptor;
 
 	/// Initialize configuration with default values.
@@ -136,6 +137,8 @@ public abstract class AbstractConfiguration {
 	/// @param hooks New [#hooks] value.
 	/// @param parentClassLoader New [#parentClassLoader] value.
 	/// @param overrideDescriptor New [#overrideDescriptor] value.
+	/// @throws NullPointerException If `classpath`, `path` or `webapp` is `null`.
+	/// @throws IllegalArgumentException If `port` is strictly lower than zero.
 	protected AbstractConfiguration(
 		String classpath,
 		String path,
@@ -177,7 +180,7 @@ public abstract class AbstractConfiguration {
 		return classpath;
 	}
 
-	/// Get [#parentClassLoader], as a non-modifiable collection.
+	/// Get [#parentClassLoader].
 	///
 	/// @return Returns [#parentClassLoader]
 	public ClassLoader getParentClassLoader() {

@@ -24,7 +24,7 @@
 
 package com.github.mjeanroy.junit.servers.exceptions;
 
-/// Exception thrown when embedded server fail.
+/// Exception thrown when embedded server fails.
 abstract class AbstractEmbeddedServerException extends AbstractException {
 
 	/// Wrap existing exception.

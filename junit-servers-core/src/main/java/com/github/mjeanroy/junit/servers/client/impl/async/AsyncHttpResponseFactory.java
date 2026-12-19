@@ -27,7 +27,7 @@ package com.github.mjeanroy.junit.servers.client.impl.async;
 import com.github.mjeanroy.junit.servers.client.HttpResponse;
 import org.asynchttpclient.Response;
 
-/// Factory that produce [HttpResponse] from [Response] instances.
+/// Factory that produces [HttpResponse] from [Response] instances.
 ///
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#ASYNC_HTTP_CLIENT
 final class AsyncHttpResponseFactory {
@@ -36,10 +36,10 @@ final class AsyncHttpResponseFactory {
 	private AsyncHttpResponseFactory() {
 	}
 
-	/// Create the final [HttpResponse] instance.
+	/// Create the final [AsyncHttpResponse] instance.
 	///
 	/// @param response The AsyncHttpClient response.
-	/// @param duration The request duration.
+	/// @param duration The request duration (in nanoseconds).
 	/// @return The HTTP response.
 	static HttpResponse of(Response response, long duration) {
 		return new AsyncHttpResponse(response, duration);

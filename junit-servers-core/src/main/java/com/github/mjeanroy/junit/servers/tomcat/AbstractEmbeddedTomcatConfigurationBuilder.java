@@ -33,6 +33,10 @@ import static com.github.mjeanroy.junit.servers.tomcat.AbstractEmbeddedTomcatCon
 import static com.github.mjeanroy.junit.servers.tomcat.AbstractEmbeddedTomcatConfiguration.DEFAULT_FORCE_META_INF;
 import static com.github.mjeanroy.junit.servers.tomcat.AbstractEmbeddedTomcatConfiguration.DEFAULT_KEEP_BASE_DIR;
 
+/// Builder for Tomcat configuration settings.
+///
+/// @param <SELF> Type of extended builder.
+/// @param <CONFIG> Type of configuration implementation.
 abstract class AbstractEmbeddedTomcatConfigurationBuilder<
 	SELF extends AbstractConfigurationBuilder<SELF, CONFIG>,
 	CONFIG extends AbstractEmbeddedTomcatConfiguration
@@ -53,17 +57,22 @@ abstract class AbstractEmbeddedTomcatConfigurationBuilder<
 	/// @see AbstractEmbeddedTomcatConfiguration#DEFAULT_KEEP_BASE_DIR
 	private boolean keepBaseDir = DEFAULT_KEEP_BASE_DIR;
 
-	/// Enable/Disable naming: this is a flag to enables JNDI naming.
+	/// Enable/Disable naming: this is a flag to enable JNDI naming.
 	/// Default is [AbstractEmbeddedTomcatConfiguration#DEFAULT_ENABLE_NAMING].
 	///
-	/// @see AbstractEmbeddedTomcatConfiguration#DEFAULT_ENABLE_NAMING}
+	/// @see AbstractEmbeddedTomcatConfiguration#DEFAULT_ENABLE_NAMING
 	/// @see org.apache.catalina.startup.Tomcat#enableNaming()
 	private boolean enableNaming;
 
 	/// Force the creation of the `META-INF` directory if it does not exist
 	/// in the classpath.
+	/// Default is [AbstractEmbeddedTomcatConfiguration#DEFAULT_FORCE_META_INF].
 	private boolean forceMetaInf;
 
+	/// Create builder initialized with default values.
+	///
+	/// Note that, unlike other embedded servers, the default classpath is
+	/// [AbstractEmbeddedTomcatConfiguration#DEFAULT_CLASSPATH] (i.e. `./target/classes`).
 	AbstractEmbeddedTomcatConfigurationBuilder() {
 		baseDir = DEFAULT_BASE_DIR;
 		enableNaming = DEFAULT_ENABLE_NAMING;
@@ -72,7 +81,7 @@ abstract class AbstractEmbeddedTomcatConfigurationBuilder<
 		withClasspath(DEFAULT_CLASSPATH);
 	}
 
-	/// Get the tomcat base directory;
+	/// Get the tomcat base directory.
 	///
 	/// @return The tomcat base directory.
 	public String getBaseDir() {
@@ -81,22 +90,22 @@ abstract class AbstractEmbeddedTomcatConfigurationBuilder<
 
 	/// Keep tomcat base directory content on server stop.
 	///
-	/// @return `true` if tomcat base directory is preserved on server stop, `false` otheriwse.
+	/// @return `true` if tomcat base directory is preserved on server stop, `false` otherwise.
 	public boolean isKeepBaseDir() {
 		return keepBaseDir;
 	}
 
-	/// flag to enable/disable JNDI naming.
+	/// Flag to enable/disable JNDI naming.
 	///
-	/// @return `true` of JNDI naming is enabled, `false` otherwise.
+	/// @return `true` if JNDI naming is enabled, `false` otherwise.
 	public boolean isEnableNaming() {
 		return enableNaming;
 	}
 
-	/// Flag use to force the creation of the META-INF directory
+	/// Flag used to force the creation of the META-INF directory
 	/// if it does not exist in the classpath.
 	///
-	/// @return `true` to force the creation of the meta-inf directory, `false` otherwise..
+	/// @return `true` to force the creation of the META-INF directory, `false` otherwise.
 	public boolean isForceMetaInf() {
 		return forceMetaInf;
 	}
@@ -127,21 +136,21 @@ abstract class AbstractEmbeddedTomcatConfigurationBuilder<
 		return self();
 	}
 
-	/// Enable naming (i.e enable JNDI) on tomcat server.
+	/// Enable naming (i.e. enable JNDI) on tomcat server.
 	///
 	/// @return this.
 	public SELF enableNaming() {
 		return toggleNaming(true);
 	}
 
-	/// Disable naming (i.e disable JNDI) on tomcat server.
+	/// Disable naming (i.e. disable JNDI) on tomcat server.
 	///
 	/// @return this.
 	public SELF disableNaming() {
 		return toggleNaming(false);
 	}
 
-	/// Enable META-INF creation.
+	/// Enable META-INF creation (in the additional classpath entry, if it does not exist).
 	///
 	/// @return this.
 	public SELF enableForceMetaInf() {
@@ -155,7 +164,7 @@ abstract class AbstractEmbeddedTomcatConfigurationBuilder<
 		return toggleMetaInf(false);
 	}
 
-	/// Update JNDI naming directory flag:
+	/// Update JNDI naming flag:
 	/// - Use `true` to enable JNDI naming.
 	/// - Use `false` to disable JNDI naming.
 	///
@@ -166,8 +175,8 @@ abstract class AbstractEmbeddedTomcatConfigurationBuilder<
 		return self();
 	}
 
-	/// Update meta-inf directory flag:
-	/// - Use `true` to force the creation of the `meta-inf` directory.
+	/// Update META-INF directory flag:
+	/// - Use `true` to force the creation of the `META-INF` directory.
 	/// - Use `false` to not do anything.
 	///
 	/// @param forceMetaInf The flag value.

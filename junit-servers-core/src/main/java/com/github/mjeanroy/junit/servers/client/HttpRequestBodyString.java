@@ -39,7 +39,7 @@ final class HttpRequestBodyString implements HttpRequestBody {
 	///
 	/// @param body Request body.
 	/// @return The body.
-	/// @throws NullPointerException If `body` is `null`
+	/// @throws NullPointerException If `body` is `null`.
 	static HttpRequestBodyString of(String body) {
 		notNull(body, "body");
 		return new HttpRequestBodyString(null, body);
@@ -48,8 +48,9 @@ final class HttpRequestBodyString implements HttpRequestBody {
 	/// Create [HttpRequestBodyString] with a body and with a content-type.
 	///
 	/// @param body Request body.
+	/// @param contentType Request body content type.
 	/// @return The body.
-	/// @throws NullPointerException If `body` or `contentType` are `null`
+	/// @throws NullPointerException If `body` or `contentType` are `null`.
 	/// @throws IllegalArgumentException If `contentType` is empty or blank.
 	static HttpRequestBodyString of(String body, String contentType) {
 		notNull(body, "body");
@@ -82,7 +83,7 @@ final class HttpRequestBodyString implements HttpRequestBody {
 		return Ios.toUtf8Bytes(body);
 	}
 
-	/// Get [#body]
+	/// Get [#body].
 	///
 	/// @return [#body]
 	String getBodyString() {

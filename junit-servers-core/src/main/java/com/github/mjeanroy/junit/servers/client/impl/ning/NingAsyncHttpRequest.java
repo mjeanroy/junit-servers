@@ -46,7 +46,7 @@ import java.io.IOException;
 
 import static java.lang.System.nanoTime;
 
-/// Implementation for [HttpRequest] that use [(ning) async-http-client](https://github.com/ning/async-http-client)
+/// Implementation for [HttpRequest] that uses [(ning) async-http-client](https://github.com/ning/async-http-client)
 /// under the hood.
 ///
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#NING_ASYNC_HTTP_CLIENT
@@ -55,13 +55,13 @@ class NingAsyncHttpRequest extends AbstractHttpRequest {
 	/// Class Logger.
 	private static final Logger log = LoggerFactory.getLogger(NingAsyncHttpRequest.class);
 
-	/// Original http client, will be used to execute http request.
+	/// Original HTTP client, will be used to execute HTTP request.
 	private final AsyncHttpClient client;
 
-	/// Create http request.
+	/// Create HTTP request.
 	///
 	/// @param client Client used to execute request using async-http-client.
-	/// @param httpMethod Http method.
+	/// @param httpMethod HTTP method.
 	/// @param url Request URL.
 	NingAsyncHttpRequest(AsyncHttpClient client, HttpMethod httpMethod, HttpUrl url) {
 		super(url, httpMethod);
@@ -95,7 +95,7 @@ class NingAsyncHttpRequest extends AbstractHttpRequest {
 		return NingAsyncHttpResponseFactory.of(response, duration);
 	}
 
-	/// Add query parameter to the final HTTP request.
+	/// Add query parameters to the final HTTP request.
 	///
 	/// @param builder The pending HTTP request.
 	/// @see RequestBuilder#addQueryParam(String, String)
@@ -105,11 +105,10 @@ class NingAsyncHttpRequest extends AbstractHttpRequest {
 		}
 	}
 
-	/// Add request body.
+	/// Add request body (and its content type, if any).
 	///
 	/// @param builder The pending HTTP request.
-	/// @see RequestBuilder#addFormParam(String, String)
-	/// @see RequestBuilder#setBody(String)
+	/// @see RequestBuilder#setBody(byte[])
 	private void handleBody(RequestBuilder builder) throws IOException {
 		if (!hasBody()) {
 			log.debug("HTTP Request does not have body, skip.");

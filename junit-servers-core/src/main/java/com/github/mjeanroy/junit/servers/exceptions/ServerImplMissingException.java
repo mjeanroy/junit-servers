@@ -26,8 +26,9 @@ package com.github.mjeanroy.junit.servers.exceptions;
 
 /// Exception thrown when embedded server implementation is missing.
 ///
-/// For example, this exception can be thrown in junit runner when no
-/// implementation can be found at runtime.
+/// For example, this exception can be thrown in JUnit runner when no
+/// implementation can be found at runtime (or when several custom implementations
+/// are found, since the implementation to use cannot be chosen).
 @SuppressWarnings("serial")
 public class ServerImplMissingException extends AbstractEmbeddedServerException {
 

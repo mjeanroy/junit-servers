@@ -33,6 +33,9 @@ import java.util.Objects;
 
 import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notNull;
 
+/// Context stored in the JUnit extension store: it holds the embedded server runner, and the annotations handler.
+///
+/// When the extension store is closed, this context is closed and the embedded server is stopped.
 final class JunitServerExtensionContext implements ExtensionContext.Store.CloseableResource {
 
 	private final EmbeddedServerRunner runner;

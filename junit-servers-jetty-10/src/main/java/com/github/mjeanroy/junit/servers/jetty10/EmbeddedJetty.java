@@ -30,7 +30,7 @@ import org.eclipse.jetty.webapp.MetaInfConfiguration;
 
 import static com.github.mjeanroy.junit.servers.jetty.EmbeddedJettyConfiguration.defaultConfiguration;
 
-/// Jetty Embedded Server.
+/// Jetty 10 Embedded Server.
 public class EmbeddedJetty extends AbstractEmbeddedJetty<EmbeddedJettyConfiguration> {
 
 	/// Build default embedded jetty server.
@@ -41,6 +41,7 @@ public class EmbeddedJetty extends AbstractEmbeddedJetty<EmbeddedJettyConfigurat
 	/// Build embedded jetty server.
 	///
 	/// @param configuration Server configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	public EmbeddedJetty(EmbeddedJettyConfiguration configuration) {
 		super(configuration);
 	}

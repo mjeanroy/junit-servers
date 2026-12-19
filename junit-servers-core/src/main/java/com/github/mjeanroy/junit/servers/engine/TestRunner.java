@@ -24,25 +24,25 @@
 
 package com.github.mjeanroy.junit.servers.engine;
 
-/// A test adapter: this is a class that implements commons test lifecycle hooks (before-all, before, after-all,
-/// after), thus will be able to be used in various test engine:
+/// A test adapter: this is a class that implements common test lifecycle hooks (before-all, before-each, after-all,
+/// after-each), thus will be able to be used in various test engines:
 /// - JUnit 4 Rules.
 /// - JUnit 4 Runner.
 /// - JUnit Jupiter Extensions.
 public interface TestRunner {
 
-	/// Method called before instantiating the test class and any test instance.
+	/// Method called once, before running any test of the test class.
 	void beforeAll();
 
-	/// Method called after all tests have been run.
+	/// Method called once, after all tests of the test class have been run.
 	void afterAll();
 
-	/// Method called before running unit test.
+	/// Method called before running each test.
 	///
 	/// @param target The test class instance.
 	void beforeEach(Object target);
 
-	/// Method called after running unit test.
+	/// Method called after running each test.
 	///
 	/// @param target The test class instance.
 	void afterEach(Object target);

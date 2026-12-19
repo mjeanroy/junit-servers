@@ -35,7 +35,7 @@ import java.lang.annotation.Target;
 
 import static com.github.mjeanroy.junit.servers.jupiter.JunitServerExtensionLifecycle.PER_CLASS;
 
-/// Exception used to create a test with [JettyServerExtension].
+/// Annotation used to create a test with [JettyServerExtension].
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
 @ExtendWith(JettyServerExtension.class)

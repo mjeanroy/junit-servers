@@ -28,11 +28,11 @@ import com.github.mjeanroy.junit.servers.annotations.TestServer;
 import com.github.mjeanroy.junit.servers.jetty9.EmbeddedJetty;
 import org.junit.runner.RunWith;
 
-/// Simple abstraction that define a server rule using jetty as embedded server.
+/// Simple abstract test class, run with [JettyServerJunit4Runner], using jetty as embedded server.
 @RunWith(JettyServerJunit4Runner.class)
 public abstract class AbstractJettyJunit4Test {
 
-	/// The started embedded server.
+	/// The started embedded server (injected before each test).
 	@TestServer
 	public static EmbeddedJetty server;
 

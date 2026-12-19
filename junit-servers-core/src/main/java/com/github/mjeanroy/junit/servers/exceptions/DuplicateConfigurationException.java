@@ -24,7 +24,8 @@
 
 package com.github.mjeanroy.junit.servers.exceptions;
 
-/// Error thrown when multiple server configuration are detected in given test class.
+/// Error thrown when multiple server configurations are detected in given test class (i.e. when more than one
+/// static field or method is annotated with [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration]).
 public class DuplicateConfigurationException extends AbstractEmbeddedServerException {
 
 	/// Create exception.

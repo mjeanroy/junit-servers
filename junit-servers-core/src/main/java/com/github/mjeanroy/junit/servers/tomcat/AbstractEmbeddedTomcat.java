@@ -63,6 +63,7 @@ public abstract class AbstractEmbeddedTomcat<
 	/// Build embedded tomcat.
 	///
 	/// @param configuration Tomcat configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	protected AbstractEmbeddedTomcat(CONFIGURATION configuration) {
 		super(configuration);
 		this.tomcat = initServer();
@@ -97,9 +98,8 @@ public abstract class AbstractEmbeddedTomcat<
 	}
 
 	/// Create tomcat context.
-	/// May be override by subclasses.
 	///
-	/// @return Tomcat context.
+	/// @return Tomcat context, `null` if the webapp directory does not exist.
 	private Context createContext() {
 		final Context context;
 
@@ -262,7 +262,7 @@ public abstract class AbstractEmbeddedTomcat<
 
 	/// Get tomcat context.
 	///
-	/// @return Tomcat context.
+	/// @return Tomcat context, may be `null` if tomcat has not been started yet (or if the webapp directory does not exist).
 	protected Context getContext() {
 		return context;
 	}

@@ -24,14 +24,14 @@
 
 package com.github.mjeanroy.junit.servers.client;
 
-/// Set of constants and utilities for Media Type (a.k.a Content Type).
+/// Set of constants and utilities for Media Type (a.k.a. Content Type).
 public final class MediaType {
 
 	// Ensure non instantiation.
 	private MediaType() {
 	}
 
-	/// The media type for file upload ([RFC 1867](https://www.ietf.org/rfc/rfc1867.txt)).
+	/// The media type for plain text ([RFC 2046](https://tools.ietf.org/html/rfc2046#section-4.1.3)).
 	public static final String TEXT_PLAIN = "text/plain";
 
 	/// The JSON media type ([RFC 4627](https://tools.ietf.org/html/rfc4627)).
@@ -58,15 +58,15 @@ public final class MediaType {
 	/// A media type for multipart request ([RFC 1341](https://www.w3.org/Protocols/rfc1341/7_2_Multipart.html.txt)).
 	public static final String MULTIPART_PARALLEL = "multipart/parallel";
 
-	/// The media type for JPEG Images ([MDN](https://developer.mozilla.org/fr/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types)).
+	/// The media type for JPEG Images ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types)).
 	public static final String IMAGE_JPG = "image/jpeg";
 
-	/// The media type for PNG Images ([MDN](https://developer.mozilla.org/fr/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types)).
+	/// The media type for PNG Images ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types)).
 	public static final String IMAGE_PNG = "image/png";
 
-	/// The media type for PDF Documents ([MDN](https://developer.mozilla.org/fr/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types)).
+	/// The media type for PDF Documents ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types)).
 	public static final String APPLICATION_PDF = "application/pdf";
 
-	/// The media type for binary data ([MDN](https://developer.mozilla.org/fr/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types)).
+	/// The media type for binary data ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Complete_list_of_MIME_types)).
 	public static final String APPLICATION_OCTET_STREAM = "application/octet-stream";
 }

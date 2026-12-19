@@ -63,17 +63,18 @@ public abstract class AbstractHttpResponse implements HttpResponse {
 	/// The original request duration.
 	private final long duration;
 
-	/// The lock used inside [#readResponseBody()] to avoid concurrent
+	/// The lock used inside [#body()] to avoid concurrent
 	/// writing to [#_body] value.
 	private final Lock readResponseBodyLock;
 
-	/// The response _body element, that will be computed the first time [#readResponseBody()] is
+	/// The response body, that will be computed (using [#readResponseBody()]) the first time [#body()] is
 	/// called.
 	private String _body;
 
 	/// Create the partial HTTP response implementation.
 	///
-	/// @param duration Original request duration.
+	/// @param duration Original request duration (in nanoseconds).
+	/// @throws IllegalArgumentException If `duration` is negative.
 	protected AbstractHttpResponse(long duration) {
 		this.duration = positive(duration, "Duration must be positive");
 		this.readResponseBodyLock = new ReentrantLock();
@@ -105,19 +106,21 @@ public abstract class AbstractHttpResponse implements HttpResponse {
 		}
 	}
 
-	/// Read HTTP Response _body as a [String] and update [#_body] value.
+	/// Read HTTP Response body as a [String] and update [#_body] value (if not already computed).
 	///
-	/// @throws IOException If an error occurred while reading _body.
+	/// @throws IOException If an error occurred while reading body.
 	private void readBodyIfNotAlreadyComputed() throws IOException {
 		if (_body == null) {
 			_body = readResponseBody();
 		}
 	}
 
-	/// Read HTTP Response _body as a [String].
+	/// Read HTTP Response body as a [String].
 	///
-	/// @return The response _body.
-	/// @throws IOException If an error occurred while reading _body.
+	/// This method will be called at most once, the result being cached.
+	///
+	/// @return The response body.
+	/// @throws IOException If an error occurred while reading body.
 	protected abstract String readResponseBody() throws IOException;
 
 	@Override

@@ -35,7 +35,7 @@ import java.lang.annotation.Target;
 
 import static com.github.mjeanroy.junit.servers.jupiter.JunitServerExtensionLifecycle.PER_CLASS;
 
-/// Marker annotation that enable [JunitServerExtension] and allows configuring
+/// Marker annotation that enables [JunitServerExtension] and allows configuring
 /// the embedded server [lifecycle][JunitServerExtensionLifecycle].
 @Retention(RetentionPolicy.RUNTIME)
 @Target({
@@ -47,7 +47,7 @@ import static com.github.mjeanroy.junit.servers.jupiter.JunitServerExtensionLife
 public @interface JunitServerTest {
 	/// Lifecycle, defaults to [JunitServerExtensionLifecycle#PER_CLASS] for backward
 	/// compatibility reasons, but [JunitServerExtensionLifecycle#GLOBAL] is the recommended
-	/// settings.
+	/// setting.
 	///
 	/// @return Lifecycle.
 	JunitServerExtensionLifecycle lifecycle() default PER_CLASS;

@@ -25,12 +25,12 @@
 package com.github.mjeanroy.junit.servers.servers;
 
 /// Hook that will be invoked:
-/// 1. Before server is started.
-/// 2. Just after server is started.
-/// 3. After server is stopped.
+/// 1. Before server is started (see [#pre(EmbeddedServer)]).
+/// 2. Just after server is started (see [#onStarted(EmbeddedServer, Object)]).
+/// 3. Before server is stopped (see [#post(EmbeddedServer)]).
 public interface Hook {
 
-	/// Method invoked before server starts.
+	/// Method invoked before server starts (system properties defined in the configuration are already set).
 	///
 	/// @param server Server.
 	void pre(EmbeddedServer<?> server);
@@ -43,6 +43,6 @@ public interface Hook {
 	/// Method invoked when server is fully started.
 	///
 	/// @param server Server.
-	/// @param servletContext Servlet context started within container.
+	/// @param servletContext Servlet context started within container (may be `null` if the container is not a servlet container).
 	void onStarted(EmbeddedServer<?> server, Object servletContext);
 }

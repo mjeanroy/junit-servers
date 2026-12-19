@@ -49,6 +49,7 @@ public class EmbeddedTomcat extends AbstractEmbeddedTomcat<EmbeddedTomcatConfigu
 	/// Build embedded tomcat.
 	///
 	/// @param configuration Tomcat configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	public EmbeddedTomcat(EmbeddedTomcatConfiguration configuration) {
 		super(configuration);
 		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedTomcat.class);

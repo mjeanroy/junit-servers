@@ -35,8 +35,11 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/// Annotation that can be used to inject simple http
-/// client to query embedded server.
+/// Annotation that can be used to inject an HTTP client that can be used to query the embedded server.
+///
+/// This annotation can be used on a field of the test class, or on a parameter of a test method (with
+/// the JUnit Jupiter extension). Injected clients are automatically destroyed, there is no need to destroy
+/// them manually.
 @Retention(RetentionPolicy.RUNTIME)
 @Target({
 	ElementType.FIELD,
@@ -47,20 +50,24 @@ import java.lang.annotation.Target;
 @Inherited
 public @interface TestHttpClient {
 
-	/// Get strategy to use to build http client.
+	/// Get the strategy to use to build the HTTP client.
 	///
-	/// Default is [HttpClientStrategy#AUTO] and classpath detection
-	/// will be used to instantiate appropriate client implementation.
+	/// Default is [HttpClientStrategy#AUTO]: classpath detection
+	/// will be used to instantiate the appropriate client implementation.
 	///
 	/// @return Strategy, default is [HttpClientStrategy#AUTO].
 	HttpClientStrategy strategy() default HttpClientStrategy.AUTO;
 
-	/// A configuration factory to use to create configuration for given HTTP Client.
+	/// The configuration factory used to create the configuration of the HTTP client.
+	///
+	/// The factory class must have a public no-argument constructor.
 	///
 	/// @return The HTTP Client configuration factory.
 	Class<? extends HttpClientConfigurationFactory> configuration() default DefaultHttpClientConfigurationFactory.class;
 
 	/// The default implementation, that just returns the default configuration.
+	///
+	/// @see HttpClientConfiguration#defaultConfiguration()
 	class DefaultHttpClientConfigurationFactory implements HttpClientConfigurationFactory {
 		/// Create factory.
 		public DefaultHttpClientConfigurationFactory() {

@@ -36,10 +36,10 @@ public final class Collections {
 	private Collections() {
 	}
 
-	/// Check if a collection is null or empty.
+	/// Check if a collection is `null` or empty.
 	///
 	/// @param collection Collection to check.
-	/// @return True if collection is null or empty, false otherwise.
+	/// @return `true` if collection is `null` or empty, `false` otherwise.
 	public static boolean isEmpty(Collection<?> collection) {
 		return collection == null || collection.isEmpty();
 	}

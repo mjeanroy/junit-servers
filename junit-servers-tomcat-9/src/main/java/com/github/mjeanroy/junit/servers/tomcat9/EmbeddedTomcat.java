@@ -32,7 +32,7 @@ import javax.servlet.ServletContext;
 
 import static com.github.mjeanroy.junit.servers.tomcat.EmbeddedTomcatConfiguration.defaultConfiguration;
 
-/// Embedded server using tomcat as implementation.
+/// Embedded server using Tomcat 9 as implementation.
 public class EmbeddedTomcat extends AbstractEmbeddedTomcat<EmbeddedTomcatConfiguration> {
 
 	/// Build embedded tomcat with default configuration.
@@ -43,6 +43,7 @@ public class EmbeddedTomcat extends AbstractEmbeddedTomcat<EmbeddedTomcatConfigu
 	/// Build embedded tomcat.
 	///
 	/// @param configuration Tomcat configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	public EmbeddedTomcat(EmbeddedTomcatConfiguration configuration) {
 		super(configuration);
 	}

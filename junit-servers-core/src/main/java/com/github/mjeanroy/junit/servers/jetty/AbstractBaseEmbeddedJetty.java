@@ -47,7 +47,7 @@ import java.util.List;
 import static com.github.mjeanroy.junit.servers.commons.io.Ios.toFilePath;
 import static com.github.mjeanroy.junit.servers.commons.lang.Strings.isNotBlank;
 
-/// Jetty Embedded Server.
+/// Base implementation of an embedded Jetty server.
 ///
 /// @param <CONTEXT> The jetty WebAppContext implementation.
 /// @param <CONFIGURATION> The jetty configuration implementation.
@@ -71,6 +71,7 @@ public abstract class AbstractBaseEmbeddedJetty<
 	/// Build embedded jetty server.
 	///
 	/// @param configuration Server configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	protected AbstractBaseEmbeddedJetty(CONFIGURATION configuration) {
 		super(configuration);
 		this.server = initServer();
@@ -119,8 +120,8 @@ public abstract class AbstractBaseEmbeddedJetty<
 	}
 
 	/// Build web app context used to launch server.
-	/// May be override by subclasses.
 	///
+	/// @return The web app context.
 	/// @throws Exception May be thrown by web app context initialization (will be wrapped later).
 	private CONTEXT createdWebAppContext() throws Exception {
 		final String path = configuration.getPath();
@@ -140,7 +141,7 @@ public abstract class AbstractBaseEmbeddedJetty<
 			setAttribute(ctx, containerJarPatternPropertyName(), containerJarPattern);
 		}
 		else if (Java.isPostJdk9()) {
-			// Fix to make TLD scanning works with Java >= 9
+			// Fix to make TLD scanning work with Java >= 9
 			log.debug("Setting default jetty 'containerJarPattern' for JRE >= 9: {}");
 			setAttribute(ctx, containerJarPatternPropertyName(), ".*\\.jar");
 		}
@@ -217,7 +218,7 @@ public abstract class AbstractBaseEmbeddedJetty<
 			setWar(ctx, webappResource);
 		}
 
-		// Jetty needs a baseResource to starts properly.
+		// Jetty needs a baseResource to start properly.
 		if (!isValidAndExistingResource(actualBaseResource) && !isValidAndExistingResource(webappResource)) {
 			Resource commonBaseResource = findCommonBaseResource(ctx);
 			log.warn("No resource base/war resource set, defaulting to: {}", commonBaseResource);
@@ -233,7 +234,7 @@ public abstract class AbstractBaseEmbeddedJetty<
 	}
 
 	private Resource findCommonBaseResource(CONTEXT ctx) throws IOException {
-		// List of common path that we will check one by one
+		// List of common paths that we will check one by one
 		List<String> commonPaths = Arrays.asList(
 			toFilePath("src", "main", "webapp"),
 			toFilePath("src", "main", "resources", "static"),
@@ -313,7 +314,7 @@ public abstract class AbstractBaseEmbeddedJetty<
 	/// @return Attribute name.
 	protected abstract String containerJarPatternPropertyName();
 
-	/// Attribute name for the WebInf pattern configuration flag.
+	/// Attribute name for the WEB-INF JAR pattern configuration flag.
 	///
 	/// @return Attribute name.
 	protected abstract String webInfJarPatternPropertyName();
@@ -324,10 +325,10 @@ public abstract class AbstractBaseEmbeddedJetty<
 	/// @param overrideDescriptor The `overrideDescriptor` value.
 	protected abstract void setOverrideDescriptor(CONTEXT context, String overrideDescriptor);
 
-	/// Set WebAppContext `overrideDescriptor` value.
+	/// Set WebAppContext `tempDirectory` value.
 	///
 	/// @param context Jetty WebAppContext.
-	/// @param tempDirectory The `overrideDescriptor` value.
+	/// @param tempDirectory The `tempDirectory` value.
 	protected abstract void setTempDirectory(CONTEXT context, String tempDirectory);
 
 	/// Initialize Jetty WebAppContext configuration classes.
@@ -364,7 +365,7 @@ public abstract class AbstractBaseEmbeddedJetty<
 	///
 	/// @param ctx Jetty WebAppContext.
 	/// @param resource The resource path.
-	/// @return Create [Resource].
+	/// @return Created [Resource].
 	/// @throws IOException In case the resource cannot be created.
 	protected abstract Resource newResource(CONTEXT ctx, String resource) throws IOException;
 
@@ -372,7 +373,7 @@ public abstract class AbstractBaseEmbeddedJetty<
 	///
 	/// @param ctx Jetty WebAppContext.
 	/// @param resource The resource URI.
-	/// @return Create [Resource].
+	/// @return Created [Resource].
 	/// @throws IOException In case the resource cannot be created.
 	protected abstract Resource newResource(CONTEXT ctx, URI resource) throws IOException;
 

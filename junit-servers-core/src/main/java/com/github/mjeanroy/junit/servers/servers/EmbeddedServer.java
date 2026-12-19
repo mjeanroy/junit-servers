@@ -28,7 +28,7 @@ package com.github.mjeanroy.junit.servers.servers;
 ///
 /// An embedded server:
 /// - Can be started, stopped or restarted.
-/// - Must provide port that can be used to query resources.
+/// - Must provide the port (and URL) that can be used to query resources.
 ///
 /// @param <CONFIGURATION> The type of configuration used by the embedded server implementation.
 public interface EmbeddedServer<CONFIGURATION extends AbstractConfiguration> {
@@ -41,7 +41,7 @@ public interface EmbeddedServer<CONFIGURATION extends AbstractConfiguration> {
 	/// If server is already stopped, this method should do nothing.
 	void stop();
 
-	/// Restart embedded server.
+	/// Restart embedded server (i.e. stop it, then start it again).
 	void restart();
 
 	/// Return server configuration.
@@ -59,7 +59,7 @@ public interface EmbeddedServer<CONFIGURATION extends AbstractConfiguration> {
 	/// @return Protocol scheme.
 	String getScheme();
 
-	/// Get the host, should be `"localhost"`, unless specific configuration.
+	/// Get the host, should be `"localhost"`, unless specifically configured.
 	///
 	/// @return The server hostname.
 	String getHost();
@@ -68,7 +68,7 @@ public interface EmbeddedServer<CONFIGURATION extends AbstractConfiguration> {
 	///
 	/// Note that:
 	/// - If the server is not started, the returned port should be the one set in the configuration.
-	/// - Otherwise, the "real" port should be returned (the port used by the embedded server)
+	/// - Otherwise, the "real" port should be returned (the port used by the embedded server).
 	///
 	/// @return Port.
 	int getPort();
@@ -78,13 +78,13 @@ public interface EmbeddedServer<CONFIGURATION extends AbstractConfiguration> {
 	/// @return Server context path.
 	String getPath();
 
-	/// Get URL to query embedded server.
+	/// Get URL to query embedded server (i.e. `{scheme}://{host}:{port}{path}`).
 	///
 	/// @return URL.
 	String getUrl();
 
 	/// Get servlet context used within container.
-	/// If container is not a servlet container, this method should return null.
+	/// If container is not a servlet container, this method should return `null`.
 	///
 	/// @return Servlet Context from container.
 	Object getServletContext();

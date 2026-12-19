@@ -24,8 +24,7 @@
 
 package com.github.mjeanroy.junit.servers.client;
 
-/// Http methods available with abstract
-/// client.
+/// HTTP methods available with the HTTP client.
 public enum HttpMethod {
 
 	/// The `GET` HTTP method ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-9.3)).
@@ -37,7 +36,7 @@ public enum HttpMethod {
 	/// The `PUT` HTTP method ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-9.6)).
 	PUT(true),
 
-	/// The `PATCH` HTTP method ([RFC 2068](https://tools.ietf.org/html/rfc2068#section-19.6.1.1)).
+	/// The `PATCH` HTTP method ([RFC 5789](https://tools.ietf.org/html/rfc5789)).
 	PATCH(true),
 
 	/// The `DELETE` HTTP method ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-9.7)).
@@ -46,7 +45,7 @@ public enum HttpMethod {
 	/// The `HEAD` HTTP method ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-9.4)).
 	HEAD(false);
 
-	/// Flag to know if http method allow body request.
+	/// Flag to know if HTTP method allows a request body.
 	private final boolean allowBody;
 
 	// Enum private constructor
@@ -54,7 +53,7 @@ public enum HttpMethod {
 		this.allowBody = allowBody;
 	}
 
-	/// Get formatted http verb:
+	/// Get formatted HTTP verb:
 	/// - Always in upper case.
 	/// - Related to given HTTP method.
 	///
@@ -63,10 +62,10 @@ public enum HttpMethod {
 		return name();
 	}
 
-	/// Check if request method allow body request (as form url encoded parameter or
-	/// as json / xml body).
+	/// Check if request method allows a request body (as form url encoded parameters or
+	/// as JSON / XML body).
 	///
-	/// @return `true` if method allow body request, `false` otherwise.
+	/// @return `true` if method allows a request body, `false` otherwise.
 	public boolean isBodyAllowed() {
 		return allowBody;
 	}

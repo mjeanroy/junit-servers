@@ -60,7 +60,7 @@ public abstract class AbstractHttpClient implements HttpClient {
 	///
 	/// @param configuration The HTTP client configuration.
 	/// @param server Server.
-	/// @throws NullPointerException if server is null.
+	/// @throws NullPointerException If `configuration` or `server` is `null`.
 	protected AbstractHttpClient(HttpClientConfiguration configuration, EmbeddedServer<?> server) {
 		this.configuration = notNull(configuration, "configuration");
 		this.server = notNull(server, "server");
@@ -193,10 +193,13 @@ public abstract class AbstractHttpClient implements HttpClient {
 
 	/// Effectively destroy HTTP Client.
 	///
+	/// Any exception thrown by this method will be wrapped into an instance of
+	/// [com.github.mjeanroy.junit.servers.exceptions.HttpClientException].
+	///
 	/// @throws Exception If an error occurs while destroying client.
 	protected abstract void doDestroy() throws Exception;
 
-	/// Get [#server]
+	/// Get [#server].
 	///
 	/// @return Returns [#server]
 	protected EmbeddedServer<?> getServer() {
@@ -204,7 +207,7 @@ public abstract class AbstractHttpClient implements HttpClient {
 	}
 
 	// Ensure that the client is properly destroyed when garbage collected.
-	// This is a just a simple "security" if the caller forget to destroy the client: the caller should always destroy
+	// This is just a simple "safety net" if the caller forgets to destroy the client: the caller should always destroy
 	// the client once used.
 	@Override
 	protected void finalize() throws Throwable {

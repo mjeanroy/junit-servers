@@ -49,6 +49,7 @@ public final class EmbeddedTomcatFactory extends AbstractEmbeddedTomcatFactory<E
 	/// @param testClass The test class.
 	/// @param configuration The configuration to use, may be `null`.
 	/// @return Created embedded tomcat instance.
+	/// @throws com.github.mjeanroy.junit.servers.exceptions.IllegalConfigurationException If `configuration` is not an instance of [EmbeddedTomcatConfiguration].
 	public static EmbeddedTomcat createFrom(Class<?> testClass, AbstractConfiguration configuration) {
 		if (configuration == null) {
 			return createFrom(testClass);

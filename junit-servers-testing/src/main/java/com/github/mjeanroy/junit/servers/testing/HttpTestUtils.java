@@ -71,7 +71,7 @@ public final class HttpTestUtils {
 		return "http://localhost:" + port + "/";
 	}
 
-	/// Run GET HTTP query and returns response.
+	/// Run GET HTTP query and return response.
 	///
 	/// @param url HTTP URL.
 	/// @return HTTP Response.
@@ -90,7 +90,7 @@ public final class HttpTestUtils {
 
 	/// Basic HTTP response, used only for testing.
 	public static final class HttpResponse {
-		/// Response code (a.k.a HTTP Status Code).
+		/// Response code (a.k.a. HTTP Status Code).
 		private final int statusCode;
 
 		/// Response body, may be `null`.
@@ -101,14 +101,14 @@ public final class HttpTestUtils {
 			this.responseBody = responseBody;
 		}
 
-		/// Get [#statusCode]
+		/// Get [#statusCode].
 		///
 		/// @return Returns [#statusCode]
 		public int getStatusCode() {
 			return statusCode;
 		}
 
-		/// Get [#responseBody]
+		/// Get [#responseBody].
 		///
 		/// @return Returns [#responseBody]
 		public String getResponseBody() {

@@ -33,6 +33,9 @@ import java.lang.annotation.Target;
 
 /// Annotation that can be used to specify [EmbeddedTomcatConfiguration] provider that will be used
 /// to create new [EmbeddedTomcatConfiguration] and use it for the test suite.
+///
+/// Note that when this annotation is used, static fields and methods annotated with
+/// [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration] are ignored.
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
 @Documented

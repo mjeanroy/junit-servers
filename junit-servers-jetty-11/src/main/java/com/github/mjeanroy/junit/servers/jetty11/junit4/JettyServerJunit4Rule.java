@@ -33,6 +33,7 @@ public class JettyServerJunit4Rule extends ServerRule {
 	/// Create rule.
 	///
 	/// @param jetty Jetty Embedded Server.
+	/// @throws NullPointerException If `jetty` is `null`.
 	public JettyServerJunit4Rule(EmbeddedJetty jetty) {
 		super(jetty);
 	}
@@ -45,6 +46,7 @@ public class JettyServerJunit4Rule extends ServerRule {
 	/// Create rule.
 	///
 	/// @param configuration Jetty Configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	public JettyServerJunit4Rule(EmbeddedJettyConfiguration configuration) {
 		this(new EmbeddedJetty(configuration));
 	}

@@ -46,12 +46,12 @@ final class OkHttpResponse extends AbstractHttpResponse {
 	private final String body;
 	private final Headers headers;
 
-	/// Create the response from OkHTTP3
+	/// Create the response from OkHttp3.
 	///
 	/// @param code The original response status.
 	/// @param body The original response body.
 	/// @param headers The original response headers.
-	/// @param duration Request duration.
+	/// @param duration Request duration (in nanoseconds).
 	OkHttpResponse(
 			int code,
 			String body,

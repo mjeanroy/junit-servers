@@ -29,6 +29,9 @@ import com.github.mjeanroy.junit.servers.tomcat.EmbeddedTomcatConfigurationProvi
 
 import static com.github.mjeanroy.junit.servers.samples.utils.tomcat.TomcatTestUtils.createTomcatConfiguration;
 
+/// Configuration provider creating the default embedded Tomcat configuration used in samples.
+///
+/// @see TomcatTestUtils#createTomcatConfiguration()
 public class DefaultEmbeddedTomcatConfigurationProvider implements EmbeddedTomcatConfigurationProvider {
 
 	@Override

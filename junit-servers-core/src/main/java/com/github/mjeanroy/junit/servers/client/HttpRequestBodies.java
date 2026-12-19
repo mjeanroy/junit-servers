@@ -32,17 +32,17 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
-/// Request Body Factories.
+/// Request body factories.
 public final class HttpRequestBodies {
 
 	private HttpRequestBodies() {
 	}
 
-	/// Create request body from given raw string.
+	/// Create request body from given raw string (without content type).
 	///
 	/// @param body The body string.
 	/// @return The request body.
-	/// @throws NullPointerException If `body` is `null`
+	/// @throws NullPointerException If `body` is `null`.
 	public static HttpRequestBody requestBody(String body) {
 		return HttpRequestBodyString.of(body);
 	}
@@ -51,7 +51,7 @@ public final class HttpRequestBodies {
 	///
 	/// @param body The JSON body string.
 	/// @return The request body.
-	/// @throws NullPointerException If `body` is `null`
+	/// @throws NullPointerException If `body` is `null`.
 	public static HttpRequestBody jsonBody(String body) {
 		return HttpRequestBodyString.of(body, MediaType.APPLICATION_JSON);
 	}
@@ -60,7 +60,7 @@ public final class HttpRequestBodies {
 	///
 	/// @param body The XML body string.
 	/// @return The request body.
-	/// @throws NullPointerException If `body` is `null`
+	/// @throws NullPointerException If `body` is `null`.
 	public static HttpRequestBody xmlBody(String body) {
 		return HttpRequestBodyString.of(body, MediaType.APPLICATION_XML);
 	}
@@ -69,16 +69,17 @@ public final class HttpRequestBodies {
 	///
 	/// @param body The body string.
 	/// @return The request body.
-	/// @throws NullPointerException If `body` is `null`
+	/// @throws NullPointerException If `body` is `null`.
 	public static HttpRequestBody textBody(String body) {
 		return HttpRequestBodyString.of(body, MediaType.TEXT_PLAIN);
 	}
 
-	/// Create request body from given `file`.
+	/// Create request body from given `file`: the content type is guessed from the file
+	/// (defaults to `"application/octet-stream"` if it cannot be guessed).
 	///
 	/// @param file The body file.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` is `null`
+	/// @throws NullPointerException If `file` is `null`.
 	public static HttpRequestBody fileBody(File file) {
 		return HttpRequestBodyFile.of(file);
 	}
@@ -87,7 +88,7 @@ public final class HttpRequestBodies {
 	///
 	/// @param file The body file.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` is `null`
+	/// @throws NullPointerException If `file` is `null`.
 	public static HttpRequestBody jpeg(File file) {
 		return HttpRequestBodyFile.of(file, MediaType.IMAGE_JPG);
 	}
@@ -96,7 +97,7 @@ public final class HttpRequestBodies {
 	///
 	/// @param path The body path.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` is `null`
+	/// @throws NullPointerException If `path` is `null`.
 	public static HttpRequestBody jpeg(Path path) {
 		return HttpRequestBodyFile.of(path, MediaType.IMAGE_JPG);
 	}
@@ -105,16 +106,16 @@ public final class HttpRequestBodies {
 	///
 	/// @param file The body file.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` is `null`
+	/// @throws NullPointerException If `file` is `null`.
 	public static HttpRequestBody png(File file) {
 		return HttpRequestBodyFile.of(file, MediaType.IMAGE_PNG);
 	}
 
 	/// Create request body from given `path`, defined with `"image/png"` content type.
 	///
-	/// @param path The body file.
+	/// @param path The body path.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` is `null`
+	/// @throws NullPointerException If `path` is `null`.
 	public static HttpRequestBody png(Path path) {
 		return HttpRequestBodyFile.of(path, MediaType.IMAGE_PNG);
 	}
@@ -123,46 +124,47 @@ public final class HttpRequestBodies {
 	///
 	/// @param file The body file.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` is `null`
+	/// @throws NullPointerException If `file` is `null`.
 	public static HttpRequestBody pdf(File file) {
 		return HttpRequestBodyFile.of(file, MediaType.APPLICATION_PDF);
 	}
 
 	/// Create request body from given `path`, defined with `"application/pdf"` content type.
 	///
-	/// @param path The body file.
+	/// @param path The body path.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` is `null`
+	/// @throws NullPointerException If `path` is `null`.
 	public static HttpRequestBody pdf(Path path) {
 		return HttpRequestBodyFile.of(path, MediaType.APPLICATION_PDF);
 	}
 
-	/// Create request body from given `file`.
+	/// Create request body from given `file`, with given content type.
 	///
 	/// @param file The body file.
 	/// @param contentType The content type.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` or `contentType` are `null`
+	/// @throws NullPointerException If `file` or `contentType` are `null`.
 	/// @throws IllegalArgumentException If `contentType` is empty or blank.
 	public static HttpRequestBody fileBody(File file, String contentType) {
 		return HttpRequestBodyFile.of(file, contentType);
 	}
 
-	/// Create request body from given `file`.
+	/// Create request body from given `path`: the content type is guessed from the file
+	/// (defaults to `"application/octet-stream"` if it cannot be guessed).
 	///
-	/// @param path The body file.
+	/// @param path The body path.
 	/// @return The request body.
-	/// @throws NullPointerException If `path` is `null`
+	/// @throws NullPointerException If `path` is `null`.
 	public static HttpRequestBody fileBody(Path path) {
 		return HttpRequestBodyFile.of(path);
 	}
 
-	/// Create request body from given `file`.
+	/// Create request body from given `path`, with given content type.
 	///
-	/// @param path The body file.
+	/// @param path The body path.
 	/// @param contentType The content type.
 	/// @return The request body.
-	/// @throws NullPointerException If `path` or `contentType` are `null`
+	/// @throws NullPointerException If `path` or `contentType` are `null`.
 	/// @throws IllegalArgumentException If `contentType` is empty or blank.
 	public static HttpRequestBody fileBody(Path path, String contentType) {
 		return HttpRequestBodyFile.of(path, contentType);
@@ -170,7 +172,7 @@ public final class HttpRequestBodies {
 
 	/// Create form urlencoded body from given parameters.
 	///
-	/// @param parameters Body parameters.
+	/// @param parameters Body parameters (parameter names mapped to parameter values).
 	/// @return The request body.
 	public static HttpRequestBody formUrlEncodedBody(Map<String, String> parameters) {
 		return new HttpRequestBodyFormBuilder().addAll(parameters).build();

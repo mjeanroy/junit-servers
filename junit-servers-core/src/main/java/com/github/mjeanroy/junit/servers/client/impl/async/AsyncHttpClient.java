@@ -44,7 +44,7 @@ import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notNu
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#ASYNC_HTTP_CLIENT
 public class AsyncHttpClient extends AbstractHttpClient {
 
-	/// Create new http client using default internal http client.
+	/// Create new HTTP client using default internal HTTP client and default configuration.
 	///
 	/// @param server Embedded server.
 	/// @return Http client.
@@ -54,7 +54,7 @@ public class AsyncHttpClient extends AbstractHttpClient {
 		return newAsyncHttpClient(configuration, server);
 	}
 
-	/// Create new http client using custom configuration.
+	/// Create new HTTP client using custom configuration.
 	///
 	/// @param configuration Client configuration.
 	/// @param server Embedded server.
@@ -69,7 +69,7 @@ public class AsyncHttpClient extends AbstractHttpClient {
 		return new AsyncHttpClient(configuration, server, client);
 	}
 
-	/// Original http client.
+	/// Original HTTP client.
 	private final org.asynchttpclient.AsyncHttpClient client;
 
 	// Use static factory

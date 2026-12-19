@@ -35,20 +35,20 @@ class FakeWorker implements Runnable {
 
 	private static final Operation STOP_OP = AbstractEmbeddedServer::stop;
 
-	/// Create worker that will start `server` (i.e call `server.start()`.
+	/// Create worker that will start `server` (i.e. call `server.start()`).
 	///
 	/// @param server The server.
-	/// @param startSignal The signal that will let `start` method to be called.
+	/// @param startSignal The signal that will let the `start` method be called.
 	/// @param doneSignal The signal that will be released when `start` has been called.
 	/// @return The worker.
 	static FakeWorker startWorker(FakeEmbeddedServer server, CountDownLatch startSignal, CountDownLatch doneSignal) {
 		return new FakeWorker(START_OP, server, startSignal, doneSignal);
 	}
 
-	/// Create worker that will stop `server` (i.e call `server.stop()`.
+	/// Create worker that will stop `server` (i.e. call `server.stop()`).
 	///
 	/// @param server The server.
-	/// @param startSignal The signal that will let `stop` method to be called.
+	/// @param startSignal The signal that will let the `stop` method be called.
 	/// @param doneSignal The signal that will be released when `stop` has been called.
 	/// @return The worker.
 	static FakeWorker stopWorker(FakeEmbeddedServer server, CountDownLatch startSignal, CountDownLatch doneSignal) {
@@ -58,7 +58,7 @@ class FakeWorker implements Runnable {
 	/// The server.
 	private final FakeEmbeddedServer server;
 
-	/// The signal that will let [#operation] method to be called.
+	/// The signal that will let the [#operation] method be called.
 	private final CountDownLatch startSignal;
 
 	/// The signal that will be called once [#operation] has been called.

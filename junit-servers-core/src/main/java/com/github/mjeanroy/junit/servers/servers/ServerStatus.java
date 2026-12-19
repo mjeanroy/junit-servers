@@ -30,7 +30,7 @@ public enum ServerStatus {
 	/// Server is stopped.
 	STOPPED,
 
-	/// Server has just been started.
+	/// Server is started.
 	STARTED,
 
 	/// Server is stopping.

@@ -43,7 +43,7 @@ import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notNu
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#NING_ASYNC_HTTP_CLIENT
 public class NingAsyncHttpClient extends AbstractHttpClient {
 
-	/// Create new http client using internal http client from async-http-client library.
+	/// Create new HTTP client using internal HTTP client from async-http-client library and default configuration.
 	///
 	/// An instance of [com.ning.http.client.AsyncHttpClient] will be automatically
 	/// created.
@@ -60,7 +60,7 @@ public class NingAsyncHttpClient extends AbstractHttpClient {
 		return new NingAsyncHttpClient(configuration, server, new com.ning.http.client.AsyncHttpClient(config));
 	}
 
-	/// Create new http client using custom configuration.
+	/// Create new HTTP client using custom configuration.
 	///
 	/// @param configuration Client configuration.
 	/// @param server Embedded server.
@@ -75,7 +75,7 @@ public class NingAsyncHttpClient extends AbstractHttpClient {
 		return new NingAsyncHttpClient(configuration, server, client);
 	}
 
-	/// Original http client.
+	/// Original HTTP client.
 	/// This client will be used under the hood.
 	private final com.ning.http.client.AsyncHttpClient client;
 

@@ -26,8 +26,8 @@ package com.github.mjeanroy.junit.servers.exceptions;
 
 /// Exception thrown when UTF-8 encoding is not supported on the runtime environment.
 /// Note that this exception should never be thrown as UTF-8 encoding should always be
-/// available (see [here](http://docs.oracle.com/javase/6/docs/technotes/guides/intl/encoding.doc.html) for
-/// the list of supported encoding).
+/// available: every implementation of the Java platform is required to support it
+/// (see [java.nio.charset.StandardCharsets#UTF_8]).
 @SuppressWarnings("serial")
 public class Utf8EncodingException extends AbstractException {
 

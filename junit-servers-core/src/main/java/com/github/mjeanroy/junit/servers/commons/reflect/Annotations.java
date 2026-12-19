@@ -40,14 +40,14 @@ import static java.util.Collections.emptySet;
 import static java.util.Collections.unmodifiableList;
 import static java.util.Collections.unmodifiableSet;
 
-/// Static Annotation Utilities.
+/// Static annotation utilities.
 ///
 /// **Internal API**: these methods are part of the internal API and may be removed, have their signature change,
 /// or have their access level decreased from public to protected, package, or private in future versions without notice.
 public final class Annotations {
 
-	/// The list of packages that should not be scanned for meta-annotation (since these packages may not
-	/// contains annotations of DbUnit+!).
+	/// The list of packages that should not be scanned for meta-annotations (since these packages cannot
+	/// contain Junit-Servers annotations).
 	private static final List<String> BLACKLISTED_PACKAGES = asList(
 		"java.lang.",
 		"org.junit."
@@ -75,7 +75,8 @@ public final class Annotations {
 		return method != null && method.isAnnotationPresent(annotationClass);
 	}
 
-	/// Find **all** annotations on given field.
+	/// Find **all** annotations on given field, including meta-annotations (annotations declared
+	/// in `java.lang` or `org.junit` packages are ignored).
 	///
 	/// @param field The field.
 	/// @return All found annotations.
@@ -83,7 +84,9 @@ public final class Annotations {
 		return findAnnotationOn(field);
 	}
 
-	/// Find expected annotation on class, or a class in the hierarchy.
+	/// Find expected annotation on class, or a class in the hierarchy: the annotation is searched on the class
+	/// itself (directly present or as a meta-annotation), then on its interfaces, its superclasses and its
+	/// enclosing classes.
 	///
 	/// @param klass Class.
 	/// @param annotationClass Annotation class to look for.
@@ -94,9 +97,9 @@ public final class Annotations {
 		return annotations.isEmpty() ? null : annotations.iterator().next();
 	}
 
-	/// Find expected annotation on given field, or a class in the hierarchy.
+	/// Find expected annotation on given field (directly present or as a meta-annotation).
 	///
-	/// @param field Class.
+	/// @param field Field.
 	/// @param annotationClass Annotation class to look for.
 	/// @param <T> Type of annotation.
 	/// @return Annotation if found, `null` otherwise.
@@ -105,22 +108,22 @@ public final class Annotations {
 		return annotations.isEmpty() ? null : annotations.iterator().next();
 	}
 
-	/// Find expected annotation on class, or a class in the hierarchy.
+	/// Find all expected annotations on class, or a class in the hierarchy.
 	///
 	/// @param klass Class.
 	/// @param annotationClass Annotation class to look for.
 	/// @param <T> Type of annotation.
-	/// @return Annotation if found, `null` otherwise.
+	/// @return Found annotations, empty if none is found.
 	private static <T extends Annotation> Collection<T> findAnnotations(Class<?> klass, Class<T> annotationClass) {
 		return findAnnotationOn(klass, annotationClass);
 	}
 
-	/// Find expected annotation on given element.
+	/// Find all expected annotations on given element.
 	///
-	/// @param element Class.
+	/// @param element Annotated element.
 	/// @param annotationClass Annotation class to look for.
 	/// @param <T> Type of annotation.
-	/// @return Annotation if found, `null` otherwise.
+	/// @return Found annotations, empty if none is found.
 	private static <T extends Annotation> Collection<T> findAnnotationOn(AnnotatedElement element, Class<T> annotationClass) {
 		final List<T> results = new ArrayList<>();
 
@@ -179,10 +182,10 @@ public final class Annotations {
 		return unmodifiableList(results);
 	}
 
-	/// Find **all** annotation on given element.
+	/// Find **all** annotations on given element.
 	///
-	/// @param element Class.
-	/// @return Annotation if found, `null` otherwise.
+	/// @param element Annotated element.
+	/// @return Found annotations, empty if none is found.
 	private static Collection<Annotation> findAnnotationOn(AnnotatedElement element) {
 		if (element == null) {
 			return emptySet();
@@ -244,8 +247,8 @@ public final class Annotations {
 		return whitelistedAnnotations;
 	}
 
-	/// Check if it is worth scanning this element (i.e there is a chance to find useful
-	/// annotation).
+	/// Check if it is worth scanning this element (i.e. there is a chance to find useful
+	/// annotations).
 	///
 	/// @param elementType The element class type.
 	/// @return `true` if element should be scanned, `false` otherwise.

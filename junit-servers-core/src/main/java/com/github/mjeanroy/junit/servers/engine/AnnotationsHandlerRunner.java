@@ -42,7 +42,7 @@ import static com.github.mjeanroy.junit.servers.engine.HttpClientAnnotationHandl
 import static com.github.mjeanroy.junit.servers.engine.ServerAnnotationHandler.newServerAnnotationHandler;
 import static java.util.Arrays.asList;
 
-/// An engine that will handle various annotations defined by Junit-Servers:
+/// An engine that will handle various annotations, declared on fields of the test class, defined by Junit-Servers:
 /// - [com.github.mjeanroy.junit.servers.annotations.TestServer]
 /// - [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration]
 /// - [com.github.mjeanroy.junit.servers.annotations.TestHttpClient]
@@ -54,7 +54,7 @@ public class AnnotationsHandlerRunner extends AbstractTestRunner {
 	/// List of handlers.
 	private final List<AnnotationHandler> handlers;
 
-	/// Create test lifecycle engine that will setup following Junit-Servers annotations declared in test class:
+	/// Create test lifecycle engine that will set up following Junit-Servers annotations declared in test class:
 	/// - [com.github.mjeanroy.junit.servers.annotations.TestServer]
 	/// - [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration]
 	/// - [com.github.mjeanroy.junit.servers.annotations.TestHttpClient]
@@ -90,7 +90,7 @@ public class AnnotationsHandlerRunner extends AbstractTestRunner {
 
 	/// Process handlers.
 	///
-	/// @param target Target class (i.e tested class).
+	/// @param target Target instance (i.e. test class instance).
 	/// @param before Flag to know if handler has to run "before" phase or "after" phase.
 	private void process(Object target, boolean before) {
 		List<Field> fields = findAllFields(target.getClass());
@@ -103,7 +103,7 @@ public class AnnotationsHandlerRunner extends AbstractTestRunner {
 
 	/// Process field for given handler.
 	///
-	/// @param target Target class (i.e tested class).
+	/// @param target Target instance (i.e. test class instance).
 	/// @param handler Handler.
 	/// @param field Field.
 	/// @param before Flag to know if handler has to run "before" phase or "after" phase.
@@ -117,9 +117,9 @@ public class AnnotationsHandlerRunner extends AbstractTestRunner {
 		}
 	}
 
-	/// Process given annotations for given field.
+	/// Process given annotation for given field.
 	///
-	/// @param target Class target.
+	/// @param target Target instance (i.e. test class instance).
 	/// @param handler The handler being processed.
 	/// @param field The annotated field.
 	/// @param before If the handler should run the "before" step or the "after" step.

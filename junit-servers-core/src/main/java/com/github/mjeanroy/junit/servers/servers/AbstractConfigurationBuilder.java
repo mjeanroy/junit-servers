@@ -44,7 +44,7 @@ import static com.github.mjeanroy.junit.servers.servers.AbstractConfiguration.DE
 import static com.github.mjeanroy.junit.servers.servers.AbstractConfiguration.DEFAULT_PORT;
 import static com.github.mjeanroy.junit.servers.servers.AbstractConfiguration.DEFAULT_WEBAPP;
 
-/// Builder for [AbstractConfiguration] instances, should be extended by custom configuration implementation.
+/// Builder for [AbstractConfiguration] instances, should be extended by custom configuration implementations.
 ///
 /// @param <SELF> Type of extended builder.
 /// @param <CONFIG> Type of [AbstractConfiguration] implementation.
@@ -90,7 +90,7 @@ public abstract class AbstractConfigurationBuilder<SELF extends AbstractConfigur
 	/// @see AbstractConfiguration#getOverrideDescriptor()
 	private String overrideDescriptor;
 
-	/// Build default configuration.
+	/// Create builder initialized with default values.
 	protected AbstractConfigurationBuilder() {
 		this.path = DEFAULT_PATH;
 		this.webapp = DEFAULT_WEBAPP;
@@ -191,7 +191,7 @@ public abstract class AbstractConfigurationBuilder<SELF extends AbstractConfigur
 	///
 	/// @param webapp New [#webapp] value (the absolute path will be used).
 	/// @return this
-	/// @throws NullPointerException If `webapp` is null.
+	/// @throws NullPointerException If `webapp` is `null`.
 	public SELF withWebapp(File webapp) {
 		notNull(webapp, "webapp");
 		this.webapp = webapp.getAbsolutePath();
@@ -200,7 +200,7 @@ public abstract class AbstractConfigurationBuilder<SELF extends AbstractConfigur
 
 	/// Change [#port] value.
 	///
-	/// @param port New [#port] value.
+	/// @param port New [#port] value (zero means that a random port will be used).
 	/// @return this
 	/// @throws IllegalArgumentException If `port` is strictly lower than zero.
 	public SELF withPort(int port) {
@@ -217,13 +217,14 @@ public abstract class AbstractConfigurationBuilder<SELF extends AbstractConfigur
 		return self();
 	}
 
-	/// Add new property entry to the [#envProperties] map.
+	/// Add new system property entry to the [#envProperties] map (if the property has already
+	/// been added, its value is overwritten).
 	///
 	/// @param name Property name.
 	/// @param value Property value.
 	/// @return this
 	/// @throws NullPointerException If `name` or `value` are `null`.
-	/// @throws IllegalArgumentException if `name` is empty or blank.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
 	public SELF withProperty(String name, String value) {
 		this.envProperties.put(
 			notBlank(name, "name"),
@@ -236,25 +237,26 @@ public abstract class AbstractConfigurationBuilder<SELF extends AbstractConfigur
 	///
 	/// @param hook Hook.
 	/// @return this
-	/// @throws NullPointerException if `hook` is `null`.
+	/// @throws NullPointerException If `hook` is `null`.
 	public SELF withHook(Hook hook) {
 		this.hooks.add(notNull(hook, "hook"));
 		return self();
 	}
 
-	/// Change [#parentClassLoader] value.
+	/// Change [#parentClassLoader] value, using the classloader of the given class.
 	///
-	/// @param cls The class that will be used to get classloader.
+	/// @param cls The class that will be used to get the classloader.
 	/// @return this
+	/// @throws NullPointerException If `cls` is `null`.
 	public SELF withParentClassLoader(Class<?> cls) {
 		notNull(cls, "Base class");
 		return withParentClassLoader(cls.getClassLoader());
 	}
 
-	/// Change [#parentClassLoader] value.
+	/// Change [#parentClassLoader] value, using a new [URLClassLoader] created with given URLs.
 	///
 	/// @param classpath New classpath entry.
-	/// @param others Other (optional) classpath urls.
+	/// @param others Other (optional) classpath URLs.
 	/// @return this
 	public SELF withParentClasspath(URL classpath, URL... others) {
 		Set<URL> classpathUrls = new HashSet<>();
@@ -263,9 +265,11 @@ public abstract class AbstractConfigurationBuilder<SELF extends AbstractConfigur
 		return withParentClasspath(classpathUrls);
 	}
 
-	/// Change [#parentClassLoader] value.
+	/// Change [#parentClassLoader] value, using a new [URLClassLoader] created with given URLs.
 	///
-	/// @param classpath New [#parentClassLoader] value.
+	/// If the given collection is empty, the [#parentClassLoader] is left unchanged.
+	///
+	/// @param classpath The classpath URLs of the new [#parentClassLoader].
 	/// @return this
 	public SELF withParentClasspath(Collection<URL> classpath) {
 		int nbUrls = classpath.size();
@@ -283,7 +287,7 @@ public abstract class AbstractConfigurationBuilder<SELF extends AbstractConfigur
 		return self();
 	}
 
-	/// Change [#overrideDescriptor] (path of the custom web.xml file descriptor=.
+	/// Change [#overrideDescriptor] (path of the custom web.xml file descriptor).
 	///
 	/// @param overrideDescriptor The new [#overrideDescriptor] value.
 	/// @return this

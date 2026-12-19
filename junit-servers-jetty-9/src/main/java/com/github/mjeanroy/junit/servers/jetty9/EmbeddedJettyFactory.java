@@ -48,6 +48,7 @@ public final class EmbeddedJettyFactory extends AbstractEmbeddedJettyFactory<Emb
 	/// @param testClass The test class.
 	/// @param configuration The configuration to use, may be `null`.
 	/// @return Created embedded jetty instance.
+	/// @throws IllegalJettyConfigurationException If `configuration` is not an instance of [EmbeddedJettyConfiguration].
 	public static EmbeddedJetty createFrom(Class<?> testClass, AbstractConfiguration configuration) {
 		if (configuration == null) {
 			return createFrom(testClass);

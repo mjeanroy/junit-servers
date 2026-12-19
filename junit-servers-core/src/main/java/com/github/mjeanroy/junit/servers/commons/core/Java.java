@@ -24,7 +24,7 @@
 
 package com.github.mjeanroy.junit.servers.commons.core;
 
-/// Static Java Utilities.
+/// Static Java utilities.
 ///
 /// **Internal API**: these methods are part of the internal API and may be removed, have their signature change,
 /// or have their access level decreased from public to protected, package, or private in future versions without notice.
@@ -43,16 +43,16 @@ public final class Java {
 	/// The parsed Java Version.
 	private static final int JAVA_MAJOR_VERSION = parseJavaVersion();
 
-	/// Check if runtime java version is at least Java 9.
+	/// Check if runtime Java version is at least Java 9.
 	///
 	/// @return `true` if current Java version is at least Java 9, `false` otherwise.
 	public static boolean isPostJdk9() {
 		return JAVA_MAJOR_VERSION >= 9;
 	}
 
-	/// Parse java version.
+	/// Parse Java version (i.e. the major version, such as `8` for `"1.8"` or `17` for `"17"`).
 	///
-	/// @return The JAVA Version.
+	/// @return The Java major version.
 	private static int parseJavaVersion() {
 		String[] parts = JAVA_SPECIFICATION_VERSION.split("\\.");
 		int nbParts = parts.length;

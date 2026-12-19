@@ -56,10 +56,11 @@ import static com.github.mjeanroy.junit.servers.jupiter.JunitServerExtensionLife
 import static com.github.mjeanroy.junit.servers.jupiter.JunitServerExtensionLifecycle.PER_METHOD;
 import static org.junit.platform.commons.support.AnnotationSupport.findAnnotation;
 
-/// Extension for Junit Jupiter.
-/// This jupiter will:
-/// - Inject an embedded server **before all** tests and stop it **after all** tests.
-/// - Read server configuration annotated with [TestServerConfiguration]
+/// Extension for JUnit Jupiter.
+/// This extension will:
+/// - Start an embedded server **before all** tests and stop it **after all** tests (see
+///   [JunitServerExtensionLifecycle] for other lifecycles).
+/// - Read server configuration from the static field or static method annotated with [TestServerConfiguration].
 /// - Resolve parameters of type (or any parameters inheriting from):
 ///   - [EmbeddedServer]
 ///   - [AbstractConfiguration]
@@ -69,7 +70,7 @@ import static org.junit.platform.commons.support.AnnotationSupport.findAnnotatio
 ///   - [TestServerConfiguration]
 ///   - [TestHttpClient]
 ///
-/// **Note that it is strongly recommended to use parameter instead instead of class injection.**
+/// **Note that it is strongly recommended to use parameter injection instead of field injection.**
 ///
 /// For example:
 ///
@@ -141,13 +142,13 @@ public class JunitServerExtension implements BeforeAllCallback, AfterAllCallback
 	/// The extension namespace.
 	private final Namespace namespace;
 
-	/// Create the jupiter with default server that will be automatically detected using the Service Provider
+	/// Create the extension with default server that will be automatically detected using the Service Provider
 	/// API.
 	public JunitServerExtension() {
 		this(null, null, null);
 	}
 
-	/// Create the jupiter with default server that will be automatically detected using the Service Provider
+	/// Create the extension with default server that will be automatically detected using the Service Provider
 	/// API.
 	///
 	/// @param lifecycle The extension lifecycle.
@@ -156,7 +157,7 @@ public class JunitServerExtension implements BeforeAllCallback, AfterAllCallback
 		this(notNull(lifecycle, "lifecycle"), null, null);
 	}
 
-	/// Create the jupiter with given server to start/stop before/after tests.
+	/// Create the extension with given server to start/stop before/after tests.
 	///
 	/// @param server The embedded server to use.
 	/// @throws NullPointerException If `server` is `null`.
@@ -164,29 +165,26 @@ public class JunitServerExtension implements BeforeAllCallback, AfterAllCallback
 		this(null, null, notNull(server, "server"));
 	}
 
-	/// Create the jupiter with given server to start/stop before/after tests.
+	/// Create the extension with given server to start/stop before/after tests.
 	///
 	/// @param lifecycle The extension lifecycle.
 	/// @param server The embedded server to use.
-	/// @throws NullPointerException If `server` is `null`.
-	/// @throws NullPointerException If `lifecycle` is `null`.
+	/// @throws NullPointerException If `lifecycle` or `server` is `null`.
 	public JunitServerExtension(JunitServerExtensionLifecycle lifecycle, EmbeddedServer<?> server) {
 		this(notNull(lifecycle, "lifecycle"), null, notNull(server, "server"));
 	}
 
-	/// Create the jupiter with given server configuration.
+	/// Create the extension with given server configuration.
 	///
-	/// @param configuration The embedded server configuration to use.
-	/// @throws NullPointerException If `configuration` is `null`.
+	/// @param configuration The embedded server configuration to use (if `null`, the configuration is read from the test class).
 	public JunitServerExtension(AbstractConfiguration configuration) {
 		this(null, configuration, null);
 	}
 
-	/// Create the jupiter with given server configuration.
+	/// Create the extension with given server configuration.
 	///
 	/// @param lifecycle The extension lifecycle.
-	/// @param configuration The embedded server configuration to use.
-	/// @throws NullPointerException If `configuration` is `null`.
+	/// @param configuration The embedded server configuration to use (if `null`, the configuration is read from the test class).
 	/// @throws NullPointerException If `lifecycle` is `null`.
 	public JunitServerExtension(JunitServerExtensionLifecycle lifecycle, AbstractConfiguration configuration) {
 		this(notNull(lifecycle, "lifecycle"), configuration, null);
@@ -233,7 +231,7 @@ public class JunitServerExtension implements BeforeAllCallback, AfterAllCallback
 		//   All stored values that are instances of CloseableResource are notified by an invocation of their close()
 		//   method in the inverse order they were added in.
 		//
-		// Said differently: since JunitServerExtensionContext implements CloseableResource, no need to explicitely stop
+		// Said differently: since JunitServerExtensionContext implements CloseableResource, no need to explicitly stop
 		// and close it, it's automatically done by JUnit when the store is closed.
 	}
 
@@ -270,7 +268,7 @@ public class JunitServerExtension implements BeforeAllCallback, AfterAllCallback
 		//   All stored values that are instances of CloseableResource are notified by an invocation of their close()
 		//   method in the inverse order they were added in.
 		//
-		// Said differently: since JunitServerExtensionContext implements CloseableResource, no need to explicitely stop
+		// Said differently: since JunitServerExtensionContext implements CloseableResource, no need to explicitly stop
 		// and close it, it's automatically done by JUnit when the store is closed.
 	}
 
@@ -321,8 +319,8 @@ public class JunitServerExtension implements BeforeAllCallback, AfterAllCallback
 	/// Instantiate server (implementation to use is automatically detected using the Service Provider
 	/// API).
 	///
-	/// @param testClass The test class instance.
-	/// @param configuration The embedded server configuration to use.
+	/// @param testClass The test class.
+	/// @param configuration The embedded server configuration to use (if `null`, the configuration is read from the test class).
 	/// @return The embedded server.
 	protected EmbeddedServer<?> instantiateServer(Class<?> testClass, AbstractConfiguration configuration) {
 		log.debug("Instantiating embedded server for test class: {}", testClass);

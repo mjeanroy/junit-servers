@@ -34,56 +34,65 @@ public interface HttpRequest {
 	/// @return The request endpoint.
 	HttpUrl getEndpoint();
 
-	/// Return http request method.
+	/// Return HTTP request method.
 	///
 	/// @return Method.
 	HttpMethod getMethod();
 
-	/// Add header.
+	/// Add header: if a header with the same name has already been added, it is replaced.
 	///
 	/// @param name Header name.
 	/// @param value Header value.
 	/// @return Http request that can be used for chaining.
 	/// @throws NullPointerException If `name` or `value` is `null`.
-	/// @throws IllegalArgumentException if `name` is blank.
+	/// @throws IllegalArgumentException If `name` is blank.
 	/// @see HttpRequest#addHeader(HttpHeader)
 	HttpRequest addHeader(String name, String value);
 
-	/// Add header.
+	/// Add header: if a header with the same name has already been added, it is replaced.
 	///
 	/// @param header The header.
 	/// @return Http request that can be used for chaining.
 	/// @throws NullPointerException If `header` is `null`.
 	HttpRequest addHeader(HttpHeader header);
 
-	/// Add query parameters: a query parameter is a parameter that will
+	/// Add query parameter: a query parameter is a parameter that will
 	/// follow the `?` character in the request URL ([RFC 3986](https://tools.ietf.org/html/rfc3986#section-3.4)).
+	///
+	/// If a parameter with the same name has already been added, it is replaced.
 	///
 	/// @param name Parameter name.
 	/// @param value Parameter value.
 	/// @return Http request that can be used for chaining.
+	/// @throws NullPointerException If `name` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
 	HttpRequest addQueryParam(String name, String value);
 
 	/// Add collection of query parameters: a query parameter is a parameter that will
 	/// follow the `?` character in the request URL ([RFC 3986](https://tools.ietf.org/html/rfc3986#section-3.4)).
 	///
+	/// If a parameter with the same name has already been added, it is replaced.
+	///
 	/// @param parameter Parameter.
 	/// @param parameters Optional next parameters.
 	/// @return Http request that can be used for chaining.
+	/// @throws NullPointerException If one of the parameters is `null`.
 	HttpRequest addQueryParams(HttpParameter parameter, HttpParameter... parameters);
 
 	/// Set request body.
-	/// This method should be used for `"POST"`, `"PUT"` or `"PATCH"` request only, otherwise
+	/// This method should be used for `"POST"`, `"PUT"`, `"PATCH"` or `"DELETE"` requests only, otherwise
 	/// it will throw [UnsupportedOperationException] exception.
 	///
 	/// @param body Body request.
 	/// @return Http request that can be used for chaining.
-	/// @throws UnsupportedOperationException If request method does not allow body (i.e `GET`, `HEAD` or `DELETE`).
+	/// @throws NullPointerException If `body` is `null`.
+	/// @throws UnsupportedOperationException If request method does not allow body (i.e. `GET` or `HEAD`).
+	/// @see HttpMethod#isBodyAllowed()
 	HttpRequest setBody(HttpRequestBody body);
 
-	/// Most library (such as jQuery) add automatically header
-	/// named "X-Requested-With" with value "XMLHttpRequest", this
-	/// method add this header and can be used to simulate ajax
+	/// Most libraries (such as jQuery) automatically add a header
+	/// named "X-Requested-With" with value "XMLHttpRequest": this
+	/// method adds this header and can be used to simulate an AJAX
 	/// call.
 	///
 	/// @return Http request that can be used for chaining.
@@ -94,6 +103,7 @@ public interface HttpRequest {
 	/// Add header to specify that content type is `"application/x-www-form-urlencoded"` ([RFC](https://tools.ietf.org/html/draft-hoehrmann-urlencoded-01)).
 	///
 	/// @return Http request that can be used for chaining.
+	/// @see HttpHeaders#CONTENT_TYPE
 	/// @see MediaType#APPLICATION_FORM_URL_ENCODED
 	HttpRequest asFormUrlEncoded();
 
@@ -129,6 +139,8 @@ public interface HttpRequest {
 	///
 	/// @param lang Accepted languages.
 	/// @return Http request that can be used for chaining.
+	/// @throws NullPointerException If `lang` is `null`.
+	/// @throws IllegalArgumentException If `lang` is empty or blank.
 	/// @see HttpHeaders#ACCEPT_LANGUAGE
 	HttpRequest acceptLanguage(String lang);
 
@@ -146,42 +158,43 @@ public interface HttpRequest {
 	/// @see HttpHeaders#REFERER
 	HttpRequest addReferer(String referer);
 
-	/// Add `Accept-Encoding` header ([RCC 7231](https://tools.ietf.org/html/rfc7231#section-5.3.4)).
+	/// Add `Accept-Encoding` header ([RFC 7231](https://tools.ietf.org/html/rfc7231#section-5.3.4)).
 	///
 	/// @param encoding Encoding value.
 	/// @return Http request that can be used for chaining.
 	/// @see HttpHeaders#ACCEPT_ENCODING
 	HttpRequest addAcceptEncoding(String encoding);
 
-	/// Add `Accept-Encoding` header with `"gzip, deflate"` value ([RCC 7231](https://tools.ietf.org/html/rfc7231#section-5.3.4)).
+	/// Add `Accept-Encoding` header with `"gzip, deflate"` value ([RFC 7231](https://tools.ietf.org/html/rfc7231#section-5.3.4)).
 	///
 	/// @return Http request that can be used for chaining.
 	/// @see HttpHeaders#ACCEPT_ENCODING
 	/// @see #addAcceptEncoding(String)
 	HttpRequest acceptGzip();
 
-	/// Add `User-Agent` header to http request ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-14.43)).
+	/// Add `User-Agent` header to HTTP request ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-14.43)).
 	///
 	/// @param userAgent User-Agent value.
 	/// @return Http request that can be used for chaining.
 	/// @see HttpHeaders#USER_AGENT
 	HttpRequest withUserAgent(String userAgent);
 
-	/// Add cookie to http request.
+	/// Add cookie to HTTP request.
 	///
 	/// See:
-	/// - [MDN](https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Cookie)
+	/// - [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie)
 	/// - [RFC 6265](https://tools.ietf.org/html/rfc6265#section-5.4)
 	///
 	/// @param cookie Cookie.
 	/// @return Http request that can be used for chaining.
+	/// @throws NullPointerException If `cookie` is `null`.
 	/// @see HttpHeaders#COOKIE
 	HttpRequest addCookie(Cookie cookie);
 
-	/// Add cookie to http request.
+	/// Add cookie to HTTP request.
 	///
 	/// See:
-	/// - [MDN](https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Cookie)
+	/// - [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Cookie)
 	/// - [RFC 6265](https://tools.ietf.org/html/rfc6265#section-5.4)
 	///
 	/// @param name Cookie name.
@@ -203,7 +216,7 @@ public interface HttpRequest {
 	HttpRequest addIfNoneMatch(String etag);
 
 	/// Add `If-Match` header with expected value ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-3.1)).
-	/// This header should work with ETag header sent by server
+	/// This header should work with `ETag` header sent by server
 	/// response.
 	///
 	/// @param etag ETag value.
@@ -211,24 +224,26 @@ public interface HttpRequest {
 	/// @see HttpHeaders#IF_MATCH
 	HttpRequest addIfMatch(String etag);
 
-	/// Add `If-Modified-Since` value with expected date, date will be translated
-	/// as GMT raw ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-3.3)).
+	/// Add `If-Modified-Since` header with expected date, date will be formatted
+	/// as an HTTP date in GMT ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-3.3)).
 	///
 	/// @param date Date.
 	/// @return Http request that can be used for chaining.
+	/// @throws NullPointerException If `date` is `null`.
 	/// @see HttpHeaders#IF_MODIFIED_SINCE
 	HttpRequest addIfModifiedSince(Date date);
 
-	/// Add `If-Unmodified-Since` value with expected date, date will be translated
-	/// as GMT raw ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-3.4)).
+	/// Add `If-Unmodified-Since` header with expected date, date will be formatted
+	/// as an HTTP date in GMT ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-3.4)).
 	///
 	/// @param date Date.
 	/// @return Http request that can be used for chaining.
+	/// @throws NullPointerException If `date` is `null`.
 	/// @see HttpHeaders#IF_UNMODIFIED_SINCE
 	HttpRequest addIfUnmodifiedSince(Date date);
 
-	/// Add `X-Http-Method-Override` value with HTTP verb to override.
-	/// This method is generally used with `POST` request to override
+	/// Add `X-Http-Method-Override` header with HTTP verb to override.
+	/// This method is generally used with `POST` requests to simulate
 	/// `PUT` or `DELETE` requests.
 	///
 	/// @param method Http method to override.
@@ -236,49 +251,50 @@ public interface HttpRequest {
 	/// @see HttpHeaders#X_HTTP_METHOD_OVERRIDE
 	HttpRequest addXHttpMethodOverride(String method);
 
-	/// Add CSRF Token to http header (`X-Csrf-Token` header).
+	/// Add CSRF Token to HTTP request (`X-Csrf-Token` header).
 	///
 	/// @param token Token value.
 	/// @return Http request that can be used for chaining.
 	/// @see HttpHeaders#X_CSRF_TOKEN
 	HttpRequest addCsrfToken(String token);
 
-	/// Add @{code X-Http-Method-Override} value with `PUT` value.
+	/// Add `X-Http-Method-Override` header with `PUT` value.
 	///
 	/// @return Http request that can be used for chaining.
 	/// @see HttpHeaders#X_HTTP_METHOD_OVERRIDE
 	/// @see #addXHttpMethodOverride(String)
 	HttpRequest overridePut();
 
-	/// Add `X-Http-Method-Override` value with `DELETE` value.
+	/// Add `X-Http-Method-Override` header with `DELETE` value.
 	///
 	/// @return Http request that can be used for chaining.
 	/// @see HttpHeaders#X_HTTP_METHOD_OVERRIDE
 	/// @see #addXHttpMethodOverride(String)
 	HttpRequest overrideDelete();
 
-	/// Execute request and return http response: execution is synchronous and will block until
+	/// Execute request and return HTTP response: execution is synchronous and will block until
 	/// response is available.
 	///
 	/// @return Http response.
+	/// @throws com.github.mjeanroy.junit.servers.exceptions.HttpClientException If an error occurs while executing the request.
 	HttpResponse execute();
 
-	/// Execute request and return http response: execution is synchronous and will block until
+	/// Execute request and return HTTP response: execution is synchronous and will block until
 	/// response is available.
 	///
-	/// This method automatically add json header (i.e
+	/// This method automatically adds JSON headers (i.e.
 	/// methods [#asJson] and [#acceptJson] will be automatically
-	/// be called before execution).
+	/// called before execution).
 	///
 	/// @return Http response.
 	/// @see #acceptJson()
 	/// @see #asJson()
 	HttpResponse executeJson();
 
-	/// Execute request and return http response: execution is synchronous and will block until
+	/// Execute request and return HTTP response: execution is synchronous and will block until
 	/// response is available.
 	///
-	/// This method automatically add xml header (i.e
+	/// This method automatically adds XML headers (i.e.
 	/// methods [#asXml] and [#acceptXml] will be automatically
 	/// called before execution).
 	///

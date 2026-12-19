@@ -45,7 +45,7 @@ import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notNu
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#APACHE_HTTP_CLIENT
 public class ApacheHttpClient extends AbstractHttpClient {
 
-	/// Create new http client using default internal client.
+	/// Create new HTTP client using default internal client and default configuration.
 	///
 	/// @param server Embedded server.
 	/// @return Http client.
@@ -55,7 +55,7 @@ public class ApacheHttpClient extends AbstractHttpClient {
 		return newApacheHttpClient(configuration, server);
 	}
 
-	/// Create new http client using custom configuration.
+	/// Create new HTTP client using custom configuration.
 	///
 	/// @param configuration Client configuration.
 	/// @param server Embedded server.
@@ -74,8 +74,8 @@ public class ApacheHttpClient extends AbstractHttpClient {
 	/// The `close` flag.
 	private final AtomicBoolean destroyed;
 
-	/// Internal apache http client.
-	/// This http client will be closed when http client
+	/// Internal apache HTTP client.
+	/// This HTTP client will be closed when HTTP client
 	/// is destroyed.
 	private final CloseableHttpClient client;
 

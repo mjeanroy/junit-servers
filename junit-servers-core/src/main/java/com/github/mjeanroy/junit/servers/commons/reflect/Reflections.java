@@ -55,8 +55,8 @@ public final class Reflections {
 	private Reflections() {
 	}
 
-	/// Get all fields on given object and look for fields of
-	/// super classes.
+	/// Get all fields declared on given class, and on its
+	/// superclasses.
 	///
 	/// @param type Class to inspect.
 	/// @return Fields.
@@ -83,13 +83,13 @@ public final class Reflections {
 	/// Get all static methods on given class object.
 	///
 	/// @param type Class to inspect.
-	/// @return Fields.
+	/// @return Methods.
 	private static Stream<Method> findStaticMethods(Class<?> type) {
 		return Arrays.stream(type.getDeclaredMethods()).filter(method -> isStatic(method.getModifiers()));
 	}
 
-	/// Get all static fields on given class object
-	/// annotated with given annotation.
+	/// Get all static fields declared on given class object
+	/// annotated with given annotation (fields declared on superclasses are not inspected).
 	///
 	/// @param type Class to inspect.
 	/// @param annotationClass Annotation class.
@@ -99,12 +99,12 @@ public final class Reflections {
 		return findStaticFields(type).filter(field -> isAnnotationPresent(field, annotationClass)).collect(Collectors.toList());
 	}
 
-	/// Get all static methods on given class object
-	/// annotated with given annotation.
+	/// Get all static methods declared on given class object
+	/// annotated with given annotation (methods declared on superclasses are not inspected).
 	///
 	/// @param type Class to inspect.
 	/// @param annotationClass Annotation class.
-	/// @return Fields.
+	/// @return Methods.
 	public static List<Method> findStaticMethodsAnnotatedWith(Class<?> type, Class<? extends Annotation> annotationClass) {
 		log.trace("Extract static methods of class {} annotated with {}", type, annotationClass);
 		return findStaticMethods(type).filter(method -> isAnnotationPresent(method, annotationClass)).collect(Collectors.toList());
@@ -115,7 +115,7 @@ public final class Reflections {
 	/// @param instance Instance.
 	/// @param field Field.
 	/// @param value Field value.
-	/// @throws ReflectionException if set operation is not permitted.
+	/// @throws ReflectionException If set operation is not permitted.
 	public static void setter(Object instance, Field field, Object value) {
 		boolean forceAccess = false;
 
@@ -142,18 +142,20 @@ public final class Reflections {
 	/// @param field Field.
 	/// @param <T> Type of expected value.
 	/// @return Value of static field.
+	/// @throws ReflectionException If get operation is not permitted.
 	public static <T> T getter(Field field) {
 		return getter(null, field);
 	}
 
 	/// Get value of field on target object.
-	/// If target is null, it means that field is static and do not
+	/// If target is `null`, it means that field is static and does not
 	/// need any target instance.
 	///
 	/// @param target Target object.
 	/// @param field Field.
 	/// @param <T> Type of expected value.
 	/// @return Field value.
+	/// @throws ReflectionException If get operation is not permitted.
 	@SuppressWarnings("unchecked")
 	public static <T> T getter(Object target, Field field) {
 		boolean forceAccess = false;
@@ -181,6 +183,7 @@ public final class Reflections {
 	/// @param method The method to invoke.
 	/// @param <T> Return type.
 	/// @return The result of the method invocation.
+	/// @throws ReflectionException If method cannot be invoked, or if method throws an exception.
 	@SuppressWarnings("unchecked")
 	public static <T> T invoke(Method method) {
 		boolean forceAccess = false;

@@ -37,8 +37,8 @@ final class HttpTestUtils {
 	private HttpTestUtils() {
 	}
 
-	/// Encode URL path (i.e replace illegal characters with the percent encoded
-	/// value). For example, a space is replaced by `"%20"` string).
+	/// Encode URL path (i.e. replace illegal characters with the percent encoded
+	/// value). For example, a space is replaced by `"%20"`.
 	///
 	/// @param path The path to encode.
 	/// @return The encoded path.
@@ -52,7 +52,7 @@ final class HttpTestUtils {
 		}
 	}
 
-	/// Encode query parameters: this is almost the same algorithm than [HttpTestUtils#encodeFormParam(String, String)].
+	/// Encode query parameters: this is almost the same algorithm as [HttpTestUtils#encodeFormParam(String, String)].
 	///
 	/// @param name Parameter name.
 	/// @param value Parameter value.
@@ -64,8 +64,8 @@ final class HttpTestUtils {
 	/// Translates a key-value pair into `"application/x-www-form-urlencoded"`
 	/// format using UTF-8 encoding scheme.
 	///
-	/// @param name The key (a.k.a parameter name).
-	/// @param value The value (a.k.a parameter value).
+	/// @param name The key (a.k.a. parameter name).
+	/// @param value The value (a.k.a. parameter value).
 	/// @return The encoded string.
 	static String encodeFormParam(String name, String value) {
 		String encodedName = urlEncode(name);
@@ -73,7 +73,7 @@ final class HttpTestUtils {
 		return encodedName + (encodedValue == null ? "" : "=" + encodedValue);
 	}
 
-	/// Translate date to UTC date that can be used as a HTTP header value.
+	/// Translate date to UTC date that can be used as an HTTP header value.
 	///
 	/// @param year The year.
 	/// @param month The month.

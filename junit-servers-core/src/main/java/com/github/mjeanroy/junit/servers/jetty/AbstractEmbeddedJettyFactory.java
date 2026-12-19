@@ -31,8 +31,16 @@ import static com.github.mjeanroy.junit.servers.commons.reflect.Annotations.find
 import static com.github.mjeanroy.junit.servers.commons.reflect.Classes.instantiate;
 import static com.github.mjeanroy.junit.servers.engine.Servers.findConfiguration;
 
-/// Static factories for [AbstractEmbeddedJetty] that can be used in JUnit 4 Runner implementation
+/// Factory for embedded Jetty servers that can be used in JUnit 4 Runner implementation
 /// or JUnit Jupiter Extension.
+///
+/// The configuration of the embedded Jetty is resolved in this order:
+/// 1. The configuration given in parameter (if not `null`).
+/// 2. The configuration created by the provider defined with the [JettyConfiguration] annotation on the test class.
+/// 3. The configuration defined by a static field or a static method of the test class annotated with
+///    [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration].
+/// 4. The default configuration otherwise.
+///
 ///
 /// @param <EMBEDDED_JETTY> The embedded jetty implementation.
 public abstract class AbstractEmbeddedJettyFactory<
@@ -50,6 +58,7 @@ public abstract class AbstractEmbeddedJettyFactory<
 	///
 	/// @param testClass The test class.
 	/// @return Created embedded jetty instance.
+	/// @throws IllegalJettyConfigurationException If the configuration found is not an instance of [EmbeddedJettyConfiguration].
 	public final EMBEDDED_JETTY instantiateFrom(Class<?> testClass) {
 		return instantiateFrom(testClass, null);
 	}
@@ -59,6 +68,7 @@ public abstract class AbstractEmbeddedJettyFactory<
 	/// @param testClass The test class.
 	/// @param configuration The configuration to use, may be `null`.
 	/// @return Created embedded jetty instance.
+	/// @throws IllegalJettyConfigurationException If the configuration found is not an instance of [EmbeddedJettyConfiguration].
 	public final EMBEDDED_JETTY instantiateFrom(Class<?> testClass, EmbeddedJettyConfiguration configuration) {
 		log.debug("Instantiating embedded jetty for test class: {}", testClass);
 		EmbeddedJettyConfiguration configurationToUse = extractConfiguration(testClass, configuration);

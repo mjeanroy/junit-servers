@@ -31,8 +31,13 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/// Annotation that can be used to specify that a given method or static field is the configuration
-/// to use on embedded container.
+/// Annotation that can be used to specify that a given static method or static field is the configuration
+/// to use on the embedded container.
+///
+/// At most one static method or static field of the test class can be annotated, otherwise a
+/// [com.github.mjeanroy.junit.servers.exceptions.DuplicateConfigurationException] is thrown.
+///
+/// When used on a non-static field, the configuration of the embedded server is injected into that field.
 @Retention(RetentionPolicy.RUNTIME)
 @Target({
 	ElementType.FIELD,

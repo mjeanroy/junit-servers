@@ -24,7 +24,7 @@
 
 package com.github.mjeanroy.junit.servers.utils.commons;
 
-/// A mapper function is a function that takes an argument of type T and return a
+/// A mapper function is a function that takes an argument of type T and returns a
 /// result of type U (U and T may be the same type).
 ///
 /// @param <T> Argument type.

@@ -29,19 +29,22 @@ import com.github.mjeanroy.junit.servers.servers.EmbeddedServer;
 
 /// A provider that can be implemented to provide custom [HttpClient] using the standard SPI.
 ///
+/// When a provider is registered, it is used by the [HttpClientStrategy#AUTO] strategy in place of
+/// the built-in implementations (if several providers are registered, only the first one found is used).
+///
 /// @see java.util.ServiceLoader
 public interface HttpClientProvider {
 
-	/// Instantiate strategy.
+	/// Create a new HTTP client, using the default configuration.
 	///
 	/// @param server The target server.
-	/// @return The new http client instance.
+	/// @return The new HTTP client instance.
 	HttpClient instantiate(EmbeddedServer<? extends AbstractConfiguration> server);
 
-	/// Instantiate strategy with custom configuration.
+	/// Create a new HTTP client with custom configuration.
 	///
 	/// @param configuration HTTP Client configuration.
 	/// @param server The target server.
-	/// @return The new http client instance.
+	/// @return The new HTTP client instance.
 	HttpClient instantiate(HttpClientConfiguration configuration, EmbeddedServer<? extends AbstractConfiguration> server);
 }

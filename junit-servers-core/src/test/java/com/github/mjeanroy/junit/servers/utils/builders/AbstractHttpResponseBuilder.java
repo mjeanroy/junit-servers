@@ -48,7 +48,7 @@ public abstract class AbstractHttpResponseBuilder<T, U> {
 		this.headers = new LinkedHashMap<>();
 	}
 
-	/// Set [#status]
+	/// Set [#status].
 	///
 	/// @param status New [#status]
 	/// @return The builder.
@@ -58,7 +58,7 @@ public abstract class AbstractHttpResponseBuilder<T, U> {
 		return (U) this;
 	}
 
-	/// Set [#body]
+	/// Set [#body].
 	///
 	/// @param body New [#body]
 	/// @return The builder.

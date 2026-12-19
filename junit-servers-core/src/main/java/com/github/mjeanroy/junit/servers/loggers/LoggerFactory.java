@@ -26,10 +26,13 @@ package com.github.mjeanroy.junit.servers.loggers;
 
 import com.github.mjeanroy.junit.servers.commons.reflect.Classes;
 
-/// Static Logger Factory.
+/// Static logger factory: the logger implementation is chosen using classpath detection:
+/// 1. If SLF4J is available, it is used.
+/// 2. Otherwise, if Log4j 2 is available, it is used.
+/// 3. Otherwise, nothing is logged.
 public final class LoggerFactory {
 
-	/// A flag indicating if SL4J is available in the classpath.
+	/// A flag indicating if SLF4J is available in the classpath.
 	private static final boolean SLF4J_AVAILABLE = Classes.isPresent("org.slf4j.LoggerFactory");
 
 	/// A flag indicating if LOG4J2 is available in the classpath.
@@ -41,7 +44,7 @@ public final class LoggerFactory {
 
 	/// Create logger from given class (class name will be used as logger name).
 	///
-	/// @param klass Class name.
+	/// @param klass Class whose name will be used as logger name.
 	/// @return The logger.
 	public static Logger getLogger(Class<?> klass) {
 		if (SLF4J_AVAILABLE) {

@@ -26,7 +26,7 @@ package com.github.mjeanroy.junit.servers.utils.jupiter;
 
 import java.io.ByteArrayOutputStream;
 
-/// A wrapper around out stream, that allow to retrieve it as a string.
+/// A wrapper around out stream, that allows retrieving it as a string.
 public class CaptureSystemOut {
 
 	/// The out stream.

@@ -339,7 +339,7 @@ public abstract class AbstractHttpResponseImplTest<T extends AbstractHttpRespons
 		assertHeader(header, name, value);
 	}
 
-	/// Get a builder instance that will be used to build instance of
+	/// Get a builder instance that will be used to build instances of
 	/// delegated HTTP Response.
 	///
 	/// @return The builder.
@@ -347,7 +347,7 @@ public abstract class AbstractHttpResponseImplTest<T extends AbstractHttpRespons
 
 	/// Create the HTTP response to be tested.
 	///
-	/// @param delegate The delegated (internal implementation).
+	/// @param delegate The delegate (internal implementation).
 	/// @param duration The request duration.
 	/// @return The HTTP response instance.
 	protected abstract V createHttpResponse(U delegate, long duration);

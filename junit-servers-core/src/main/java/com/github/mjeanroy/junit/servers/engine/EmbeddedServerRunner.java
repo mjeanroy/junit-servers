@@ -42,25 +42,25 @@ import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notNu
 import static com.github.mjeanroy.junit.servers.engine.Servers.instantiate;
 
 /// An engine that will handle the embedded server lifecycle:
-/// 1; Start embedded server before running any tests.
-/// 2. Stop embedded server after all tests are run.
+/// 1. Start embedded server before running any tests.
+/// 2. Stop embedded server (and destroy HTTP clients opened with [#getClient()]) after all tests are run.
 public final class EmbeddedServerRunner extends AbstractTestRunner {
 
 	/// Class Logger.
 	private static final Logger log = LoggerFactory.getLogger(EmbeddedServerRunner.class);
 
-	/// Embedded server that will be start and stopped.
+	/// Embedded server that will be started and stopped.
 	private final EmbeddedServer<?> server;
 
-	/// The HTTP clients (will be automatically destroyed in the `after` step.
+	/// The HTTP clients (will be automatically destroyed when the server is stopped).
 	private final Map<HttpClientId, HttpClient> clients;
 
-	/// Create rule with default embedded server.
+	/// Create runner with default embedded server.
 	///
 	/// Embedded server implementation is chosen using
-	/// classpath detection: jetty or tomcat will be instantiate
-	/// if implementation is available on classpath (it means if
-	/// sub-module is imported, it should be enough to instantiate
+	/// classpath detection: jetty or tomcat will be instantiated
+	/// if implementation is available on classpath (it means that importing
+	/// the appropriate sub-module should be enough to instantiate the
 	/// embedded server).
 	///
 	/// The server will automatically use the default configuration,
@@ -69,20 +69,21 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 		this((AbstractConfiguration) null);
 	}
 
-	/// Create rule with embedded server configuration.
+	/// Create runner with embedded server configuration.
 	///
 	/// Embedded server implementation is chosen using
-	/// classpath detection: jetty or tomcat will be instantiate
-	/// if implementation is available on classpath (it means if
-	/// sub-module is imported, it should be enough to instantiate
-	/// embedded server !).
+	/// classpath detection: jetty or tomcat will be instantiated
+	/// if implementation is available on classpath (it means that importing
+	/// the appropriate sub-module should be enough to instantiate the
+	/// embedded server).
 	///
-	/// @param configuration Server configuration.
+	/// @param configuration Server configuration (may be `null` to use the default configuration).
+	/// @throws com.github.mjeanroy.junit.servers.exceptions.ServerImplMissingException If no embedded server implementation can be found.
 	public EmbeddedServerRunner(AbstractConfiguration configuration) {
 		this(instantiate(configuration));
 	}
 
-	/// Create rule with an embedded server.
+	/// Create runner with an embedded server.
 	///
 	/// @param server Embedded server, not null.
 	/// @throws NullPointerException If `server` is `null`.
@@ -91,13 +92,13 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 		this.clients = new HashMap<>();
 	}
 
-	/// Run the BEFORE step of the lifecycle test.
+	/// Run the "before all" step of the test lifecycle: start the embedded server.
 	@Override
 	public void beforeAll() {
 		start();
 	}
 
-	/// Run the AFTER step of the lifecycle test.
+	/// Run the "after all" step of the test lifecycle: stop the embedded server.
 	@Override
 	public void afterAll() {
 		stop();
@@ -111,7 +112,7 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 		server.start();
 	}
 
-	/// Stop embedded server.
+	/// Stop embedded server, and destroy all HTTP clients opened with this runner.
 	///
 	/// @see EmbeddedServer#stop()
 	public void stop() {
@@ -154,7 +155,7 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 		return server.isStarted();
 	}
 
-	/// Get embedded server scheme (a.k.a `"http"` or `"https"`).
+	/// Get embedded server scheme (i.e. `"http"` or `"https"`).
 	///
 	/// @return Scheme.
 	/// @see EmbeddedServer#getScheme()
@@ -162,7 +163,7 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 		return server.getScheme();
 	}
 
-	/// Get embedded server scheme (should be `"localhost"`).
+	/// Get embedded server host (should be `"localhost"`).
 	///
 	/// @return Host.
 	/// @see EmbeddedServer#getHost()
@@ -174,7 +175,7 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 	///
 	/// Note that:
 	/// - If the server is not started, the returned port is the one set in the configuration.
-	/// - Otherwise, the "real" port is returned (the port used by the embedded server)
+	/// - Otherwise, the "real" port is returned (the port used by the embedded server).
 	///
 	/// @return The port.
 	/// @see EmbeddedServer#getPort()
@@ -190,7 +191,7 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 		return server.getPath();
 	}
 
-	/// Get url used to query embedded server.
+	/// Get URL used to query embedded server.
 	///
 	/// @return URL.
 	/// @see EmbeddedServer#getUrl()
@@ -205,7 +206,10 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 		return server;
 	}
 
-	/// Returns HTTP client that can be used against [#server].
+	/// Returns HTTP client that can be used against [#server], using the [HttpClientStrategy#AUTO] strategy
+	/// and the default configuration.
+	///
+	/// Clients are cached (by strategy and configuration) and destroyed when the server is stopped.
 	///
 	/// @return The HTTP client.
 	/// @throws UnsupportedOperationException If the client cannot be returned because of missing implementation.
@@ -213,7 +217,9 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 		return getClient(defaultConfiguration());
 	}
 
-	/// Returns HTTP client that can be used against [#server].
+	/// Returns HTTP client that can be used against [#server], using the [HttpClientStrategy#AUTO] strategy.
+	///
+	/// Clients are cached (by strategy and configuration) and destroyed when the server is stopped.
 	///
 	/// @param configuration The client configuration.
 	/// @return The HTTP client.
@@ -222,7 +228,9 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 		return openClient(HttpClientStrategy.AUTO, configuration);
 	}
 
-	/// Returns HTTP client that can be used against [#server].
+	/// Returns HTTP client that can be used against [#server], using the default configuration.
+	///
+	/// Clients are cached (by strategy and configuration) and destroyed when the server is stopped.
 	///
 	/// @param strategy The strategy to use.
 	/// @return The HTTP client.
@@ -232,6 +240,8 @@ public final class EmbeddedServerRunner extends AbstractTestRunner {
 	}
 
 	/// Returns HTTP client that can be used against [#server].
+	///
+	/// Clients are cached (by strategy and configuration) and destroyed when the server is stopped.
 	///
 	/// @param strategy The strategy to use.
 	/// @param configuration The client configuration.

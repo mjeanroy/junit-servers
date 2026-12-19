@@ -29,6 +29,7 @@ import org.junit.jupiter.api.extension.ExtensionContext;
 /// The embedded server lifecycle:
 /// - Global: only one instance is shared and re-used across all tests.
 /// - Per class: Embedded server is started/stopped before all/after all tests in a given class.
+/// - Per method: Embedded server is started/stopped before/after each test.
 public enum JunitServerExtensionLifecycle {
 	/// Start/stop embedded server before/after all tests in all classes.
 	GLOBAL {
@@ -58,7 +59,7 @@ public enum JunitServerExtensionLifecycle {
 		}
 	},
 
-	/// Start/stop embedded server before/after any tests in a class.
+	/// Start/stop embedded server before/after each test.
 	PER_METHOD {
 		@Override
 		ExtensionContext getExtensionContext(ExtensionContext context) {
@@ -66,5 +67,10 @@ public enum JunitServerExtensionLifecycle {
 		}
 	};
 
+	/// Get the extension context to which the embedded server is bound (the server is stopped
+	/// when this context is closed).
+	///
+	/// @param context The current extension context.
+	/// @return The extension context to use.
 	abstract ExtensionContext getExtensionContext(ExtensionContext context);
 }

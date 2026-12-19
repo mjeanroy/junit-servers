@@ -28,11 +28,11 @@ import com.github.mjeanroy.junit.servers.commons.lang.ToStringBuilder;
 
 import java.util.Objects;
 
-/// Default implementation for cookie object.
+/// An HTTP cookie.
 ///
 /// To build a cookie, use:
-/// - The [Builder] API
-/// - Or one of the static factories in [Cookies] class
+/// - The [Builder] API,
+/// - Or one of the static factories in [Cookies] class.
 ///
 /// Using the builder is easy:
 ///
@@ -51,34 +51,32 @@ import java.util.Objects;
 ///
 /// ```
 ///  Cookie c1 = Cookies.cookie("name", "value");
-///  Cookie c2 = Cookies.cookie("name", "value", "domain", "path", maxAge, expires, true, true);
+///  Cookie c2 = Cookies.cookie("name", "value", "domain", "path", expires, maxAge, true, true);
 /// ```
 public class Cookie {
 
 	/// Cookie name.
-	/// Must not be null, empty or blank.
 	private final String name;
 
 	/// Cookie value.
-	/// Must not be null.
 	private final String value;
 
-	/// Cookie domain.
+	/// Cookie domain (may be `null`).
 	private final String domain;
 
-	/// Cookie path.
+	/// Cookie path (may be `null`).
 	private final String path;
 
-	/// Cookie expires value.
+	/// Cookie expires value (may be `null`).
 	private final Long expires;
 
-	/// Cookie max age.
+	/// Cookie max age (may be `null`).
 	private final Long maxAge;
 
 	/// Secure flag.
 	private final boolean secure;
 
-	/// Http Only flag.
+	/// HTTP-only flag.
 	private final boolean httpOnly;
 
 	// Use static factories
@@ -109,25 +107,25 @@ public class Cookie {
 
 	/// Get cookie domain.
 	///
-	/// @return Cookie domain.
+	/// @return Cookie domain, may be `null`.
 	public String getDomain() {
 		return domain;
 	}
 
 	/// Get cookie path.
 	///
-	/// @return Cookie path.
+	/// @return Cookie path, may be `null`.
 	public String getPath() {
 		return path;
 	}
 
 	/// Get cookie expires value.
-	/// The value is a timestamp.
+	/// The value is a timestamp (in milliseconds).
 	///
-	/// If value is lower than zero, it means that expires
+	/// If value is `null` (or lower than zero), it means that expires
 	/// value has not been set on cookie.
 	///
-	/// @return Expires value.
+	/// @return Expires value, may be `null`.
 	public Long getExpires() {
 		return expires;
 	}
@@ -135,7 +133,7 @@ public class Cookie {
 	/// Cookie max age.
 	/// This is the max validity time in seconds.
 	///
-	/// @return Max age value.
+	/// @return Max age value, may be `null`.
 	public Long getMaxAge() {
 		return maxAge;
 	}
@@ -147,9 +145,9 @@ public class Cookie {
 		return secure;
 	}
 
-	/// Cookie http-only flag.
+	/// Cookie HTTP-only flag.
 	///
-	/// @return Http-Only flag.
+	/// @return HTTP-only flag.
 	public boolean isHttpOnly() {
 		return httpOnly;
 	}
@@ -224,7 +222,7 @@ public class Cookie {
 		/// @see Cookie#secure
 		private boolean secure;
 
-		/// The cookie http-only flag.
+		/// The cookie HTTP-only flag.
 		/// @see Cookie#httpOnly
 		private boolean httpOnly;
 
@@ -264,9 +262,9 @@ public class Cookie {
 			return this;
 		}
 
-		/// Update cookie http-only flag.
+		/// Update cookie HTTP-only flag.
 		///
-		/// @param httpOnly Cookie http-only flag.
+		/// @param httpOnly Cookie HTTP-only flag.
 		/// @return The builder (for chaining).
 		public Builder httpOnly(boolean httpOnly) {
 			this.httpOnly = httpOnly;
@@ -275,7 +273,7 @@ public class Cookie {
 
 		/// Update cookie max-age.
 		///
-		/// @param maxAge Cookie max-age.
+		/// @param maxAge Cookie max-age (in seconds).
 		/// @return The builder (for chaining).
 		public Builder maxAge(long maxAge) {
 			this.maxAge = maxAge;
@@ -284,7 +282,7 @@ public class Cookie {
 
 		/// Update cookie expires value.
 		///
-		/// @param expires Cookie expires.
+		/// @param expires Cookie expires value (timestamp in milliseconds).
 		/// @return The builder (for chaining).
 		public Builder expires(long expires) {
 			this.expires = expires;

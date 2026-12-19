@@ -47,10 +47,10 @@ final class NingAsyncHttpResponse extends AbstractHttpResponse {
 	/// The original response.
 	private final Response response;
 
-	/// Create the response from AsyncHttpClient.
+	/// Create the response from (Ning) AsyncHttpClient.
 	///
 	/// @param response The original response.
-	/// @param duration Request duration.
+	/// @param duration Request duration (in nanoseconds).
 	NingAsyncHttpResponse(Response response, long duration) {
 		super(duration);
 		this.response = notNull(response, "Response");

@@ -38,7 +38,7 @@ public final class DefaultHttpResponse extends AbstractHttpResponse {
 
 	/// Create a default HTTP Response from given values.
 	///
-	/// @param duration Request-Response duration.
+	/// @param duration Request-Response duration (in nanoseconds).
 	/// @param status The response status code.
 	/// @param body The response body.
 	/// @param headers The response headers.
@@ -53,7 +53,7 @@ public final class DefaultHttpResponse extends AbstractHttpResponse {
 	/// The response body.
 	private final String body;
 
-	/// The response headers.
+	/// The response headers, indexed by lower-cased name.
 	private final Map<String, HttpHeader> headers;
 
 	private DefaultHttpResponse(long duration, int status, String body, Collection<HttpHeader> headers) {

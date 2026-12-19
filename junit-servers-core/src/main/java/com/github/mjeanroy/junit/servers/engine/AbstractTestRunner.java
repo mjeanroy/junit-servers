@@ -24,8 +24,8 @@
 
 package com.github.mjeanroy.junit.servers.engine;
 
-/// Abstract skeleton for [TestRunner] where every methods are
-/// implemented as a no operation.
+/// Abstract skeleton for [TestRunner] where every method is
+/// implemented as a no-op.
 class AbstractTestRunner implements TestRunner {
 
 	@Override

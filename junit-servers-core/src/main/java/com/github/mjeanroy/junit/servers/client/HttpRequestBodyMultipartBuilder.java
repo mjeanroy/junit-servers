@@ -35,7 +35,10 @@ import java.util.Objects;
 import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notBlank;
 import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notNull;
 
-/// A builder for [HttpRequestBodyMultipart] request.
+/// A builder for multipart request bodies.
+///
+/// The default content type is `"multipart/form-data"`, and default boundaries are used
+/// unless specified using [#withBoundaries(String)].
 public final class HttpRequestBodyMultipartBuilder {
 
 	/// The content type, default is [MediaType#MULTIPART_FORM_DATA].
@@ -55,8 +58,10 @@ public final class HttpRequestBodyMultipartBuilder {
 
 	/// Define new boundaries value.
 	///
-	/// @param boundaries New [#boundaries]
+	/// @param boundaries New [#boundaries].
 	/// @return The builder.
+	/// @throws NullPointerException If `boundaries` is `null`.
+	/// @throws IllegalArgumentException If `boundaries` is empty or blank.
 	public HttpRequestBodyMultipartBuilder withBoundaries(String boundaries) {
 		this.boundaries = notBlank(boundaries, "boundaries");
 		return this;
@@ -65,9 +70,14 @@ public final class HttpRequestBodyMultipartBuilder {
 	/// Add `"form-data"` part. Instead of a "simple" part, a `Content-Disposition` header
 	/// will be automatically added with this part, such as: `Content-Disposition: form-data; name="<name>"`.
 	///
+	/// If the body is a file body (such as one created with [HttpRequestBodies#fileBody(File)]), the name
+	/// of the file is automatically used as the `filename` attribute of the `Content-Disposition` header.
+	///
 	/// @param body Part body.
-	/// @param name The name attribute of `COntent-Disposition` header.
+	/// @param name The name attribute of `Content-Disposition` header.
 	/// @return The builder.
+	/// @throws NullPointerException If `body` or `name` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
 	public HttpRequestBodyMultipartBuilder addFormDataPart(HttpRequestBody body, String name) {
 		notNull(body, "body");
 		notBlank(name, "name");
@@ -86,12 +96,14 @@ public final class HttpRequestBodyMultipartBuilder {
 
 
 	/// Add `"form-data"` part. Instead of a "simple" part, a `Content-Disposition` header
-	/// will be automatically added with this part, such as: `Content-Disposition: form-data; name="<name>"`.
+	/// will be automatically added with this part, such as: `Content-Disposition: form-data; name="<name>"; filename="<filename>"`.
 	///
 	/// @param body Part body.
 	/// @param name The name attribute of `Content-Disposition` header.
-	/// @param filename The filename attribute `Content-Disposition` header.
+	/// @param filename The filename attribute of `Content-Disposition` header.
 	/// @return The builder.
+	/// @throws NullPointerException If `body`, `name` or `filename` is `null`.
+	/// @throws IllegalArgumentException If `name` or `filename` is empty or blank.
 	public HttpRequestBodyMultipartBuilder addFormDataPart(HttpRequestBody body, String name, String filename) {
 		notNull(body, "body");
 		notBlank(name, "name");
@@ -105,9 +117,11 @@ public final class HttpRequestBodyMultipartBuilder {
 	/// Add `"form-data"` part. Instead of a "simple" part, a `Content-Disposition` header
 	/// will be automatically added with this part, such as: `Content-Disposition: form-data; name="<name>"`.
 	///
-	/// @param name The name attribute of `COntent-Disposition` header.
+	/// @param name The name attribute of `Content-Disposition` header.
 	/// @param value Part raw value.
 	/// @return The builder.
+	/// @throws NullPointerException If `name` or `value` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
 	public HttpRequestBodyMultipartBuilder addFormDataPart(String name, String value) {
 		notBlank(name, "name");
 		notNull(value, "value");
@@ -122,8 +136,10 @@ public final class HttpRequestBodyMultipartBuilder {
 	/// The name of the file in parameter will be automatically used as the `filename` attribute of `Content-Disposition` header.
 	///
 	/// @param file The file being sent.
-	/// @param name The name attribute of `COntent-Disposition` header.
+	/// @param name The name attribute of `Content-Disposition` header.
 	/// @return The builder.
+	/// @throws NullPointerException If `file` or `name` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
 	public HttpRequestBodyMultipartBuilder addFormDataPart(File file, String name) {
 		notNull(file, "file");
 		notBlank(name, "name");
@@ -137,9 +153,11 @@ public final class HttpRequestBodyMultipartBuilder {
 	/// will be automatically added with this part, such as: `Content-Disposition: form-data; name="<name>"; filename="<filename>"`.
 	///
 	/// @param file The file being sent.
-	/// @param name The name attribute of `COntent-Disposition` header.
-	/// @param filename The filename attribute `Content-Disposition` header.
+	/// @param name The name attribute of `Content-Disposition` header.
+	/// @param filename The filename attribute of `Content-Disposition` header.
 	/// @return The builder.
+	/// @throws NullPointerException If `file`, `name` or `filename` is `null`.
+	/// @throws IllegalArgumentException If `name` or `filename` is empty or blank.
 	public HttpRequestBodyMultipartBuilder addFormDataPart(File file, String name, String filename) {
 		notNull(file, "file");
 		notBlank(name, "name");
@@ -152,10 +170,13 @@ public final class HttpRequestBodyMultipartBuilder {
 
 	/// Add `"form-data"` part. Instead of a "simple" part, a `Content-Disposition` header
 	/// will be automatically added with this part, such as: `Content-Disposition: form-data; name="<name>"; filename="<filename>"`.
+	/// The name of the file in parameter will be automatically used as the `filename` attribute of `Content-Disposition` header.
 	///
 	/// @param path The file being sent.
-	/// @param name The name attribute of `COntent-Disposition` header.
+	/// @param name The name attribute of `Content-Disposition` header.
 	/// @return The builder.
+	/// @throws NullPointerException If `path` or `name` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
 	public HttpRequestBodyMultipartBuilder addFormDataPart(Path path, String name) {
 		notNull(path, "path");
 		notBlank(name, "name");
@@ -169,9 +190,11 @@ public final class HttpRequestBodyMultipartBuilder {
 	/// will be automatically added with this part, such as: `Content-Disposition: form-data; name="<name>"; filename="<filename>"`.
 	///
 	/// @param path The file being sent.
-	/// @param name The name attribute of `COntent-Disposition` header.
-	/// @param filename The filename attribute `COntent-Disposition` header.
+	/// @param name The name attribute of `Content-Disposition` header.
+	/// @param filename The filename attribute of `Content-Disposition` header.
 	/// @return The builder.
+	/// @throws NullPointerException If `path`, `name` or `filename` is `null`.
+	/// @throws IllegalArgumentException If `name` or `filename` is empty or blank.
 	public HttpRequestBodyMultipartBuilder addFormDataPart(Path path, String name, String filename) {
 		notNull(path, "path");
 		notBlank(name, "name");
@@ -186,6 +209,7 @@ public final class HttpRequestBodyMultipartBuilder {
 	///
 	/// @param part Part to add.
 	/// @return The builder.
+	/// @throws NullPointerException If `part` is `null`.
 	public HttpRequestBodyMultipartBuilder addPart(HttpRequestBodyPart part) {
 		notNull(part, "part");
 		this.parts.add(part);

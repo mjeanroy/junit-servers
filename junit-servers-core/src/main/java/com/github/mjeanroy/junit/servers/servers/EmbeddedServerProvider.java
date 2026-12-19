@@ -24,9 +24,10 @@
 
 package com.github.mjeanroy.junit.servers.servers;
 
-/// Factory used to create [EmbeddedServerProvider] (should be used with SPI).
+/// Factory used to create [EmbeddedServer] instances (should be registered using the standard SPI,
+/// see [java.util.ServiceLoader]).
 ///
-/// @param <CONFIGURATION> Type of embedded server.
+/// @param <CONFIGURATION> Type of embedded server configuration.
 public interface EmbeddedServerProvider<CONFIGURATION extends AbstractConfiguration> {
 
 	/// Instantiate embedded server with default configuration.

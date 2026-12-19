@@ -54,6 +54,7 @@ public final class EmbeddedTomcatFactory extends AbstractEmbeddedTomcatFactory<E
 	/// @param testClass The test class.
 	/// @param configuration The configuration to use, may be `null`.
 	/// @return Created embedded tomcat instance.
+	/// @throws com.github.mjeanroy.junit.servers.exceptions.IllegalConfigurationException If `configuration` is not an instance of [EmbeddedTomcatConfiguration].
 	public static EmbeddedTomcat createFrom(Class<?> testClass, AbstractConfiguration configuration) {
 		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedTomcatFactory.class);
 

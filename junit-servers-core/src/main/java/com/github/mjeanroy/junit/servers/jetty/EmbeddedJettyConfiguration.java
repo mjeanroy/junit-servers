@@ -27,7 +27,7 @@ package com.github.mjeanroy.junit.servers.jetty;
 /// Jetty configuration settings.
 public class EmbeddedJettyConfiguration extends AbstractEmbeddedJettyConfiguration {
 
-	/// Get configuration builder.
+	/// Create a new configuration builder.
 	///
 	/// @return Builder.
 	public static Builder builder() {

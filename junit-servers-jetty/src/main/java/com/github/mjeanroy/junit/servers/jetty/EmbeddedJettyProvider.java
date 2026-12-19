@@ -28,7 +28,7 @@ import com.github.mjeanroy.junit.servers.loggers.Logger;
 import com.github.mjeanroy.junit.servers.loggers.LoggerFactory;
 import com.github.mjeanroy.junit.servers.servers.EmbeddedServerProvider;
 
-/// Jetty Embedded Server provider, used by the service provider interface from the JDK.
+/// Jetty Embedded Server provider, used by the service provider interface from the JDK (see [java.util.ServiceLoader]).
 ///
 /// @deprecated Use `junit-servers-jetty-9` instead.
 @Deprecated

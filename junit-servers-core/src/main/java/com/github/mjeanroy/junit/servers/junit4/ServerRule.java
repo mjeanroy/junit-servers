@@ -33,20 +33,23 @@ import com.github.mjeanroy.junit.servers.servers.EmbeddedServer;
 /// Rule that can be used to start and stop embedded server.
 /// This rule is automatically used if the [JunitServerRunner] is used.
 ///
-/// This rule should be used as a [org.junit.ClassRule] to start embedded container before all tests and shutdown
-/// after all tests. Here is an example automatic classpath detection:
+/// This rule should be used as a [org.junit.ClassRule] to start embedded container before all tests and shut it
+/// down after all tests. Here is an example using automatic classpath detection:
 ///
 /// ```
 ///   public class Test {
 ///     @ClassRule
-///     public static serverRule = ServerRule();
+///     public static ServerRule serverRule = new ServerRule();
 ///
 ///     @Test
 ///     public void it_should_have_a_port() {
-///       assertTrue(serverRule.getPort() &gt; 0).
+///       assertTrue(serverRule.getPort() > 0);
 ///     }
 ///   }
 /// ```
+///
+/// Note that, unlike [JunitServerRunner], this rule does not inject fields annotated with Junit-Servers
+/// annotations.
 public class ServerRule extends AbstractRule {
 
 	/// The test engine.
@@ -68,7 +71,7 @@ public class ServerRule extends AbstractRule {
 	/// Embedded server implementation is chosen using
 	/// the service provider interface from the JDK.
 	///
-	/// @param configuration Server configuration.
+	/// @param configuration Server configuration (may be `null` to use the default configuration).
 	public ServerRule(AbstractConfiguration configuration) {
 		this.adapter = new EmbeddedServerRunner(configuration);
 	}
@@ -98,7 +101,7 @@ public class ServerRule extends AbstractRule {
 		adapter.start();
 	}
 
-	/// Stop embedded server.
+	/// Stop embedded server (HTTP clients returned by [#getClient()] are also destroyed).
 	///
 	/// @see EmbeddedServer#stop()
 	public void stop() {
@@ -120,7 +123,7 @@ public class ServerRule extends AbstractRule {
 		return adapter.isStarted();
 	}
 
-	/// Get embedded server scheme (a.k.a `"http"` or `"https"`).
+	/// Get embedded server scheme (i.e. `"http"` or `"https"`).
 	///
 	/// @return Scheme.
 	/// @see EmbeddedServer#getScheme()
@@ -128,7 +131,7 @@ public class ServerRule extends AbstractRule {
 		return adapter.getScheme();
 	}
 
-	/// Get embedded server scheme (should be `"localhost"`).
+	/// Get embedded server host (should be `"localhost"`).
 	///
 	/// @return Host.
 	/// @see EmbeddedServer#getHost()
@@ -139,10 +142,8 @@ public class ServerRule extends AbstractRule {
 	/// Get port used by embedded server.
 	///
 	/// Note that:
-	///
-	///     - If the server is not started, the returned port is the one set in the configuration.
-	///     - Otherwise, the "real" port is returned (the port used by the embedded server)
-	///
+	/// - If the server is not started, the returned port is the one set in the configuration.
+	/// - Otherwise, the "real" port is returned (the port used by the embedded server).
 	///
 	/// @return The port.
 	/// @see EmbeddedServer#getPort()
@@ -158,7 +159,7 @@ public class ServerRule extends AbstractRule {
 		return adapter.getPath();
 	}
 
-	/// Get url used to query embedded server.
+	/// Get URL used to query embedded server.
 	///
 	/// @return URL.
 	/// @see EmbeddedServer#getUrl()
@@ -173,7 +174,8 @@ public class ServerRule extends AbstractRule {
 		return adapter.getServer();
 	}
 
-	/// Returns HTTP client that can be used against embedded server.
+	/// Returns HTTP client that can be used against embedded server (the client is automatically
+	/// destroyed when the server is stopped).
 	///
 	/// @return The HTTP client.
 	/// @throws UnsupportedOperationException If the client cannot be returned because of missing implementation.

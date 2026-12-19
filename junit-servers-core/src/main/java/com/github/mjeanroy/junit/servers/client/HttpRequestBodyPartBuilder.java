@@ -49,6 +49,7 @@ final class HttpRequestBodyPartBuilder {
 	///
 	/// @param body The part body.
 	/// @return The part builder.
+	/// @throws NullPointerException If `body` is `null`.
 	static HttpRequestBodyPartBuilder of(HttpRequestBody body) {
 		return new HttpRequestBodyPartBuilder(body);
 	}
@@ -98,9 +99,9 @@ final class HttpRequestBodyPartBuilder {
 	///
 	/// @param header Header.
 	/// @return The builder.
-	/// @throws NullPointerException If `header` is `null`
+	/// @throws NullPointerException If `header` is `null`.
 	/// @throws IllegalArgumentException If header name is the `"Content-Type"` header.
-	/// @throws IllegalStateException If this header has already been added
+	/// @throws IllegalStateException If this header has already been added.
 	HttpRequestBodyPartBuilder addHeader(HttpHeader header) {
 		log.trace("Attempt to add header: {}", header);
 
@@ -131,10 +132,9 @@ final class HttpRequestBodyPartBuilder {
 	/// @param name Header name.
 	/// @param value Header value.
 	/// @return The builder.
-	/// @throws NullPointerException If `name` is `null`
-	/// @throws IllegalArgumentException If `name` is empty or blank
-	/// @throws IllegalArgumentException If header name is the `"Content-Type"` header.
-	/// @throws IllegalStateException If this header has already been added
+	/// @throws NullPointerException If `name` or `value` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank, or if header name is the `"Content-Type"` header.
+	/// @throws IllegalStateException If this header has already been added.
 	HttpRequestBodyPartBuilder addHeader(String name, String value) {
 		return addHeader(
 			HttpHeader.of(name, value)
@@ -145,8 +145,9 @@ final class HttpRequestBodyPartBuilder {
 	///
 	/// @param name Part name.
 	/// @return The builder.
-	/// @throws NullPointerException If `name` is `null`
+	/// @throws NullPointerException If `name` is `null`.
 	/// @throws IllegalArgumentException If `name` is empty, or blank.
+	/// @throws IllegalStateException If the `"Content-Disposition"` header has already been added.
 	HttpRequestBodyPartBuilder asFormData(String name) {
 		notBlank(name, "name");
 
@@ -161,8 +162,9 @@ final class HttpRequestBodyPartBuilder {
 	/// @param name Part name.
 	/// @param filename Filename.
 	/// @return The builder.
-	/// @throws NullPointerException If `name` or `filename` are `null`
+	/// @throws NullPointerException If `name` or `filename` are `null`.
 	/// @throws IllegalArgumentException If `name` or `filename` are empty, or blank.
+	/// @throws IllegalStateException If the `"Content-Disposition"` header has already been added.
 	HttpRequestBodyPartBuilder asFormData(String name, String filename) {
 		notBlank(name, "name");
 		notBlank(filename, "filename");
@@ -206,11 +208,11 @@ final class HttpRequestBodyPartBuilder {
 		return Objects.hash(body, headers);
 	}
 
-	/// Create the `Content-Disposition` header, that can be use as header for multipart form-data
+	/// Create the `Content-Disposition` header, that can be used as header for multipart form-data
 	/// part.
 	///
 	/// @param name The part name.
-	/// @param filename THe filename, may be `null`.
+	/// @param filename The filename, may be `null`.
 	/// @return The header value.
 	private static HttpHeader createContentDispositionHeader(String name, String filename) {
 		return HttpHeader.of(
@@ -218,11 +220,11 @@ final class HttpRequestBodyPartBuilder {
 		);
 	}
 
-	/// Create the `Content-Disposition` header value, that can be use as header for multipart form-data
+	/// Create the `Content-Disposition` header value, that can be used as header for multipart form-data
 	/// part.
 	///
 	/// @param name The part name.
-	/// @param filename THe filename, may be `null`.
+	/// @param filename The filename, may be `null`.
 	/// @return The header value.
 	private static String createContentDispositionHeaderValue(String name, String filename) {
 		List<String> parts = new ArrayList<>(3);
@@ -236,7 +238,8 @@ final class HttpRequestBodyPartBuilder {
 		return String.join("; ", parts);
 	}
 
-	/// Escape given input string to use it in `"Content-Disposition"` header safely.
+	/// Escape given input string to use it in `"Content-Disposition"` header safely (i.e. line feed,
+	/// carriage return and double quote characters are percent-encoded).
 	///
 	/// @param input Input string to escape.
 	/// @return Escaped string.

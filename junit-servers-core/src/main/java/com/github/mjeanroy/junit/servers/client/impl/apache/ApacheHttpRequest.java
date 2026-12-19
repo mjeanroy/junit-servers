@@ -56,7 +56,7 @@ import java.nio.charset.StandardCharsets;
 import static com.github.mjeanroy.junit.servers.client.HttpHeaders.COOKIE;
 import static java.lang.System.nanoTime;
 
-/// Implementation for [HttpRequest] that use [apache http-client](http://hc.apache.org/httpcomponents-client-ga/index.html)
+/// Implementation for [HttpRequest] that uses [apache http-client](http://hc.apache.org/httpcomponents-client-ga/index.html)
 /// under the hood.
 ///
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#APACHE_HTTP_CLIENT
@@ -68,14 +68,14 @@ class ApacheHttpRequest extends AbstractHttpRequest {
 	/// A factory that creates [HttpRequestBase] from given [HttpMethod].
 	private static final ApacheHttpRequestFactory FACTORY = new ApacheHttpRequestFactory();
 
-	/// Original http client, will be used to execute http request.
+	/// Original HTTP client, will be used to execute HTTP request.
 	private final HttpClient client;
 
 	/// Create apache http request.
 	///
-	/// @param client Apache http client.
-	/// @param httpMethod Http method.
-	/// @param endpoint Http request url.
+	/// @param client Apache HTTP client.
+	/// @param httpMethod HTTP method.
+	/// @param endpoint HTTP request URL.
 	ApacheHttpRequest(HttpClient client, HttpMethod httpMethod, HttpUrl endpoint) {
 		super(endpoint, httpMethod);
 		this.client = client;
@@ -122,7 +122,7 @@ class ApacheHttpRequest extends AbstractHttpRequest {
 	}
 
 	/// Create request URI.
-	/// Each additional query parameters will be appended to final URI.
+	/// Each additional query parameter will be appended to final URI.
 	///
 	/// @return Created URI.
 	/// @throws URISyntaxException If an error occurred while building URI.
@@ -137,9 +137,9 @@ class ApacheHttpRequest extends AbstractHttpRequest {
 		return builder.build();
 	}
 
-	/// Add headers to http request.
+	/// Add headers to HTTP request.
 	///
-	/// @param httpRequest Http request in creation.
+	/// @param httpRequest HTTP request in creation.
 	/// @see org.apache.http.HttpRequest#addHeader(Header)
 	private void handleHeaders(HttpRequestBase httpRequest) {
 		for (HttpHeader header : headers.values()) {
@@ -147,9 +147,9 @@ class ApacheHttpRequest extends AbstractHttpRequest {
 		}
 	}
 
-	/// Add cookies to http request.
+	/// Add cookies to HTTP request.
 	///
-	/// @param httpRequest Http request in creation.
+	/// @param httpRequest HTTP request in creation.
 	private void handleCookies(HttpRequestBase httpRequest) {
 		if (!cookies.isEmpty()) {
 			httpRequest.addHeader(COOKIE, Cookies.serialize(cookies));

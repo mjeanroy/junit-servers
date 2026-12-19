@@ -31,7 +31,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/// Annotation that can be used to inject embedded server into unit tests.
+/// Annotation that can be used to inject the embedded server into a field of the test class.
 @Retention(RetentionPolicy.RUNTIME)
 @Target({
 	ElementType.FIELD,

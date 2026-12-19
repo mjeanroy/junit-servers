@@ -46,6 +46,7 @@ public class TomcatServerJunit4Rule extends ServerRule {
 	/// Create rule.
 	///
 	/// @param configuration Tomcat Configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	public TomcatServerJunit4Rule(EmbeddedTomcatConfiguration configuration) {
 		this(new EmbeddedTomcat(configuration));
 	}

@@ -32,13 +32,14 @@ import org.junit.platform.testkit.engine.EngineTestKit;
 
 import java.lang.reflect.Method;
 
-/// Static helpers for unit testing.
+/// Static helpers for unit testing of JUnit Jupiter extensions.
 public final class JupiterExtensionTesting {
 
 	private JupiterExtensionTesting() {
 	}
 
-	/// Run tests
+	/// Run all tests of given test classes with the JUnit Jupiter engine, and ensure that all tests have been
+	/// started and succeeded.
 	///
 	/// @param klass Test class.
 	/// @param otherKlasses Other (optional) test classes.

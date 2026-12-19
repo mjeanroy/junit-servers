@@ -54,7 +54,7 @@ final class ApacheHttpResponse extends AbstractHttpResponse {
 	/// Create the response from Apache HTTP Component.
 	///
 	/// @param response The original response.
-	/// @param duration Request duration.
+	/// @param duration Request duration (in nanoseconds).
 	ApacheHttpResponse(org.apache.http.HttpResponse response, long duration) {
 		super(duration);
 		this.response = notNull(response, "Response");

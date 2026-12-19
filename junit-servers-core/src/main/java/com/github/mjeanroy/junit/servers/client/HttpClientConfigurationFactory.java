@@ -25,6 +25,9 @@
 package com.github.mjeanroy.junit.servers.client;
 
 /// Factory for [HttpClientConfiguration].
+///
+/// Implementations can be used with [com.github.mjeanroy.junit.servers.annotations.TestHttpClient#configuration()]:
+/// in this case, they must have a public no-argument constructor.
 public interface HttpClientConfigurationFactory {
 
 	/// Create configuration.

@@ -35,12 +35,12 @@ import com.github.mjeanroy.junit.servers.servers.EmbeddedServer;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
-/// Implementation of [HttpClient] using [OkHttp](http://square.github.io/okhttp) library from Square.
+/// Implementation of [HttpClient] using [OkHttp](https://square.github.io/okhttp) library from Square.
 ///
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#OK_HTTP3
 public class OkHttpClient extends AbstractHttpClient {
 
-	/// Create new http client using internal http client from ok-http library.
+	/// Create new HTTP client using internal HTTP client from OkHttp library and default configuration.
 	///
 	/// @param server Embedded server.
 	/// @return Http client.
@@ -50,7 +50,7 @@ public class OkHttpClient extends AbstractHttpClient {
 		return newOkHttpClient(configuration, server);
 	}
 
-	/// Create new http client using custom configuration.
+	/// Create new HTTP client using custom configuration.
 	///
 	/// @param configuration Client configuration.
 	/// @param server Embedded server.
@@ -64,13 +64,14 @@ public class OkHttpClient extends AbstractHttpClient {
 		return new OkHttpClient(configuration, server, client);
 	}
 
-	/// Flag to ensure that the http client has been destroyed or not.
+	/// Flag to know if the HTTP client has been destroyed or not.
 	private final AtomicBoolean destroyed;
 
 	/// The native OkHttp client.
 	private final okhttp3.OkHttpClient client;
 
 	/// Create the client.
+	///
 	/// @param server The embedded server that will be queried.
 	/// @param client The internal client.
 	private OkHttpClient(HttpClientConfiguration configuration, EmbeddedServer<?> server, okhttp3.OkHttpClient client) {

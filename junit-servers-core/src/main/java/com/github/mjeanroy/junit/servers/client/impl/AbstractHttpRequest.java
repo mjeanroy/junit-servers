@@ -76,7 +76,7 @@ public abstract class AbstractHttpRequest implements HttpRequest {
 	/// The request method.
 	private final HttpMethod method;
 
-	/// Request parameters.
+	/// Request query parameters (indexed by name).
 	/// Query parameters are the parameters following `?` character in the URL.
 	protected final Map<String, HttpParameter> queryParams;
 
@@ -86,13 +86,14 @@ public abstract class AbstractHttpRequest implements HttpRequest {
 	/// Cookie elements.
 	protected final List<Cookie> cookies;
 
-	/// HTTP Headers.
+	/// HTTP Headers (indexed by name).
 	protected final Map<String, HttpHeader> headers;
 
 	/// Create request.
 	///
 	/// @param endpoint Request endpoint.
 	/// @param method Request method.
+	/// @throws NullPointerException If `endpoint` or `method` is `null`.
 	protected AbstractHttpRequest(HttpUrl endpoint, HttpMethod method) {
 		this.endpoint = notNull(endpoint, "endpoint");
 		this.method = notNull(method, "method");
@@ -298,7 +299,7 @@ public abstract class AbstractHttpRequest implements HttpRequest {
 		return asXml().acceptXml().execute();
 	}
 
-	/// Check if the request have a body content (form parameters or request body value).
+	/// Check if the request has a body content (form parameters or request body value).
 	///
 	/// @return `true` if request has a body, `false` otherwise.
 	protected boolean hasBody() {

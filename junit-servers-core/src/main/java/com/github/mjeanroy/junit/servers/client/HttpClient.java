@@ -24,10 +24,14 @@
 
 package com.github.mjeanroy.junit.servers.client;
 
-/// Http client that can be used to query embedded server.
+/// HTTP client that can be used to query embedded server.
 ///
 /// After test suite, client should be properly destroyed
-/// using [HttpClient#destroy] method.
+/// using [HttpClient#destroy] method (or [HttpClient#close()], since
+/// this interface extends [AutoCloseable]).
+///
+/// Note that clients injected by Junit-Servers (for example, using
+/// [com.github.mjeanroy.junit.servers.annotations.TestHttpClient]) are automatically destroyed.
 public interface HttpClient extends AutoCloseable {
 
 	/// Get the client configuration.
@@ -114,7 +118,7 @@ public interface HttpClient extends AutoCloseable {
 	/// Once destroyed, this client should not be able to create HTTP request and should
 	/// throw an instance of [IllegalStateException].
 	///
-	/// @param httpMethod Http method (i.e `GET`, `POST`, `PUT`, `DELETE`).
+	/// @param httpMethod HTTP method (e.g. `GET`, `POST`, `PUT`, `DELETE`).
 	/// @param endpoint URL, full url or path relative to server url.
 	/// @return The request.
 	/// @throws IllegalStateException If client has already been destroyed.
@@ -122,14 +126,15 @@ public interface HttpClient extends AutoCloseable {
 	/// @see #isDestroyed()
 	HttpRequest prepareRequest(HttpMethod httpMethod, String endpoint);
 
-	/// Destroy client.
+	/// Destroy client, and release underlying resources.
 	void destroy();
 
-	/// Check that HTTP client has been destroyed.
+	/// Check if HTTP client has been destroyed.
 	///
-	/// @return `true` if client is closed, `false` otherwise.
+	/// @return `true` if client is destroyed, `false` otherwise.
 	boolean isDestroyed();
 
+	/// Destroy client: this is an alias to [#destroy()].
 	@Override
 	default void close() {
 		destroy();

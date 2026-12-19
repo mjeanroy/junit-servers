@@ -24,7 +24,9 @@
 
 package com.github.mjeanroy.junit.servers.tomcat;
 
-/// A [EmbeddedTomcatConfiguration] provider.
+/// An [EmbeddedTomcatConfiguration] provider, that can be used with the [TomcatConfiguration] annotation.
+///
+/// Implementations must provide a no-argument constructor.
 public interface EmbeddedTomcatConfigurationProvider {
 
 	/// Create [EmbeddedTomcatConfiguration] for given test class.

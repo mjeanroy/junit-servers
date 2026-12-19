@@ -40,14 +40,14 @@ public final class Dates {
 	private Dates() {
 	}
 
-	/// Parse date using given pattern.
-	/// Note that this method will return null if pattern is not
-	/// valid or throws a [ParseException].
+	/// Parse date using given patterns (dates are parsed in the GMT timezone, using the english locale).
+	/// Note that this method will return `null` if the date cannot be parsed with any
+	/// of the given patterns (i.e. no [ParseException] is thrown).
 	///
 	/// @param date Date.
 	/// @param pattern Pattern.
-	/// @param patterns Other pattern to test.
-	/// @return Date, null if pattern is not valid.
+	/// @param patterns Other patterns to test.
+	/// @return Date, `null` if date cannot be parsed.
 	static Date parse(String date, String pattern, String... patterns) {
 		Set<String> set = new HashSet<>();
 		set.add(pattern);
@@ -69,19 +69,19 @@ public final class Dates {
 
 	/// Parse date using given pattern and return time value.
 	///
-	/// Note that this method will return null if pattern is not
-	/// valid or throws a [ParseException].
+	/// Note that this method will return `null` if the date cannot be parsed with any
+	/// of the given patterns (i.e. no [ParseException] is thrown).
 	///
 	/// @param date Date.
 	/// @param pattern Pattern.
-	/// @param patterns Other pattern to test.
-	/// @return Time value, null if pattern is not valid.
+	/// @param patterns Other patterns to test.
+	/// @return Time value (in milliseconds since epoch), `null` if date cannot be parsed.
 	public static Long getTime(String date, String pattern, String... patterns) {
 		Date d = parse(date, pattern, patterns);
 		return d == null ? null : d.getTime();
 	}
 
-	/// Format date according to given pattern.
+	/// Format date according to given pattern (using the GMT timezone and the english locale).
 	///
 	/// @param date Date.
 	/// @param pattern Pattern.
@@ -90,9 +90,9 @@ public final class Dates {
 		return df(pattern).format(date);
 	}
 
-	/// Format timestamp according to given pattern.
+	/// Format timestamp according to given pattern (using the GMT timezone and the english locale).
 	///
-	/// @param time Timestamp.
+	/// @param time Timestamp (in milliseconds since epoch).
 	/// @param pattern Pattern.
 	/// @return Formatted date.
 	static String formatTime(long time, String pattern) {

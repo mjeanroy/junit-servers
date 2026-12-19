@@ -41,8 +41,10 @@ import static org.junit.platform.commons.support.AnnotationSupport.findAnnotatio
 /// A specialized [JunitServerExtension] that will instantiate an [EmbeddedTomcat]
 /// server automatically instead of using the Service Provider API.
 ///
-/// Since this jupiter extends [JunitServerExtension], it has exactly the same features (parameter
+/// Since this extension extends [JunitServerExtension], it has exactly the same features (parameter
 /// injections, etc.).
+///
+/// The extension lifecycle can be configured using the [TomcatTest] annotation.
 ///
 /// @see JunitServerExtension
 public class TomcatServerExtension extends JunitServerExtension {
@@ -50,12 +52,12 @@ public class TomcatServerExtension extends JunitServerExtension {
 	/// Class Logger.
 	private static final Logger log = LoggerFactory.getLogger(TomcatServerExtension.class);
 
-	/// Create the jupiter with default behavior.
+	/// Create the extension with default behavior.
 	public TomcatServerExtension() {
 		super();
 	}
 
-	/// Create the jupiter with default behavior.
+	/// Create the extension with default behavior.
 	///
 	/// @param lifecycle The extension lifecycle.
 	/// @throws NullPointerException If `lifecycle` is `null`.
@@ -63,7 +65,7 @@ public class TomcatServerExtension extends JunitServerExtension {
 		super(lifecycle);
 	}
 
-	/// Create the jupiter and specify the embedded tomcat instance to use.
+	/// Create the extension and specify the embedded tomcat instance to use.
 	///
 	/// @param tomcat The embedded tomcat instance to use.
 	/// @throws NullPointerException If `tomcat` is `null`.
@@ -71,31 +73,28 @@ public class TomcatServerExtension extends JunitServerExtension {
 		super(tomcat);
 	}
 
-	/// Create the jupiter and specify the embedded tomcat instance to use.
+	/// Create the extension and specify the embedded tomcat instance to use.
 	///
 	/// @param lifecycle The extension lifecycle.
 	/// @param tomcat The embedded tomcat instance to use.
-	/// @throws NullPointerException If `tomcat` is `null`.
-	/// @throws NullPointerException If `lifecycle` is `null`.
+	/// @throws NullPointerException If `lifecycle` or `tomcat` is `null`.
 	public TomcatServerExtension(JunitServerExtensionLifecycle lifecycle, EmbeddedTomcat tomcat) {
 		super(lifecycle, tomcat);
 	}
 
-	/// Create the jupiter and specify the embedded tomcat configuration to use (when using
-	/// jupiter with [RegisterExtension]).
+	/// Create the extension and specify the embedded tomcat configuration to use (when using
+	/// the extension with [RegisterExtension]).
 	///
-	/// @param configuration The embedded tomcat configuration to use.
-	/// @throws NullPointerException If `configuration` is `null`.
+	/// @param configuration The embedded tomcat configuration to use (if `null`, the configuration is read from the test class).
 	public TomcatServerExtension(EmbeddedTomcatConfiguration configuration) {
 		super(configuration);
 	}
 
-	/// Create the jupiter and specify the embedded tomcat configuration to use (when using
-	/// jupiter with [RegisterExtension]).
+	/// Create the extension and specify the embedded tomcat configuration to use (when using
+	/// the extension with [RegisterExtension]).
 	///
 	/// @param lifecycle The extension lifecycle.
-	/// @param configuration The embedded tomcat configuration to use.
-	/// @throws NullPointerException If `configuration` is `null`.
+	/// @param configuration The embedded tomcat configuration to use (if `null`, the configuration is read from the test class).
 	/// @throws NullPointerException If `lifecycle` is `null`.
 	public TomcatServerExtension(JunitServerExtensionLifecycle lifecycle, EmbeddedTomcatConfiguration configuration) {
 		super(lifecycle, configuration);

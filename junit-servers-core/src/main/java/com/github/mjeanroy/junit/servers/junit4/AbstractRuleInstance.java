@@ -27,22 +27,22 @@ package com.github.mjeanroy.junit.servers.junit4;
 import org.junit.rules.ExternalResource;
 
 /// Abstract skeleton of rule that will be executed before
-/// and after each methods.
+/// and after each test method.
 abstract class AbstractRuleInstance extends ExternalResource {
 
-	/// Tested class.
+	/// Test class instance.
 	private final Object target;
 
 	/// Create abstract rule.
 	///
-	/// @param target Tested class.
+	/// @param target Test class instance.
 	AbstractRuleInstance(Object target) {
 		this.target = target;
 	}
 
-	/// Get tested class.
+	/// Get test class instance.
 	///
-	/// @return Tested class.
+	/// @return Test class instance.
 	Object getTarget() {
 		return target;
 	}

@@ -44,7 +44,7 @@ import okhttp3.Response;
 
 import java.io.IOException;
 
-/// Implementation of [HttpRequest] using [OkHttp](http://square.github.io/okhttp) library.
+/// Implementation of [HttpRequest] using [OkHttp](https://square.github.io/okhttp) library.
 ///
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#OK_HTTP3
 class OkHttpRequest extends AbstractHttpRequest {
@@ -57,9 +57,9 @@ class OkHttpRequest extends AbstractHttpRequest {
 
 	/// Create OkHttp http request.
 	///
-	/// @param client OkHttp http client.
-	/// @param httpMethod Http method.
-	/// @param endpoint Http request url.
+	/// @param client OkHttp HTTP client.
+	/// @param httpMethod HTTP method.
+	/// @param endpoint HTTP request URL.
 	OkHttpRequest(okhttp3.OkHttpClient client, HttpMethod httpMethod, HttpUrl endpoint) {
 		super(endpoint, httpMethod);
 		this.client = client;
@@ -103,7 +103,7 @@ class OkHttpRequest extends AbstractHttpRequest {
 		}
 	}
 
-	/// Add all cookies to the final request (i.e add the `Cookie` header).
+	/// Add all cookies to the final request (i.e. add the `Cookie` header).
 	///
 	/// @param builder The OkHttp request builder.
 	/// @see Request.Builder#addHeader(String, String)
@@ -125,8 +125,8 @@ class OkHttpRequest extends AbstractHttpRequest {
 
 		log.debug("Created body: {}", okhttpRequestBody);
 
-		// Force an empty body, as POST & PUT methods requires
-		// a body element.
+		// Force an empty body for methods allowing a body, as OkHttp requires
+		// a body element for POST, PUT and PATCH methods.
 		HttpMethod method = getMethod();
 		if (okhttpRequestBody == null && method.isBodyAllowed()) {
 			log.debug("Request method {} requires a body, but no one found, adding empty request body)", method);
@@ -142,9 +142,8 @@ class OkHttpRequest extends AbstractHttpRequest {
 
 	/// Create the OkHttp request body.
 	///
-	/// @return OkHttp [RequestBody] instance.
-	/// @see RequestBody#create(MediaType, String)
-	/// @see FormBody
+	/// @return OkHttp [RequestBody] instance, `null` if request does not have a body.
+	/// @see RequestBody#create(MediaType, byte[])
 	@SuppressWarnings("deprecation")
 	private RequestBody createBody() throws IOException {
 		if (body == null) {

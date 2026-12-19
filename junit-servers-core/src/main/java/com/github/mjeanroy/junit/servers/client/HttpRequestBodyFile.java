@@ -39,21 +39,23 @@ import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notNu
 /// An implementation of [HttpRequestBody] with a file body.
 final class HttpRequestBodyFile implements HttpRequestBody {
 
-	/// Create body file from given `file`.
+	/// Create body file from given `file`: the content type is guessed from the file
+	/// (defaults to `"application/octet-stream"` if it cannot be guessed).
 	///
 	/// @param file The file.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` is `null`
+	/// @throws NullPointerException If `file` is `null`.
 	static HttpRequestBodyFile of(File file) {
 		notNull(file, "file");
 		return HttpRequestBodyFile.of(file.toPath());
 	}
 
-	/// Create body file from given `path`.
+	/// Create body file from given `path`: the content type is guessed from the file
+	/// (defaults to `"application/octet-stream"` if it cannot be guessed).
 	///
 	/// @param path The path.
 	/// @return The request body.
-	/// @throws NullPointerException If `path` is `null`
+	/// @throws NullPointerException If `path` is `null`.
 	static HttpRequestBodyFile of(Path path) {
 		notNull(path, "path");
 
@@ -67,10 +69,10 @@ final class HttpRequestBodyFile implements HttpRequestBody {
 
 	/// Create body file from given `file` and given content type.
 	///
-	/// @param contentType The content type.
 	/// @param file The file.
+	/// @param contentType The content type.
 	/// @return The request body.
-	/// @throws NullPointerException If `file` or `contentType` are `null`
+	/// @throws NullPointerException If `file` or `contentType` are `null`.
 	/// @throws IllegalArgumentException If `contentType` is empty or blank.
 	static HttpRequestBodyFile of(File file, String contentType) {
 		notNull(file, "file");
@@ -80,10 +82,10 @@ final class HttpRequestBodyFile implements HttpRequestBody {
 
 	/// Create body file from given `path` and given content type.
 	///
-	/// @param contentType The content type.
 	/// @param path The path.
+	/// @param contentType The content type.
 	/// @return The request body.
-	/// @throws NullPointerException If `path` or `contentType` are `null`
+	/// @throws NullPointerException If `path` or `contentType` are `null`.
 	/// @throws IllegalArgumentException If `contentType` is empty or blank.
 	static HttpRequestBodyFile of(Path path, String contentType) {
 		notNull(path, "path");
@@ -98,8 +100,9 @@ final class HttpRequestBodyFile implements HttpRequestBody {
 	private final Path path;
 
 	/// Create body file.
+	///
 	/// @param contentType The request body content type.
-	/// @param path The path file.
+	/// @param path The file path.
 	private HttpRequestBodyFile(String contentType, Path path) {
 		this.contentType = contentType;
 		this.path = path;
@@ -115,14 +118,14 @@ final class HttpRequestBodyFile implements HttpRequestBody {
 		return Ios.toBytes(path);
 	}
 
-	/// Get [#path]
+	/// Get [#path].
 	///
 	/// @return Returns [#path]
 	Path getPath() {
 		return path;
 	}
 
-	/// Get name of given file.
+	/// Get name of the file.
 	///
 	/// @return Filename.
 	String getFilename() {

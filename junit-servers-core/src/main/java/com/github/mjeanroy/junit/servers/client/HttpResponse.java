@@ -27,27 +27,27 @@ package com.github.mjeanroy.junit.servers.client;
 import java.util.Collection;
 import java.util.List;
 
-/// Http response, defined by:
-/// - A status code: http return code (i.e 200, 400, 500 etc.).
-/// - A response body: this is the body of the http response as textual representation.
+/// HTTP response, defined by:
+/// - A status code: HTTP return code (e.g. 200, 400, 500, etc.).
+/// - A response body: this is the body of the HTTP response as textual representation.
 /// - A set of headers.
-/// - Duration: time to produce http response.
+/// - Duration: time to produce HTTP response.
 ///
-/// See [RFC 2616](https://tools.ietf.org/html/rfc2616#section-6")
+/// See [RFC 2616](https://tools.ietf.org/html/rfc2616#section-6).
 public interface HttpResponse {
 
-	/// Get duration of request execution in nano seconds.
+	/// Get duration of request execution in nanoseconds.
 	///
 	/// @return Request execution duration.
 	long getRequestDuration();
 
-	/// Get duration of request execution in milli seconds (shortcut for `getRequestDuration() / 100`).
+	/// Get duration of request execution in milliseconds (shortcut for `getRequestDuration() / 1_000_000`).
 	///
 	/// @return Request execution duration.
 	/// @see #getRequestDuration()
 	long getRequestDurationInMillis();
 
-	/// Http status code.
+	/// HTTP status code.
 	///
 	/// See:
 	/// - [RFC 2616 - Section 6.1](https://tools.ietf.org/html/rfc2616#section-6.1)
@@ -56,9 +56,10 @@ public interface HttpResponse {
 	/// @return Status code.
 	int status();
 
-	/// Http response body ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-7.2)).
+	/// HTTP response body ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-7.2)).
 	///
 	/// @return Body.
+	/// @throws com.github.mjeanroy.junit.servers.exceptions.HttpClientException If an error occurs while reading the response body.
 	String body();
 
 	/// Get the list of headers ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-6.2)).
@@ -66,7 +67,8 @@ public interface HttpResponse {
 	/// @return Header list.
 	Collection<HttpHeader> getHeaders();
 
-	/// Check that given header is available ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-6.2)).
+	/// Check if given header is available ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-6.2)).
+	/// Header name lookup is case-insensitive.
 	///
 	/// @param name Header name.
 	/// @return `true` if header is in response, `false` otherwise.
@@ -74,13 +76,14 @@ public interface HttpResponse {
 
 	/// Get header from HTTP response ([RFC 2616](https://tools.ietf.org/html/rfc2616#section-6.2)).
 	/// If header is missing, `null` will be returned.
+	/// Header name lookup is case-insensitive.
 	///
 	/// @param name Header name.
-	/// @return Header, `null` if header is not in http response.
-	/// @throws NullPointerException If name is `null`.
+	/// @return Header, `null` if header is not in HTTP response.
+	/// @throws NullPointerException If `name` is `null`.
 	HttpHeader getHeader(String name);
 
-	/// Get cookie by its name.
+	/// Get cookie by its name (cookies are read from the `Set-Cookie` header).
 	/// If cookie is missing, `null` is returned.
 	///
 	/// See:
@@ -88,113 +91,116 @@ public interface HttpResponse {
 	/// - [RFC 6265](https://tools.ietf.org/html/rfc6265#section-4.1)
 	///
 	/// @param name Cookie name.
-	/// @return Cookie.
+	/// @return Cookie, `null` if cookie is missing.
+	/// @throws NullPointerException If `name` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
 	/// @see HttpHeaders#SET_COOKIE
 	Cookie getCookie(String name);
 
-	/// Get all cookies sent by server.
+	/// Get all cookies sent by server (i.e. read from the `Set-Cookie` header).
 	///
 	/// See:
 	/// - [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie)
 	/// - [RFC 6265](https://tools.ietf.org/html/rfc6265#section-4.1)
 	///
-	/// @return Cookies.
+	/// @return Cookies (non-modifiable list, empty if there is no cookie).
 	/// @see HttpHeaders#SET_COOKIE
 	List<Cookie> getCookies();
 
-	/// Get `ETag` header from http response ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-2.3)).
+	/// Get `ETag` header from HTTP response ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-2.3)).
 	///
-	/// @return ETag header.
+	/// @return ETag header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#ETAG
 	HttpHeader getETag();
 
-	/// Get `Content-Type` header from http response ([RFC 1341](https://www.w3.org/Protocols/rfc1341/4_Content-Type.html)).
+	/// Get `Content-Type` header from HTTP response ([RFC 1341](https://www.w3.org/Protocols/rfc1341/4_Content-Type.html)).
 	///
-	/// @return Content-Type header.
+	/// @return Content-Type header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#CONTENT_TYPE
 	HttpHeader getContentType();
 
-	/// Get `Content-Encoding` header from http response ([RFC 7231](https://tools.ietf.org/html/rfc7231#section-3.1.2.2)).
+	/// Get `Content-Encoding` header from HTTP response ([RFC 7231](https://tools.ietf.org/html/rfc7231#section-3.1.2.2)).
 	///
-	/// @return Content-Encoding header.
+	/// @return Content-Encoding header, `null` if header is missing.
+	/// @see #getHeader(String)
 	/// @see HttpHeaders#CONTENT_ENCODING
 	HttpHeader getContentEncoding();
 
-	/// Get `Location` header from http response ([RFC 7231](https://tools.ietf.org/html/rfc7231#section-7.1.2)).
+	/// Get `Location` header from HTTP response ([RFC 7231](https://tools.ietf.org/html/rfc7231#section-7.1.2)).
 	///
-	/// @return Location header.
+	/// @return Location header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#LOCATION
 	HttpHeader getLocation();
 
-	/// Get `Cache-Control` header from http response ([RFC 7234](https://tools.ietf.org/html/rfc7234#section-5.2)).
+	/// Get `Cache-Control` header from HTTP response ([RFC 7234](https://tools.ietf.org/html/rfc7234#section-5.2)).
 	///
-	/// @return Cache-Control header.
+	/// @return Cache-Control header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#CACHE_CONTROL
 	HttpHeader getCacheControl();
 
-	/// Get `Last-Modified` header from http response ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-2.2)).
+	/// Get `Last-Modified` header from HTTP response ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-2.2)).
 	///
-	/// @return Last-Modified header.
+	/// @return Last-Modified header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#LAST_MODIFIED
 	HttpHeader getLastModified();
 
-	/// Get `Strict-Transport-Security` header from http response ([RFC 6797](https://tools.ietf.org/html/rfc6797)).
+	/// Get `Strict-Transport-Security` header from HTTP response ([RFC 6797](https://tools.ietf.org/html/rfc6797)).
 	///
-	/// @return Strict-Transport-Security header.
+	/// @return Strict-Transport-Security header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#STRICT_TRANSPORT_SECURITY
 	HttpHeader getStrictTransportSecurity();
 
-	/// Get `Content-Security-Policy` header from http response.
+	/// Get `Content-Security-Policy` header from HTTP response.
 	///
 	/// See:
 	/// - [W3C](https://www.w3.org/TR/2011/WD-CSP-20111129)
 	/// - [CSP](https://content-security-policy.com/)
 	///
-	/// @return Content-Security-Policy header.
+	/// @return Content-Security-Policy header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#CONTENT_SECURITY_POLICY
 	HttpHeader getContentSecurityPolicy();
 
-	/// Get `X-Content-Security-Policy` header from http response: this header was initially an experimental
+	/// Get `X-Content-Security-Policy` header from HTTP response: this header was initially an experimental
 	/// header implemented in Firefox.
 	///
 	/// See:
 	/// - [W3C](https://www.w3.org/TR/2011/WD-CSP-20111129)
 	/// - [CSP](https://content-security-policy.com/)
 	///
-	/// @return X-Content-Security-Policy header.
+	/// @return X-Content-Security-Policy header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#X_CONTENT_SECURITY_POLICY
 	HttpHeader getXContentSecurityPolicy();
 
-	/// Get `X-Webkit-CSP` header from http response: this header was initially an experimental header implemented
-	/// in Webkit browser (Chrome and Safari).
+	/// Get `X-Webkit-CSP` header from HTTP response: this header was initially an experimental header implemented
+	/// in Webkit browsers (Chrome and Safari).
 	///
 	/// See:
 	/// - [W3C](https://www.w3.org/TR/2011/WD-CSP-20111129)
 	/// - [CSP](https://content-security-policy.com/)
 	///
-	/// @return }X-Content-Security-Policy header.
+	/// @return X-Webkit-CSP header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#X_WEBKIT_CSP
 	HttpHeader getXWebkitCSP();
 
-	/// Get `X-Content-Type-Options` header from http response ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options)).
+	/// Get `X-Content-Type-Options` header from HTTP response ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options)).
 	///
-	/// @return X-Content-Type-Options header.
+	/// @return X-Content-Type-Options header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#X_CONTENT_TYPE_OPTIONS
 	HttpHeader getXContentTypeOptions();
 
-	/// Get `X-XSS-Protection` header from http response ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection)).
+	/// Get `X-XSS-Protection` header from HTTP response ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection)).
 	///
-	/// @return X-XSS-Protection header.
+	/// @return X-XSS-Protection header, `null` if header is missing.
 	/// @see #getHeader(String)
 	/// @see HttpHeaders#X_XSS_PROTECTION
 	HttpHeader getXXSSProtection();

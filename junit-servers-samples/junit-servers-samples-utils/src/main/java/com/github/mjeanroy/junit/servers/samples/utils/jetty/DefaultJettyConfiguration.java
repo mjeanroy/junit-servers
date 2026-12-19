@@ -32,6 +32,8 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
+/// Annotation that can be added on a test class to use the default embedded Jetty configuration
+/// (see [DefaultEmbeddedJettyConfigurationProvider]).
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
 @Documented

@@ -36,10 +36,10 @@ final class ApacheHttpResponseFactory {
 	private ApacheHttpResponseFactory() {
 	}
 
-	/// Create the final [DefaultHttpResponse] instance.
+	/// Create the final [ApacheHttpResponse] instance.
 	///
 	/// @param response The Apache response.
-	/// @param duration The request duration.
+	/// @param duration The request duration (in nanoseconds).
 	/// @return The HTTP response.
 	static com.github.mjeanroy.junit.servers.client.HttpResponse of(HttpResponse response, long duration) {
 		return new ApacheHttpResponse(response, duration);

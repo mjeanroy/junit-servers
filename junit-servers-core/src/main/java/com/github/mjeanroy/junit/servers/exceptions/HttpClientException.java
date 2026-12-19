@@ -24,8 +24,8 @@
 
 package com.github.mjeanroy.junit.servers.exceptions;
 
-/// Exception thrown when http request throws exception (such
-/// as IOException).
+/// Exception thrown when an HTTP request (or the HTTP client) throws an exception (such
+/// as an [java.io.IOException]).
 @SuppressWarnings("serial")
 public class HttpClientException extends AbstractException {
 

@@ -48,11 +48,11 @@ public final class HttpRequestBodyFormBuilder {
 		this.parameters = new LinkedHashMap<>();
 	}
 
-	/// Add parameter.
+	/// Add parameter: if a parameter with the same name has already been added, it is replaced.
 	///
 	/// @param parameter The Parameter.
 	/// @return The builder.
-	/// @throws NullPointerException If `parameter` is `null`
+	/// @throws NullPointerException If `parameter` is `null`.
 	public HttpRequestBodyFormBuilder add(HttpParameter parameter) {
 		notNull(parameter, "HTTP Parameter must not be null");
 		return doAddAll(
@@ -60,12 +60,12 @@ public final class HttpRequestBodyFormBuilder {
 		);
 	}
 
-	/// Add parameter.
+	/// Add parameter: if a parameter with the same name has already been added, it is replaced.
 	///
 	/// @param name Parameter name.
 	/// @param value Parameter value.
 	/// @return The builder.
-	/// @throws NullPointerException If `name` is `null`
+	/// @throws NullPointerException If `name` is `null`.
 	/// @throws IllegalArgumentException If `name` is empty or blank.
 	public HttpRequestBodyFormBuilder add(String name, String value) {
 		return add(
@@ -73,11 +73,11 @@ public final class HttpRequestBodyFormBuilder {
 		);
 	}
 
-	/// Add all parameters.
+	/// Add all parameters: parameters with the same name as an already added parameter will replace it.
 	///
-	/// @param parameters Parameters.
+	/// @param parameters Parameters (parameter names mapped to parameter values).
 	/// @return The builder.
-	/// @throws NullPointerException If one of given parameters name is `null`
+	/// @throws NullPointerException If `parameters` is `null`, or if one of given parameter names is `null`.
 	/// @throws IllegalArgumentException If one of given parameters name is empty or blank.
 	public HttpRequestBodyFormBuilder addAll(Map<String, String> parameters) {
 		List<HttpParameter> params = new ArrayList<>(parameters.size());
@@ -91,11 +91,11 @@ public final class HttpRequestBodyFormBuilder {
 		return doAddAll(params);
 	}
 
-	/// Add all parameters.
+	/// Add all parameters: parameters with the same name as an already added parameter will replace it.
 	///
 	/// @param parameters Parameters.
 	/// @return The builder.
-	/// @throws NullPointerException If one of given parameters `null`
+	/// @throws NullPointerException If `parameters` is `null`, or if one of given parameters is `null`.
 	public HttpRequestBodyFormBuilder addAll(Collection<HttpParameter> parameters) {
 		return doAddAll(parameters);
 	}
@@ -104,7 +104,7 @@ public final class HttpRequestBodyFormBuilder {
 	///
 	/// @param parameters Parameters.
 	/// @return The builder.
-	/// @throws NullPointerException If one of given parameters `null`
+	/// @throws NullPointerException If `parameters` is `null`, or if one of given parameters is `null`.
 	private HttpRequestBodyFormBuilder doAddAll(Collection<HttpParameter> parameters) {
 		doesNotContainNull(parameters, "parameters");
 

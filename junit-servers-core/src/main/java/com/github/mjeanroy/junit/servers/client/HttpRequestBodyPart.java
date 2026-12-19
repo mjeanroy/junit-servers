@@ -44,26 +44,29 @@ import static java.util.Collections.emptyList;
 import static java.util.Collections.singleton;
 import static java.util.Collections.unmodifiableMap;
 
-/// An implementation of [HttpRequestBody] for `"multipart/form-data"` request bodies.
+/// A part of a multipart request body (such as `"multipart/form-data"` request bodies): a part is
+/// defined by a body and a set of headers.
 public final class HttpRequestBodyPart {
 
 	/// Class Logger.
 	private static final Logger log = LoggerFactory.getLogger(HttpRequestBodyPart.class);
 
-	/// Create body part without any header and body.
+	/// Create body part with given body and without any header.
 	///
 	/// @param body Part body.
 	/// @return The request body part.
+	/// @throws NullPointerException If `body` is `null`.
 	static HttpRequestBodyPart of(HttpRequestBody body) {
 		notNull(body, "body");
 		return new HttpRequestBodyPart(body, emptyList());
 	}
 
-	/// Create body part with given header and body.
+	/// Create body part with given headers and body.
 	///
 	/// @param body Part body.
 	/// @param headers Part headers.
 	/// @return The request body part.
+	/// @throws NullPointerException If `body` or `headers` is `null`, or if `headers` contains a `null` value.
 	static HttpRequestBodyPart of(HttpRequestBody body, Collection<HttpHeader> headers) {
 		notNull(body, "body");
 		doesNotContainNull(headers, "headers");
@@ -82,7 +85,7 @@ public final class HttpRequestBodyPart {
 		return new HttpRequestBodyPart(body, singleton(header));
 	}
 
-	/// The list of headers for this body part.
+	/// The headers of this body part (indexed by lower-cased name).
 	private final Map<String, HttpHeader> headers;
 
 	/// The request body.
@@ -102,7 +105,8 @@ public final class HttpRequestBodyPart {
 		this.headers = unmodifiableMap(map);
 	}
 
-	/// Serialize body port as a byte array (using UTF-8 charset).
+	/// Serialize body part as a byte array (using UTF-8 charset): headers are written first (including the
+	/// `Content-Type` header of the body, if any), followed by an empty line and the body itself.
 	///
 	/// @return The serialization result.
 	/// @throws IOException If an error occurred during byte transformation.
@@ -131,14 +135,14 @@ public final class HttpRequestBodyPart {
 		return bos.toByteArray();
 	}
 
-	/// Get [#body]
+	/// Get [#body].
 	///
 	/// @return Returns [#body]
 	HttpRequestBody getBody() {
 		return body;
 	}
 
-	/// Get [#headers]
+	/// Get [#headers].
 	///
 	/// @return Returns [#headers]
 	Collection<HttpHeader> getHeaders() {

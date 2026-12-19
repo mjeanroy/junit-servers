@@ -44,7 +44,7 @@ public final class TomcatTestUtils {
 		return createBasicConfiguration().build();
 	}
 
-	/// Create configuration for Embedded Tomcat in Unit Test.
+	/// Create configuration for Embedded Tomcat in Unit Test, using the `src/test/resources/web.xml` descriptor.
 	///
 	/// @return The configuration.
 	/// @throws AssertionError If an error occurred while creating configuration.
@@ -60,7 +60,7 @@ public final class TomcatTestUtils {
 				.withWebapp("src/main/webapp")
 				.withClasspath("target/classes");
 
-			// note use of maven plugin to copy a maven dependency to this directory
+			// Note use of maven plugin to copy a maven dependency to this directory
 			File lib = new File("target/lib/");
 			if (lib.exists()) {
 				URL parentClasspath = lib.toURI().toURL();

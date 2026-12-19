@@ -41,8 +41,10 @@ import static org.junit.platform.commons.support.AnnotationSupport.findAnnotatio
 /// A specialized [JunitServerExtension] that will instantiate an [EmbeddedJetty]
 /// server automatically instead of using the Service Provider API.
 ///
-/// Since this jupiter extends [JunitServerExtension], it has exactly the same features (parameter
+/// Since this extension extends [JunitServerExtension], it has exactly the same features (parameter
 /// injections, etc.).
+///
+/// The extension lifecycle can be configured using the [JettyTest] annotation.
 ///
 /// @see JunitServerExtension
 public class JettyServerExtension extends JunitServerExtension {
@@ -50,12 +52,12 @@ public class JettyServerExtension extends JunitServerExtension {
 	/// Class Logger.
 	private static final Logger log = LoggerFactory.getLogger(JettyServerExtension.class);
 
-	/// Create the jupiter with default behavior.
+	/// Create the extension with default behavior.
 	public JettyServerExtension() {
 		super();
 	}
 
-	/// Create the jupiter with default behavior.
+	/// Create the extension with default behavior.
 	///
 	/// @param lifecycle The extension lifecycle.
 	/// @throws NullPointerException If `lifecycle` is `null`.
@@ -63,7 +65,7 @@ public class JettyServerExtension extends JunitServerExtension {
 		super(lifecycle);
 	}
 
-	/// Create the jupiter and specify the embedded jetty instance to use.
+	/// Create the extension and specify the embedded jetty instance to use.
 	///
 	/// @param jetty The embedded jetty instance to use.
 	/// @throws NullPointerException If `jetty` is `null`.
@@ -71,31 +73,28 @@ public class JettyServerExtension extends JunitServerExtension {
 		super(jetty);
 	}
 
-	/// Create the jupiter and specify the embedded jetty instance to use.
+	/// Create the extension and specify the embedded jetty instance to use.
 	///
 	/// @param lifecycle The extension lifecycle.
 	/// @param jetty The embedded jetty instance to use.
-	/// @throws NullPointerException If `jetty` is `null`.
-	/// @throws NullPointerException If `lifecycle` is `null`.
+	/// @throws NullPointerException If `lifecycle` or `jetty` is `null`.
 	public JettyServerExtension(JunitServerExtensionLifecycle lifecycle, EmbeddedJetty jetty) {
 		super(lifecycle, jetty);
 	}
 
-	/// Create the jupiter and specify the embedded jetty configuration to use (when using
-	/// jupiter with [org.junit.jupiter.api.extension.RegisterExtension]).
+	/// Create the extension and specify the embedded jetty configuration to use (when using
+	/// the extension with [org.junit.jupiter.api.extension.RegisterExtension]).
 	///
-	/// @param configuration The embedded jetty configuration to use.
-	/// @throws NullPointerException If `configuration` is `null`.
+	/// @param configuration The embedded jetty configuration to use (if `null`, the configuration is read from the test class).
 	public JettyServerExtension(EmbeddedJettyConfiguration configuration) {
 		super(configuration);
 	}
 
-	/// Create the jupiter and specify the embedded jetty configuration to use (when using
-	/// jupiter with [org.junit.jupiter.api.extension.RegisterExtension]).
+	/// Create the extension and specify the embedded jetty configuration to use (when using
+	/// the extension with [org.junit.jupiter.api.extension.RegisterExtension]).
 	///
 	/// @param lifecycle The extension lifecycle.
-	/// @param configuration The embedded jetty configuration to use.
-	/// @throws NullPointerException If `configuration` is `null`.
+	/// @param configuration The embedded jetty configuration to use (if `null`, the configuration is read from the test class).
 	/// @throws NullPointerException If `lifecycle` is `null`.
 	public JettyServerExtension(JunitServerExtensionLifecycle lifecycle, EmbeddedJettyConfiguration configuration) {
 		super(lifecycle, configuration);

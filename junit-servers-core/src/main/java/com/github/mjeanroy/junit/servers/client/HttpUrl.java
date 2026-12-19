@@ -40,9 +40,11 @@ import static com.github.mjeanroy.junit.servers.commons.core.Urls.ensureAbsolute
 import static java.util.Collections.unmodifiableMap;
 
 /// URL object without:
-/// - Authority part.
+/// - User information (i.e. the `user:password@` part).
 /// - Query string.
 /// - Fragment.
+///
+/// Only `"http"` and `"https"` schemes are supported.
 public class HttpUrl {
 
 	/// Default URL scheme.
@@ -57,11 +59,13 @@ public class HttpUrl {
 	private static final String SCHEME_SEPARATOR = "://";
 	private static final String PORT_SEPARATOR = ":";
 
-	/// Parse URL string to create new [HttpUrl] instance.
+	/// Parse URL string to create new [HttpUrl] instance: query string and fragment, if any, are ignored.
+	///
+	/// If URL does not contain an explicit port, the default port of the scheme is used.
 	///
 	/// @param endpoint URL value.
 	/// @return The final [HttpUrl] instance.
-	/// @throws IllegalArgumentException If URL is malformed.
+	/// @throws IllegalArgumentException If URL is malformed, or if its scheme is not supported.
 	public static HttpUrl parse(String endpoint) {
 		try {
 			final URL url = new URL(endpoint);
@@ -131,6 +135,7 @@ public class HttpUrl {
 	}
 
 	/// Get URL Path.
+	///
 	/// @return URL Path.
 	/// @see #path
 	public String getPath() {
@@ -140,7 +145,7 @@ public class HttpUrl {
 	/// Create new [URI] from URL fields.
 	///
 	/// @return URI instance.
-	/// @throws IllegalArgumentException If `URI` cannot be built because of [URISyntaxException].
+	/// @throws UrlException If `URI` cannot be built because of [URISyntaxException].
 	public URI toURI() {
 		final String protocol = scheme.getProtocol();
 		try {
@@ -197,18 +202,18 @@ public class HttpUrl {
 	/// Builder used to create [HttpUrl] instances.
 	public static class Builder {
 
-		/// The URL Scheme, default to `"http"`.
+		/// The URL Scheme, defaults to `"http"`.
 		/// @see HttpUrl#DEFAULT_SCHEME
 		private HttpScheme scheme;
 
-		/// The URL Host, default to `"localhost"`.
+		/// The URL Host, defaults to `"localhost"`.
 		/// @see HttpUrl#DEFAULT_HOST
 		private String host;
 
-		/// The URL Port, default to `80` if scheme is `"http"`, 443 if scheme is `https`.
+		/// The URL Port, defaults to `80` if scheme is `"http"`, `443` if scheme is `"https"`.
 		private Integer port;
 
-		/// The URL Path, default to `"/"`.
+		/// The URL Path, defaults to `"/"`.
 		/// @see HttpUrl#DEFAULT_PATH
 		private String path;
 
@@ -218,8 +223,10 @@ public class HttpUrl {
 
 		/// Update URL Scheme.
 		///
-		/// @param scheme New URL Scheme.
+		/// @param scheme New URL Scheme (`"http"` or `"https"`, case-insensitive).
 		/// @return The builder (for chaining).
+		/// @throws NullPointerException If `scheme` is `null`.
+		/// @throws IllegalArgumentException If `scheme` is not supported.
 		public Builder withScheme(String scheme) {
 			notNull(scheme, "scheme");
 
@@ -236,6 +243,7 @@ public class HttpUrl {
 		///
 		/// @param host New URL Host.
 		/// @return The builder (for chaining).
+		/// @throws NullPointerException If `host` is `null`.
 		public Builder withHost(String host) {
 			this.host = notNull(host, "host");
 			return this;
@@ -254,12 +262,14 @@ public class HttpUrl {
 		///
 		/// @param path New URL Path.
 		/// @return The builder (for chaining).
+		/// @throws NullPointerException If `path` is `null`.
 		public Builder withPath(String path) {
 			this.path = notNull(path, "path");
 			return this;
 		}
 
-		/// Create immutable [HttpUrl] instance from current field values.
+		/// Create immutable [HttpUrl] instance from current field values (path is always made absolute, i.e. it
+		/// starts with `"/"`).
 		///
 		/// @return URL.
 		public HttpUrl build() {
@@ -276,7 +286,7 @@ public class HttpUrl {
 		/// The `"http"` protocol.
 		HTTP("http", 80),
 
-		/// The `"https"`protocol.
+		/// The `"https"` protocol.
 		HTTPS("https", 443);
 
 		/// The protocol identifier to use in URL.

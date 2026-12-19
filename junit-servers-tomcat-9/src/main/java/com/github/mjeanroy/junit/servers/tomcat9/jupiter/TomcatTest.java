@@ -36,7 +36,7 @@ import java.lang.annotation.Target;
 
 import static com.github.mjeanroy.junit.servers.jupiter.JunitServerExtensionLifecycle.PER_CLASS;
 
-/// Create test with [TomcatServerExtension].
+/// Annotation used to create a test with [TomcatServerExtension].
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
 @ExtendWith(TomcatServerExtension.class)

@@ -90,14 +90,14 @@ public class FakeEmbeddedServer extends AbstractEmbeddedServer<FakeServer, FakeE
 		return delegate;
 	}
 
-	/// Get [#nbStart]
+	/// Get [#nbStart].
 	///
 	/// @return Returns [#nbStart]
 	public int getNbStart() {
 		return nbStart;
 	}
 
-	/// Get [#nbStop]
+	/// Get [#nbStop].
 	///
 	/// @return Returns [#nbStop]
 	public int getNbStop() {

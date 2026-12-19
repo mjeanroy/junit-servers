@@ -47,6 +47,9 @@ import static java.lang.System.lineSeparator;
 
 /// Static utilities for server instantiation
 /// and configuration.
+///
+/// **Internal API**: these methods are part of the internal API and may be removed, have their signature change,
+/// or have their access level decreased from public to protected, package, or private in future versions without notice.
 public final class Servers {
 
 	/// Class Logger.
@@ -58,8 +61,8 @@ public final class Servers {
 
 	/// Instantiate jetty or tomcat embedded server.
 	///
-	/// Server configuration is automatically read on static field / methods
-	/// available on given class (i.e field or method annotated
+	/// Server configuration is automatically read from static field / method
+	/// available on given class (i.e. field or method annotated
 	/// with [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration] annotation).
 	///
 	/// Server implementation is automatically detected (jetty or
@@ -67,6 +70,10 @@ public final class Servers {
 	///
 	/// @param klass Class to inspect.
 	/// @return Embedded server.
+	/// @throws com.github.mjeanroy.junit.servers.exceptions.DuplicateConfigurationException If more than one configuration is found on given class.
+	/// @throws ServerImplMissingException If no embedded server implementation can be found.
+	/// @see #findConfiguration(Class)
+	/// @see #instantiate(AbstractConfiguration)
 	public static EmbeddedServer<?> instantiate(Class<?> klass) {
 		AbstractConfiguration configuration = findConfiguration(klass);
 		return instantiate(configuration);
@@ -74,18 +81,20 @@ public final class Servers {
 
 	/// Instantiate jetty or tomcat embedded server.
 	///
-	/// Configuration is an optional parameter and can be null.
-	/// If configuration is null, empty constructor will be used to instantiate
-	/// embedded server.
-	/// Otherwise, constructor with one parameter (configuration) will
-	/// be used.
+	/// Configuration is an optional parameter and can be `null`.
+	/// If configuration is `null`, the embedded server will be instantiated with its
+	/// default configuration (see [EmbeddedServerProvider#instantiate()]).
+	/// Otherwise, given configuration will be used (see [EmbeddedServerProvider#instantiate(AbstractConfiguration)]).
 	///
-	/// Server implementation is automatically detected (jetty or
-	/// tomcat) with classpath detection.
+	/// Server implementation is automatically detected (jetty or tomcat) using the [EmbeddedServerProvider] registered
+	/// with the standard SPI (see [ServiceLoader]):
+	/// - If a custom provider (i.e. not provided by Junit-Servers) is found, it is used.
+	/// - Otherwise, the first provider found among Junit-Servers implementations is used.
 	///
 	/// @param configuration Optional configuration.
-	/// @return Embedded server.
 	/// @param <CONFIGURATION> Type of configuration.
+	/// @return Embedded server.
+	/// @throws ServerImplMissingException If no implementation can be found, or if more than one custom implementation is found.
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public static <CONFIGURATION extends AbstractConfiguration> EmbeddedServer<CONFIGURATION> instantiate(CONFIGURATION configuration) {
 		log.debug("Instantiating embedded server using configuration: {}", configuration);
@@ -135,13 +144,14 @@ public final class Servers {
 		return configuration == null ? provider.instantiate() : provider.instantiate(configuration);
 	}
 
-	/// Find configuration object on static field / method on
-	/// running class. Configuration is read from static method or static field
+	/// Find configuration object on static field / method of
+	/// given class. Configuration is read from static method or static field
 	/// annotated with [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration] annotation.
 	///
 	/// @param klass Class to inspect.
 	/// @param <CONFIGURATION> Type of configuration.
-	/// @return Configuration.
+	/// @return Configuration, `null` if no configuration has been found.
+	/// @throws com.github.mjeanroy.junit.servers.exceptions.DuplicateConfigurationException If more than one configuration is found.
 	public static <CONFIGURATION extends AbstractConfiguration> CONFIGURATION findConfiguration(Class<?> klass) {
 		log.debug("Extract configuration from class: {}", klass);
 

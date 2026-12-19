@@ -41,6 +41,7 @@ public class EmbeddedJetty extends AbstractEmbeddedJetty<EmbeddedJettyConfigurat
 	/// Build embedded jetty server.
 	///
 	/// @param configuration Server configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	public EmbeddedJetty(EmbeddedJettyConfiguration configuration) {
 		super(configuration);
 	}

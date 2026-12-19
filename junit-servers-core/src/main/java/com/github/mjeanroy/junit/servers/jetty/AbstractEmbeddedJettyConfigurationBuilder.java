@@ -34,7 +34,10 @@ import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.posit
 import static com.github.mjeanroy.junit.servers.jetty.AbstractEmbeddedJettyConfiguration.DEFAULT_STOP_AT_SHUTDOWN;
 import static com.github.mjeanroy.junit.servers.jetty.AbstractEmbeddedJettyConfiguration.DEFAULT_STOP_TIMEOUT;
 
-/// Jetty configuration settings.
+/// Builder for Jetty configuration settings.
+///
+/// @param <SELF> Type of extended builder.
+/// @param <CONFIG> Type of configuration implementation.
 abstract class AbstractEmbeddedJettyConfigurationBuilder<
 	SELF extends AbstractEmbeddedJettyConfigurationBuilder<SELF, CONFIG>,
 	CONFIG extends AbstractEmbeddedJettyConfiguration
@@ -48,8 +51,8 @@ abstract class AbstractEmbeddedJettyConfigurationBuilder<
 
 	/// Configure jetty embedded server to stop at shutdown.
 	///
-	/// If true, the server instance will be explicitly stopped when the
-	/// JVM is shutdown. Otherwise the JVM is stopped with the server running.
+	/// If `true`, the server instance will be explicitly stopped when the
+	/// JVM is shut down. Otherwise the JVM is stopped with the server running.
 	///
 	/// @see AbstractEmbeddedJettyConfiguration#DEFAULT_STOP_AT_SHUTDOWN
 	/// @see org.eclipse.jetty.server.Server#setStopAtShutdown(boolean)
@@ -62,24 +65,25 @@ abstract class AbstractEmbeddedJettyConfigurationBuilder<
 	/// be processed.
 	private String containerJarPattern;
 
-	/// The pattern to control which part of the webinf directory classpath will
+	/// The pattern to control which part of the WEB-INF directory classpath will
 	/// be processed.
 	private String webInfJarPattern;
 
-	/// If true, directory listings are returned if no welcome file is found.
-	/// Else 403 Forbidden.
+	/// If `true`, directory listings are returned if no welcome file is found.
+	/// Otherwise, a 403 Forbidden response is returned.
 	private boolean dirAllowed;
 
 	/// The jetty temp directory.
 	private String tempDirectory;
 
+	/// Create builder initialized with default values.
 	protected AbstractEmbeddedJettyConfigurationBuilder() {
 		stopTimeout = DEFAULT_STOP_TIMEOUT;
 		stopAtShutdown = DEFAULT_STOP_AT_SHUTDOWN;
 		dirAllowed = true;
 
-		// With jetty < 12.1.0, this was the default (i.e a `jsp` directory inside the current working directory).
-		// With jetty >= 12.1.0, it seems it needs to be explicitely set.
+		// With jetty < 12.1.0, this was the default (i.e. a `jsp` directory inside the current working directory).
+		// With jetty >= 12.1.0, it seems it needs to be explicitly set.
 		tempDirectory = new File("jsp").getAbsolutePath();;
 	}
 
@@ -90,9 +94,9 @@ abstract class AbstractEmbeddedJettyConfigurationBuilder<
 		return stopTimeout;
 	}
 
-	/// Configure jetty embedded server to stop at shutdown.
+	/// Check if jetty embedded server is configured to stop at shutdown.
 	///
-	/// @return `true` if jetty is stopped when JVM shutdown, `false` otherwise.
+	/// @return `true` if jetty is stopped when JVM shuts down, `false` otherwise.
 	public boolean isStopAtShutdown() {
 		return stopAtShutdown;
 	}
@@ -111,16 +115,16 @@ abstract class AbstractEmbeddedJettyConfigurationBuilder<
 		return containerJarPattern;
 	}
 
-	/// The pattern to control which part of the webinf directory classpath will be processed.
+	/// The pattern to control which part of the WEB-INF directory classpath will be processed.
 	///
-	/// @return The pattern to control which part of the webinf directory classpath will be processed.
+	/// @return The pattern to control which part of the WEB-INF directory classpath will be processed.
 	public String getWebInfJarPattern() {
 		return webInfJarPattern;
 	}
 
-	/// The directory listing file:
+	/// The directory listing flag:
 	/// - When `true`, directory listing is enabled.
-	/// - When `false`, directory list is disabled.
+	/// - When `false`, directory listing is disabled.
 	///
 	/// @return `true` if directory listing is enabled, `false` otherwise.
 	public boolean isDirAllowed() {
@@ -136,9 +140,9 @@ abstract class AbstractEmbeddedJettyConfigurationBuilder<
 
 	/// Update `stopTimeout` value.
 	///
-	/// @param stopTimeout New stop timeout value.
+	/// @param stopTimeout New stop timeout value (in milliseconds).
 	/// @return this
-	/// @throws IllegalArgumentException If `stopTimeout` is not positive.
+	/// @throws IllegalArgumentException If `stopTimeout` is negative.
 	public SELF withStopTimeout(int stopTimeout) {
 		this.stopTimeout = positive(stopTimeout, "stopTimeout");
 		return self();
@@ -152,6 +156,7 @@ abstract class AbstractEmbeddedJettyConfigurationBuilder<
 	}
 
 	/// Set `stopAtShutdown` to `true`.
+	///
 	/// @return this
 	public SELF enableStopAtShutdown() {
 		return toggleStopAtShutdown(true);
@@ -168,7 +173,7 @@ abstract class AbstractEmbeddedJettyConfigurationBuilder<
 
 	/// Change `baseResource` value.
 	///
-	/// @param resource New jetty base resource.
+	/// @param resource New jetty base resource (if `null`, the webapp path will be used).
 	/// @return this
 	public SELF withBaseResource(Resource resource) {
 		this.baseResource = resource;
@@ -186,7 +191,7 @@ abstract class AbstractEmbeddedJettyConfigurationBuilder<
 
 	/// Change `webInfJarPattern` value.
 	///
-	/// @param webInfJarPattern The webinf JAR pattern.
+	/// @param webInfJarPattern The WEB-INF JAR pattern.
 	/// @return this
 	public SELF withWebInfJarPattern(String webInfJarPattern) {
 		this.webInfJarPattern = webInfJarPattern;
@@ -204,7 +209,7 @@ abstract class AbstractEmbeddedJettyConfigurationBuilder<
 
 	/// Change `tempDirectory` value.
 	///
-	/// @param tempDirectory Jetty Temp Directory.
+	/// @param tempDirectory Jetty temp directory.
 	/// @return this
 	public SELF withTempDirectory(String tempDirectory) {
 		this.tempDirectory = tempDirectory;

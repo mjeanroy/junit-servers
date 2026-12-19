@@ -24,7 +24,9 @@
 
 package com.github.mjeanroy.junit.servers.jetty;
 
-/// A [EmbeddedJettyConfiguration] provider.
+/// An [EmbeddedJettyConfiguration] provider, that can be used with the [JettyConfiguration] annotation.
+///
+/// Implementations must provide a no-argument constructor.
 public interface EmbeddedJettyConfigurationProvider {
 
 	/// Create configuration for given test class.

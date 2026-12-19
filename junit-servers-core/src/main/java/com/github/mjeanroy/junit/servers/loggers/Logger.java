@@ -25,6 +25,8 @@
 package com.github.mjeanroy.junit.servers.loggers;
 
 /// Logger abstraction.
+///
+/// Messages may contain `{}` placeholders that will be replaced by given parameters (as with SLF4J).
 public interface Logger {
 
 	/// Log message with `"TRACE"` level.
@@ -33,18 +35,18 @@ public interface Logger {
 	void trace(String message);
 
 	/// Log message with `"TRACE"` level and interpolate parameter
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param parameter Message dynamic parameter.
 	void trace(String message, Object parameter);
 
 	/// Log message with `"TRACE"` level and interpolate parameters
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param p1 First message dynamic parameter.
-	/// @param p2 First message dynamic parameter.
+	/// @param p2 Second message dynamic parameter.
 	void trace(String message, Object p1, Object p2);
 
 	/// Log message with `"DEBUG"` level.
@@ -53,18 +55,18 @@ public interface Logger {
 	void debug(String message);
 
 	/// Log message with `"DEBUG"` level and interpolate parameter
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param parameter Message dynamic parameter.
 	void debug(String message, Object parameter);
 
 	/// Log message with `"DEBUG"` level and interpolate parameters
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param p1 First message dynamic parameter.
-	/// @param p2 First message dynamic parameter.
+	/// @param p2 Second message dynamic parameter.
 	void debug(String message, Object p1, Object p2);
 
 	/// Log message with `"INFO"` level.
@@ -73,18 +75,18 @@ public interface Logger {
 	void info(String message);
 
 	/// Log message with `"INFO"` level and interpolate parameter
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param parameter Message dynamic parameter.
 	void info(String message, Object parameter);
 
 	/// Log message with `"INFO"` level and interpolate parameters
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param p1 First message dynamic parameter.
-	/// @param p2 First message dynamic parameter.
+	/// @param p2 Second message dynamic parameter.
 	void info(String message, Object p1, Object p2);
 
 	/// Log message with `"WARN"` level.
@@ -93,18 +95,18 @@ public interface Logger {
 	void warn(String message);
 
 	/// Log message with `"WARN"` level and interpolate parameter
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param parameter Message dynamic parameter.
 	void warn(String message, Object parameter);
 
 	/// Log message with `"WARN"` level and interpolate parameters
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param p1 First message dynamic parameter.
-	/// @param p2 First message dynamic parameter.
+	/// @param p2 Second message dynamic parameter.
 	void warn(String message, Object p1, Object p2);
 
 	/// Log message with `"ERROR"` level.
@@ -113,18 +115,18 @@ public interface Logger {
 	void error(String message);
 
 	/// Log message with `"ERROR"` level and interpolate parameter
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param parameter Message dynamic parameter.
 	void error(String message, Object parameter);
 
 	/// Log message with `"ERROR"` level and interpolate parameters
-	/// to log message..
+	/// to log message.
 	///
 	/// @param message Message to log.
 	/// @param p1 First message dynamic parameter.
-	/// @param p2 First message dynamic parameter.
+	/// @param p2 Second message dynamic parameter.
 	void error(String message, Object p1, Object p2);
 
 	/// Log message with `"ERROR"` level and print given exception stacktrace.

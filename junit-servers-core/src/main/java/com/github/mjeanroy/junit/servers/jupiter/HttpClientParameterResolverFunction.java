@@ -38,7 +38,8 @@ import java.util.Optional;
 
 import static com.github.mjeanroy.junit.servers.client.HttpClientConfiguration.defaultConfiguration;
 
-/// Resolve [com.github.mjeanroy.junit.servers.client.HttpClient] parameter.
+/// Resolve [com.github.mjeanroy.junit.servers.client.HttpClient] parameter: if the parameter is annotated with
+/// [TestHttpClient], the strategy and the configuration defined by the annotation are used.
 class HttpClientParameterResolverFunction implements ParameterResolverFunction {
 
 	/// Class Logger.

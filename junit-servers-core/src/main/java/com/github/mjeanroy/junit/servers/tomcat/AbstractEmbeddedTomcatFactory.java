@@ -31,8 +31,16 @@ import static com.github.mjeanroy.junit.servers.commons.reflect.Annotations.find
 import static com.github.mjeanroy.junit.servers.commons.reflect.Classes.instantiate;
 import static com.github.mjeanroy.junit.servers.engine.Servers.findConfiguration;
 
-/// Static factories for Tomcat that can be used in JUnit 4 Runner implementation
+/// Factory for embedded Tomcat servers that can be used in JUnit 4 Runner implementation
 /// or JUnit Jupiter Extension.
+///
+/// The configuration of the embedded Tomcat is resolved in this order:
+/// 1. The configuration given in parameter (if not `null`).
+/// 2. The configuration created by the provider defined with the [TomcatConfiguration] annotation on the test class.
+/// 3. The configuration defined by a static field or a static method of the test class annotated with
+///    [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration].
+/// 4. The default configuration otherwise.
+///
 ///
 /// @param <EMBEDDED_TOMCAT> The embedded tomcat implementation.
 public abstract class AbstractEmbeddedTomcatFactory<
@@ -50,6 +58,7 @@ public abstract class AbstractEmbeddedTomcatFactory<
 	///
 	/// @param testClass The test class.
 	/// @return Created embedded tomcat instance.
+	/// @throws IllegalTomcatConfigurationException If the configuration found is not an instance of [EmbeddedTomcatConfiguration].
 	public final EMBEDDED_TOMCAT instantiateFrom(Class<?> testClass) {
 		return instantiateFrom(testClass, null);
 	}
@@ -59,6 +68,7 @@ public abstract class AbstractEmbeddedTomcatFactory<
 	/// @param testClass The test class.
 	/// @param configuration The configuration to use, may be `null`.
 	/// @return Created embedded tomcat instance.
+	/// @throws IllegalTomcatConfigurationException If the configuration found is not an instance of [EmbeddedTomcatConfiguration].
 	public final EMBEDDED_TOMCAT instantiateFrom(Class<?> testClass, EmbeddedTomcatConfiguration configuration) {
 		log.debug("Instantiating embedded tomcat for test class: {}", testClass);
 		EmbeddedTomcatConfiguration configurationToUse = extractConfiguration(testClass, configuration);

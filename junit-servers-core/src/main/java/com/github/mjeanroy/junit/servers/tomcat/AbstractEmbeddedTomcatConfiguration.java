@@ -39,22 +39,22 @@ abstract class AbstractEmbeddedTomcatConfiguration extends AbstractConfiguration
 	static final boolean DEFAULT_FORCE_META_INF = true;
 
 	/// Tomcat Base Directory: this directory is where tomcat will store
-	/// temporary files.
+	/// temporary files (default is `./tomcat-work`).
 	///
 	/// @see org.apache.catalina.startup.Tomcat#setBaseDir(String)
 	private final String baseDir;
 
-	/// Keep Tomcat Base Directory content on server stop.
+	/// Keep Tomcat Base Directory content on server stop (default is `false`, i.e. directory is deleted).
 	private final boolean keepBaseDir;
 
 	/// Flag used to enable / disable naming.
-	/// This is a flag to enables JNDI naming.
+	/// This is a flag to enable JNDI naming (enabled by default).
 	///
 	/// @see org.apache.catalina.startup.Tomcat#enableNaming()
 	private final boolean enableNaming;
 
 	/// Flag used to force META-INF directory creation
-	/// for additional classpath entries.
+	/// for additional classpath entries (enabled by default).
 	private final boolean forceMetaInf;
 
 	/// Build new tomcat configuration.
@@ -88,10 +88,10 @@ abstract class AbstractEmbeddedTomcatConfiguration extends AbstractConfiguration
 	}
 
 	/// Get the base dir cleanup flag:
-	/// - `true` if the tomcat base dir is deleted when server stops.
-	/// - `false` to keep default behavior.
+	/// - `true` if the tomcat base dir is kept when server stops.
+	/// - `false` if the tomcat base dir is deleted when server stops (the default).
 	///
-	/// @return `true` if tomcat base dir is deleted when server stops, `false` if nothing is done.
+	/// @return `true` if tomcat base dir is kept when server stops, `false` if it is deleted.
 	public boolean isKeepBaseDir() {
 		return keepBaseDir;
 	}
@@ -105,11 +105,11 @@ abstract class AbstractEmbeddedTomcatConfiguration extends AbstractConfiguration
 		return enableNaming;
 	}
 
-	/// Get the meta-inf directory flag:
-	/// - `true` if meta-inf directory creation is enforced.
+	/// Get the META-INF directory flag:
+	/// - `true` if META-INF directory creation is enforced (in the additional classpath entry).
 	/// - `false` otherwise.
 	///
-	/// @return `true` if the `meta-inf` directory creation is enforced, `false` otherwise.
+	/// @return `true` if the `META-INF` directory creation is enforced, `false` otherwise.
 	public boolean isForceMetaInf() {
 		return forceMetaInf;
 	}

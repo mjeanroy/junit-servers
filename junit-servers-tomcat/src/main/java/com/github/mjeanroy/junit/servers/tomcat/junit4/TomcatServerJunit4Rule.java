@@ -56,6 +56,7 @@ public class TomcatServerJunit4Rule extends ServerRule {
 	/// Create rule.
 	///
 	/// @param configuration Tomcat Configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	public TomcatServerJunit4Rule(EmbeddedTomcatConfiguration configuration) {
 		this(new EmbeddedTomcat(configuration));
 		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", TomcatServerJunit4Rule.class);

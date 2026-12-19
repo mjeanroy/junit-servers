@@ -29,16 +29,16 @@ import com.github.mjeanroy.junit.servers.engine.AnnotationsHandlerRunner;
 import com.github.mjeanroy.junit.servers.servers.AbstractConfiguration;
 import com.github.mjeanroy.junit.servers.servers.EmbeddedServer;
 
-/// Create new rule that will execute a list of annotation
-/// handlers before and after test executions.
+/// Rule that will execute a list of annotation
+/// handlers before and after each test execution.
 class AnnotationsHandlerRule extends AbstractRuleInstance {
 
 	/// List of handlers.
 	private final AnnotationsHandlerRunner annotationHandlers;
 
-	/// Create new rules.
+	/// Create new rule.
 	///
-	/// @param target Target class (i.e tested class).
+	/// @param target Target instance (i.e. test class instance).
 	/// @param server The embedded server used in the tested class instance.
 	/// @param configuration The embedded server configuration.
 	AnnotationsHandlerRule(Object target, EmbeddedServer<?> server, AbstractConfiguration configuration) {

@@ -39,7 +39,7 @@ public class JettyTestUtils {
 	/// Create the Jetty Embedded configuration to use in unit tests.
 	///
 	/// @return The Jetty Embedded Configuration.
-	/// @throws AssertionError If an error occurred while creation the configuration object.
+	/// @throws AssertionError If an error occurred while creating the configuration object.
 	public static EmbeddedJettyConfiguration createJettyConfiguration() {
 		try {
 			EmbeddedJettyConfiguration.Builder builder = EmbeddedJettyConfiguration.builder()

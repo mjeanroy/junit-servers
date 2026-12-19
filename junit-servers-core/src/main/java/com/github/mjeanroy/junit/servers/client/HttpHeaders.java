@@ -37,7 +37,7 @@ public final class HttpHeaders {
 	/// The `Content-Type` header name ([RFC 1341](https://www.w3.org/Protocols/rfc1341/4_Content-Type.html)).
 	public static final String CONTENT_TYPE = "Content-Type";
 
-	/// The `Content-Disposition` header name ([RFC 6266](https://tools.ietf.org/html/rfc6266")).
+	/// The `Content-Disposition` header name ([RFC 6266](https://tools.ietf.org/html/rfc6266)).
 	public static final String CONTENT_DISPOSITION = "Content-Disposition";
 
 	/// The `Content-Encoding` header name ([RFC 7231](https://tools.ietf.org/html/rfc7231#section-3.1.2.2)).
@@ -70,10 +70,10 @@ public final class HttpHeaders {
 	/// The `Accept` header name ([RFC 7231](https://tools.ietf.org/html/rfc7231#section-5.3.2)).
 	public static final String ACCEPT = "Accept";
 
-	/// The `Cookie` header name [RFC 6265](https://tools.ietf.org/html/rfc6265#section-4.2)).
+	/// The `Cookie` header name ([RFC 6265](https://tools.ietf.org/html/rfc6265#section-4.2)).
 	public static final String COOKIE = "Cookie";
 
-	/// The `Set-Cookie` header name [RFC 6265](https://tools.ietf.org/html/rfc6265#section-5.2)).
+	/// The `Set-Cookie` header name ([RFC 6265](https://tools.ietf.org/html/rfc6265#section-5.2)).
 	public static final String SET_COOKIE = "Set-Cookie";
 
 	/// The `If-None-Match` header name ([RFC 7232](https://tools.ietf.org/html/rfc7232#section-3.2)).
@@ -108,9 +108,9 @@ public final class HttpHeaders {
 	/// - [CSP](https://content-security-policy.com)
 	public static final String X_CONTENT_SECURITY_POLICY = "X-Content-Security-Policy";
 
-	/// The `X-Content-Security-Policy` header name: this is a non-official / non-standard header name for
+	/// The `X-Webkit-CSP` header name: this is a non-official / non-standard header name for
 	/// the `Content-Security-Policy` specification and was implemented in webkit browsers before the standard
-	/// CSP header. It was used by Used by Chrome until version 25.
+	/// CSP header. It was used by Chrome until version 25.
 	///
 	/// See:
 	/// - [W3C](https://www.w3.org/TR/2011/WD-CSP-20111129)
@@ -125,17 +125,17 @@ public final class HttpHeaders {
 	/// in all "modern" browsers ([MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-XSS-Protection)).
 	public static final String X_XSS_PROTECTION = "X-XSS-Protection";
 
-	/// The `X-Requested-With` header name: this is non-standard header but is generally used by libraries and
+	/// The `X-Requested-With` header name: this is a non-standard header but is generally used by libraries and
 	/// frameworks (such as jQuery) to give information about the HTTP request.
 	public static final String REQUESTED_WITH = "X-Requested-With";
 
-	/// The `X-Http-Method-Override` header name: this is non-standard header but is generally used by libraries and
-	/// frameworks to override the method specified in the template. This can be used when a user agent or
+	/// The `X-Http-Method-Override` header name: this is a non-standard header but is generally used by libraries and
+	/// frameworks to override the method of the HTTP request. This can be used when a user agent or
 	/// firewall prevents PUT or DELETE methods from being sent directly.
 	public static final String X_HTTP_METHOD_OVERRIDE = "X-Http-Method-Override";
 
 	/// The `X-Csrf-Token` header name.
-	/// This header is generally used to prevent CSRF attack and should be added in `POST`, `PUT` or `DELETE`
+	/// This header is generally used to prevent CSRF attacks and should be added in `POST`, `PUT` or `DELETE`
 	/// requests.
 	public static final String X_CSRF_TOKEN = "X-Csrf-Token";
 

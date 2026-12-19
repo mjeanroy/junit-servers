@@ -36,35 +36,35 @@ abstract class AbstractEmbeddedJettyConfiguration extends AbstractConfiguration 
 	static final int DEFAULT_STOP_TIMEOUT = 30000;
 	static final boolean DEFAULT_STOP_AT_SHUTDOWN = true;
 
-	/// Configure the stop timeout in milliseconds: set a graceful stop time.
+	/// Configure the stop timeout in milliseconds: set a graceful stop time (default is 30 seconds).
 	///
 	/// @see org.eclipse.jetty.server.Server#setStopTimeout(long)
 	private final int stopTimeout;
 
 	/// Configure jetty embedded server to stop at shutdown.
 	///
-	/// If true, the server instance will be explicitly stopped when the
-	/// JVM is shutdown. Otherwise the JVM is stopped with the server running.
+	/// If `true` (the default), the server instance will be explicitly stopped when the
+	/// JVM is shut down. Otherwise the JVM is stopped with the server running.
 	///
 	/// @see org.eclipse.jetty.server.Server#setStopAtShutdown(boolean)
 	private final boolean stopAtShutdown;
 
-	/// The Jetty base resource (default is "./src/main/webapp").
+	/// The Jetty base resource (may be `null`, in which case the [#getWebapp()] path is used).
 	private final Resource baseResource;
 
 	/// Control which parts of the container’s classpath should be processed for things like annotations,
 	/// META-INF/resources, META-INF/web-fragment.xml and tlds inside META-INF.
 	private final String containerJarPattern;
 
-	/// Control which parts of the webinf’s classpath should be processed for things like annotations,
+	/// Control which parts of the WEB-INF classpath should be processed for things like annotations,
 	/// META-INF/resources, META-INF/web-fragment.xml and tlds inside META-INF.
 	private final String webInfJarPattern;
 
-	/// If true, directory listings are returned if no welcome file is found.
-	/// Else 403 Forbidden.
+	/// If `true` (the default), directory listings are returned if no welcome file is found.
+	/// Otherwise, a 403 Forbidden response is returned.
 	private final boolean dirAllowed;
 
-	/// The jetty temp directory.
+	/// The jetty temp directory (default is a `jsp` directory inside the current working directory).
 	private final String tempDirectory;
 
 	AbstractEmbeddedJettyConfiguration(
@@ -90,7 +90,7 @@ abstract class AbstractEmbeddedJettyConfiguration extends AbstractConfiguration 
 		this.tempDirectory = builder.getTempDirectory();
 	}
 
-	/// Get jetty stop timeout.
+	/// Get jetty stop timeout (in milliseconds).
 	///
 	/// @return The stop timeout, for graceful shutdown.
 	public int getStopTimeout() {
@@ -106,7 +106,7 @@ abstract class AbstractEmbeddedJettyConfiguration extends AbstractConfiguration 
 
 	/// Jetty base resource.
 	///
-	/// @return Jetty base resource.
+	/// @return Jetty base resource, may be `null`.
 	public Resource getBaseResource() {
 		return baseResource;
 	}
@@ -115,16 +115,16 @@ abstract class AbstractEmbeddedJettyConfiguration extends AbstractConfiguration 
 	/// processed for things like annotations, `META-INF/resources`, `META-INF/web-fragment.xml`
 	/// and tlds inside META-INF.
 	///
-	/// @return Pattern controlling which parts of the container’s classpath should be processed.
+	/// @return Pattern controlling which parts of the container’s classpath should be processed (may be `null`).
 	public String getContainerJarPattern() {
 		return containerJarPattern;
 	}
 
-	/// Get the pattern controlling which parts of the webinf’s classpath should be processed for
+	/// Get the pattern controlling which parts of the WEB-INF classpath should be processed for
 	/// things like annotations, `META-INF/resources`, `META-INF/web-fragment.xml`
 	/// and tlds inside META-INF.
 	///
-	/// @return Pattern controlling which parts of the webinf’s classpath should be processed.
+	/// @return Pattern controlling which parts of the WEB-INF classpath should be processed.
 	public String getWebInfJarPattern() {
 		return webInfJarPattern;
 	}

@@ -34,7 +34,7 @@ class Slf4jLogger implements Logger {
 
 	/// Create logger.
 	///
-	/// @param klass Logger name.
+	/// @param klass Class whose name will be used as logger name.
 	Slf4jLogger(Class<?> klass) {
 		log = LoggerFactory.getLogger(klass);
 	}

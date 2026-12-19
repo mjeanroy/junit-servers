@@ -27,21 +27,22 @@ package com.github.mjeanroy.junit.servers.engine;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 
+/// Handler processing a given annotation declared on a field of the test class.
 interface AnnotationHandler {
 
-	/// Check that given handler support given annotation.
+	/// Check if this handler supports given annotation.
 	///
 	/// @param annotation Annotation.
-	/// @return True if handler support annotation, false otherwise.c
+	/// @return `true` if handler supports annotation, `false` otherwise.
 	boolean support(Annotation annotation);
 
-	/// Execute handler before test invocation.
+	/// Execute handler before each test invocation.
 	///
 	/// @param target Test class instance.
 	/// @param field Field.
 	void before(Object target, Field field);
 
-	/// Execute handler after test invocation.
+	/// Execute handler after each test invocation.
 	///
 	/// @param target Test class instance.
 	/// @param field Field.

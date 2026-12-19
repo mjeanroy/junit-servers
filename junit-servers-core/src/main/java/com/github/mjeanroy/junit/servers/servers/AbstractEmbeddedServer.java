@@ -36,8 +36,10 @@ import static java.lang.System.getProperty;
 
 /// Partial implementation of an embedded server.
 ///
-/// Subclasses should implement [#doStart()] and [#doStop()] methods and synchronization is already
-/// managed by this abstract implementation.
+/// Subclasses should implement [#doStart()], [#doStop()], [#doGetPort()] and [#getDelegate()] methods: synchronization,
+/// hooks execution and system properties management are already handled by this abstract implementation.
+///
+/// Note that start and stop operations are synchronized using a lock shared by all embedded server instances.
 ///
 /// @param <EMBEDDED_SERVER> The embedded server implementation.
 /// @param <CONFIGURATION> The embedded server configuration implementation.
@@ -57,20 +59,21 @@ public abstract class AbstractEmbeddedServer<
 	protected final CONFIGURATION configuration;
 
 	/// Flag to keep server status:
-	/// - Server can be started if and only if status is equal to [ServerStatus#STOPPED].
-	/// - Server can be stopped if and only if status is equal to [ServerStatus#STARTED].
+	/// - Starting the server does nothing if status is already equal to [ServerStatus#STARTED].
+	/// - Stopping the server does nothing if status is already equal to [ServerStatus#STOPPED].
 	private volatile ServerStatus status;
 
-	/// Old properties used to restore initial environment properties values when server stops.
+	/// Old properties used to restore initial system properties values when server stops.
 	/// It can be used to set a spring profile property or anything else.
 	private final Map<String, String> oldProperties;
 
-	// Lock used to synchronize start and stop tasks
+	// Lock used to synchronize start and stop tasks (shared by all instances).
 	private static final Object lock = new Object();
 
 	/// Build default embedded server.
 	///
 	/// @param configuration Server configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	protected AbstractEmbeddedServer(CONFIGURATION configuration) {
 		this.configuration = notNull(configuration, "configuration");
 		this.status = ServerStatus.STOPPED;
@@ -140,9 +143,9 @@ public abstract class AbstractEmbeddedServer<
 		return configuration.getPath();
 	}
 
-	/// Add custom environment properties.
-	/// Initial property value will be store in [#oldProperties] map
-	/// and will be restore later.
+	/// Set custom system properties.
+	/// Initial property values will be stored in [#oldProperties] map
+	/// and will be restored later.
 	private void initEnvironment() {
 		log.debug("Initialize environment properties");
 		for (Map.Entry<String, String> property : configuration.getEnvProperties().entrySet()) {
@@ -157,7 +160,7 @@ public abstract class AbstractEmbeddedServer<
 		}
 	}
 
-	/// Reset custom environment properties.
+	/// Reset custom system properties.
 	/// Initial values stored in [#oldProperties] will be restored
 	/// or cleared.
 	private void destroyEnvironment() {
@@ -239,7 +242,7 @@ public abstract class AbstractEmbeddedServer<
 	/// Get internal server implementation.
 	///
 	/// Note that this method should not be used to start
-	/// or stop internal server, use dedicated method instead.
+	/// or stop internal server, use dedicated methods instead.
 	///
 	/// This method can be used to do some custom configuration
 	/// on original implementation.
@@ -255,7 +258,7 @@ public abstract class AbstractEmbeddedServer<
 	/// Must block until server is fully stopped.
 	protected abstract void doStop();
 
-	/// Get port once server is started.
+	/// Get the port used by the underlying server, called only once the server is started.
 	///
 	/// @return The port.
 	protected abstract int doGetPort();

@@ -38,7 +38,7 @@ import static org.mockito.Mockito.when;
 public class EmbeddedTomcatMockBuilder {
 
 	/// Server scheme (for example, `"http"` or `"https"`).
-	/// Default is `"http"`
+	/// Default is `"http"`.
 	private String scheme;
 
 	/// Server host (default is `"localhost"`).
@@ -50,7 +50,7 @@ public class EmbeddedTomcatMockBuilder {
 	/// Server path (default is `"/"`).
 	private String path;
 
-	/// Server URL (default is an URL built using [#scheme], [#host], [#port] and [#path]).
+	/// Server URL (default is a URL built using [#scheme], [#host], [#port] and [#path]).
 	private String url;
 
 	/// Server Configuration.

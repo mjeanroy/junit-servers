@@ -28,8 +28,7 @@ import com.github.mjeanroy.junit.servers.client.HttpResponse;
 import com.github.mjeanroy.junit.servers.client.impl.DefaultHttpResponse;
 import com.ning.http.client.Response;
 
-/// Implementation of [HttpResponse] using (ning) async-http-client
-/// under the hood.
+/// Factory that produces [HttpResponse] from (ning) async-http-client [Response] instances.
 ///
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#NING_ASYNC_HTTP_CLIENT
 final class NingAsyncHttpResponseFactory {
@@ -38,10 +37,10 @@ final class NingAsyncHttpResponseFactory {
 	private NingAsyncHttpResponseFactory() {
 	}
 
-	/// Create the final [DefaultHttpResponse] instance.
+	/// Create the final [NingAsyncHttpResponse] instance.
 	///
 	/// @param response The Ning HTTP response.
-	/// @param duration The request duration.
+	/// @param duration The request duration (in nanoseconds).
 	/// @return The HTTP response.
 	static HttpResponse of(Response response, long duration) {
 		return new NingAsyncHttpResponse(response, duration);

@@ -54,7 +54,7 @@ public final class IoTestUtils {
 	/// Get path instance from classpath.
 	///
 	/// @param resourceName Resource name.
-	/// @return The file.
+	/// @return The path.
 	public static Path getPathFromClasspath(String resourceName) {
 		return getFileFromClasspath(resourceName).toPath();
 	}

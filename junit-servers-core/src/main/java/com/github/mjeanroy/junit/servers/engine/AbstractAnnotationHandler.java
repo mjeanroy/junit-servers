@@ -55,7 +55,7 @@ abstract class AbstractAnnotationHandler implements AnnotationHandler {
 		// Should be overridden
 	}
 
-	/// Get [#annotationKlass]
+	/// Get [#annotationKlass].
 	///
 	/// @return Returns [#annotationKlass]
 	Class<? extends Annotation> getAnnotationKlass() {

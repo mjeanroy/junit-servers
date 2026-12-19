@@ -38,10 +38,10 @@ import static com.github.mjeanroy.junit.servers.commons.lang.Strings.toLowerCase
 import static java.util.Collections.singletonList;
 import static java.util.Collections.unmodifiableList;
 
-/// Http getHeader representation.
+/// HTTP header representation.
 ///
 /// A header is defined by:
-/// -  A (case insensitive) name.
+/// - A (case-insensitive) name.
 /// - A value, or a list of values.
 public final class HttpHeader {
 
@@ -61,11 +61,11 @@ public final class HttpHeader {
 
 	/// Create a header with multiple values.
 	///
-	/// @param name Header name.
+	/// @param name Header name, must not be blank.
 	/// @param values Header values, must not be empty.
 	/// @return Header.
-	/// @throws NullPointerException If `name` or one of `values` are `null`.
-	/// @throws IllegalArgumentException If `name` is blank.
+	/// @throws NullPointerException If `name`, `values` or one of `values` is `null`.
+	/// @throws IllegalArgumentException If `name` is blank or `values` is empty.
 	public static HttpHeader header(String name, Collection<String> values) {
 		return HttpHeader.of(name, values);
 	}
@@ -83,11 +83,11 @@ public final class HttpHeader {
 
 	/// Create a header with multiple values.
 	///
-	/// @param name Header name.
+	/// @param name Header name, must not be blank.
 	/// @param values Header values, must not be empty.
 	/// @return Header.
-	/// @throws NullPointerException If `name` or one of `values` are `null`.
-	/// @throws IllegalArgumentException If `name` is blank.
+	/// @throws NullPointerException If `name`, `values` or one of `values` is `null`.
+	/// @throws IllegalArgumentException If `name` is blank or `values` is empty.
 	public static HttpHeader of(String name, Collection<String> values) {
 		return new HttpHeader(name, values);
 	}
@@ -95,7 +95,8 @@ public final class HttpHeader {
 	/// Create builder for [HttpHeader].
 	///
 	/// @param name Header name.
-	/// @return Header value.
+	/// @return The builder.
+	/// @throws NullPointerException If `name` is `null`.
 	public static HttpHeader.Builder builder(String name) {
 		return new Builder(name);
 	}
@@ -116,7 +117,7 @@ public final class HttpHeader {
 		}
 	}
 
-	/// Get header name.
+	/// Get header name (trimmed, original case is preserved).
 	///
 	/// @return Header name.
 	public String getName() {
@@ -146,7 +147,7 @@ public final class HttpHeader {
 		return values.get(values.size() - 1);
 	}
 
-	/// Serialize header values using the default separator. The result is a string value that
+	/// Serialize header values using the default separator (i.e. a comma). The result is a string value that
 	/// can be added to any HTTP request.
 	///
 	/// @return Header values serialized as a string.
@@ -154,7 +155,7 @@ public final class HttpHeader {
 		return String.join(HEADER_SEPARATOR, values);
 	}
 
-	/// Serialize header as it should appear in raw HTTP request.
+	/// Serialize header as it should appear in raw HTTP request (i.e. `name: value1,value2`).
 	///
 	/// @return The serialized header.
 	public String serialize() {
@@ -202,7 +203,7 @@ public final class HttpHeader {
 			this.values = new ArrayList<>();
 		}
 
-		/// Add value to http header.
+		/// Add value to HTTP header.
 		///
 		/// @param value Header value.
 		/// @return The builder.
@@ -214,6 +215,8 @@ public final class HttpHeader {
 		/// Build HTTP header instance.
 		///
 		/// @return The created HTTP header.
+		/// @throws NullPointerException If one of the added values is `null`.
+		/// @throws IllegalArgumentException If header name is blank, or if no value has been added.
 		public HttpHeader build() {
 			return header(name, values);
 		}

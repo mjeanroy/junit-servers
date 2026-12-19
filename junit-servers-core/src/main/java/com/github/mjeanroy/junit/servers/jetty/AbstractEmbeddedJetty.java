@@ -38,7 +38,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 
-/// Jetty Embedded Server.
+/// Embedded Jetty server, using a Jetty [WebAppContext].
 ///
 /// @param <CONFIGURATION> The jetty configuration implementation.
 public abstract class AbstractEmbeddedJetty<
@@ -48,6 +48,7 @@ public abstract class AbstractEmbeddedJetty<
 	/// Build embedded jetty server.
 	///
 	/// @param configuration Server configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	protected AbstractEmbeddedJetty(CONFIGURATION configuration) {
 		super(configuration);
 	}

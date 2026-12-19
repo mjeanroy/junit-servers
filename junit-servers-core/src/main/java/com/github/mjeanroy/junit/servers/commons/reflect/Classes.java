@@ -58,11 +58,12 @@ public final class Classes {
 		}
 	}
 
-	/// Instantiate new class instance using its empty constructor (may be a private constructor).
+	/// Instantiate new class instance using its no-argument constructor (may be a private constructor).
 	///
 	/// @param klass The class.
 	/// @param <T> The new instance type.
 	/// @return The new instance.
+	/// @throws ReflectionException If the class cannot be instantiated.
 	public static <T> T instantiate(Class<T> klass) {
 		boolean wasAccessible = true;
 		Constructor<T> ctor = null;

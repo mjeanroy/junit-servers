@@ -28,7 +28,7 @@ import com.github.mjeanroy.junit.servers.loggers.Logger;
 import com.github.mjeanroy.junit.servers.loggers.LoggerFactory;
 import com.github.mjeanroy.junit.servers.servers.EmbeddedServerProvider;
 
-/// Embedded Tomcat Provider used by the service provider interface from the JDK.
+/// Embedded Tomcat Provider used by the service provider interface from the JDK (see [java.util.ServiceLoader]).
 ///
 /// @deprecated Use `junit-servers-tomcat-8` instead.
 @Deprecated

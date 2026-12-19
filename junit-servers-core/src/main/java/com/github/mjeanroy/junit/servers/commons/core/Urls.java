@@ -61,7 +61,8 @@ public final class Urls {
 		}
 	}
 
-	/// Ensure that given path is an absolute path (i.e starts with `'/'`.
+	/// Ensure that given path is an absolute path (i.e. starts with `'/'`).
+	/// If `path` is `null` or empty, `"/"` is returned.
 	///
 	/// @param path The path.
 	/// @return Absolute path.
@@ -73,7 +74,8 @@ public final class Urls {
 		return path.charAt(0) == PATH_SEPARATOR ? path : PATH_SEPARATOR + path;
 	}
 
-	/// Concatenate two path value.
+	/// Concatenate two path values, ensuring that exactly one `'/'` separates both segments,
+	/// and that the result is an absolute path.
 	///
 	/// @param path Path prefix.
 	/// @param endpoint Path suffix.
@@ -99,7 +101,7 @@ public final class Urls {
 		return sb.toString();
 	}
 
-	/// Check if given `url` starts with HTTP scheme (i.e `"http"` or `"https"`).
+	/// Check if given `url` starts with HTTP scheme (i.e. `"http://"` or `"https://"`, case-insensitive).
 	///
 	/// @param url The URL to check.
 	/// @return `true` if `url` starts with HTTP scheme, `false` otherwise.

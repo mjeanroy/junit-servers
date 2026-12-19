@@ -26,7 +26,7 @@ package com.github.mjeanroy.junit.servers.loggers;
 
 import org.apache.logging.log4j.LogManager;
 
-/// A logger delegating implementation to LOG4J [org.apache.logging.log4j.Logger].
+/// A logger delegating implementation to Log4j 2 [org.apache.logging.log4j.Logger].
 class Log4jLogger implements Logger {
 
 	/// The internal logger.
@@ -34,7 +34,7 @@ class Log4jLogger implements Logger {
 
 	/// Create logger.
 	///
-	/// @param klass Logger name.
+	/// @param klass Class whose name will be used as logger name.
 	Log4jLogger(Class<?> klass) {
 		log = LogManager.getLogger(klass);
 	}

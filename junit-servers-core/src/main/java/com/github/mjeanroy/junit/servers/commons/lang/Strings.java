@@ -37,7 +37,7 @@ public final class Strings {
 	/// otherwise.
 	///
 	/// @param value Given value.
-	/// @return The non null value.
+	/// @return The non-null value.
 	public static String nullToEmpty(String value) {
 		return value == null ? "" : value;
 	}
@@ -61,12 +61,12 @@ public final class Strings {
 	/// Trim given string.
 	///
 	/// @param value String to trim.
-	/// @return Trimmed string.
+	/// @return Trimmed string, `null` if `value` is `null`.
 	public static String trim(String value) {
 		return value == null ? value : value.trim();
 	}
 
-	/// Check that given string is blank.
+	/// Check if given string is blank (i.e. `null`, empty or containing only whitespace characters).
 	///
 	/// @param value String to check.
 	/// @return `true` if string is blank, `false` otherwise.
@@ -84,7 +84,7 @@ public final class Strings {
 		return true;
 	}
 
-	/// Check that given string is not blank.
+	/// Check if given string is not blank (i.e. not `null` and containing at least one non-whitespace character).
 	///
 	/// @param value String to check.
 	/// @return `true` if string is not blank, `false` otherwise.

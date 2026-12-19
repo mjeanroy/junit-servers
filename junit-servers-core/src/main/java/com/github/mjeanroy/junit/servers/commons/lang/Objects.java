@@ -24,19 +24,22 @@
 
 package com.github.mjeanroy.junit.servers.commons.lang;
 
-/// Static Object Utilities.
+/// Static object utilities.
+///
+/// **Internal API**: these methods are part of the internal API and may be removed, have their signature change,
+/// or have their access level decreased from public to protected, package, or private in future versions without notice.
 public final class Objects {
 
 	// Ensure non instantiation.
 	private Objects() {
 	}
 
-	/// Get first object that is not `null`, may returns `null`
-	/// if both parameter are.
+	/// Get first object that is not `null`, may return `null`
+	/// if both parameters are `null`.
 	///
 	/// @param o1 First object.
 	/// @param o2 Second object.
-	/// @param <T> Type of both parameter.
+	/// @param <T> Type of both parameters.
 	/// @return The first non `null` parameter.
 	public static <T> T firstNonNull(T o1, T o2) {
 		return o1 == null ? o2 : o1;

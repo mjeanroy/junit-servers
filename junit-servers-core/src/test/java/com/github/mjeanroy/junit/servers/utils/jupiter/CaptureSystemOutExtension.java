@@ -81,7 +81,7 @@ class CaptureSystemOutExtension implements BeforeEachCallback, AfterEachCallback
 		return new CaptureSystemOut(out);
 	}
 
-	/// Save origin `System.out` stream in the test store, to be able
+	/// Save original `System.out` stream in the test store, to be able
 	/// to restore it after each test.
 	///
 	/// @param store The extension store.
@@ -123,7 +123,7 @@ class CaptureSystemOutExtension implements BeforeEachCallback, AfterEachCallback
 		out.close();
 	}
 
-	/// Restore origin `System.out` stream.
+	/// Restore original `System.out` stream.
 	///
 	/// @param store The extension store.
 	private static void restoreSystemOut(Store store) {

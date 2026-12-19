@@ -36,8 +36,11 @@ import java.util.List;
 
 import static com.github.mjeanroy.junit.servers.engine.Servers.instantiate;
 
-/// Runner that will start and stop embedded server before tests.
-/// This runner will also add some custom rules to inject data to test classes.
+/// Runner that will start embedded server before all tests, and stop it after all tests.
+/// This runner will also add some custom rules to inject data to test classes (i.e. fields annotated with
+/// [com.github.mjeanroy.junit.servers.annotations.TestServer],
+/// [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration] or
+/// [com.github.mjeanroy.junit.servers.annotations.TestHttpClient]).
 ///
 /// ## How to use?
 ///
@@ -48,11 +51,11 @@ import static com.github.mjeanroy.junit.servers.engine.Servers.instantiate;
 ///   public class MyTest {
 ///
 ///     // Get the server
-///     @TestHttpServer
-///     private static EmbeddedServer server;
+///     @TestServer
+///     private EmbeddedServer<?> server;
 ///
 ///     // Get a client to query embedded server
-///     @TestHttpServer
+///     @TestHttpClient
 ///     private HttpClient client;
 ///
 ///     @Test
@@ -71,6 +74,9 @@ import static com.github.mjeanroy.junit.servers.engine.Servers.instantiate;
 /// The runner should be used, but due to the limitation of JUnit (only one runner can be used), the rule can
 /// be used if you need to use a custom runner.
 ///
+/// Note that the [ServerRule] only starts and stops the embedded server: fields annotated with Junit-Servers
+/// annotations are not injected.
+///
 /// @see ServerRule
 public class JunitServerRunner extends BlockJUnit4ClassRunner {
 
@@ -86,12 +92,15 @@ public class JunitServerRunner extends BlockJUnit4ClassRunner {
 	/// Create runner starting an embedded server.
 	///
 	/// **The embedded server implementation is automatically detected using classpath
-	/// detection, so one of `junit-servers-jetty` or `junit-servers-tomcat` dependency must
-	/// be added to the classpath. In case of a conflict (i.e if both dependency are available in the
-	/// classpath), `junit-servers-jetty` will be used.**
+	/// detection, so one of the `junit-servers-jetty` or `junit-servers-tomcat` modules must
+	/// be added to the classpath. In case of a conflict (i.e. if several implementations are available in the
+	/// classpath), the first implementation found will be used.**
+	///
+	/// The server configuration is read from the static field or static method of the test class annotated with
+	/// [com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration] (if any).
 	///
 	/// @param klass Running class.
-	/// @throws InitializationError If an error occurred while starting embedded server.
+	/// @throws InitializationError If the test class is malformed.
 	public JunitServerRunner(Class<?> klass) throws InitializationError {
 		super(klass);
 		this.server = instantiate(klass);
@@ -102,7 +111,7 @@ public class JunitServerRunner extends BlockJUnit4ClassRunner {
 	///
 	/// @param klass Running class.
 	/// @param server The embedded server to use.
-	/// @throws InitializationError If an error occurred while starting embedded server.
+	/// @throws InitializationError If the test class is malformed.
 	protected JunitServerRunner(Class<?> klass, EmbeddedServer<?> server) throws InitializationError {
 		super(klass);
 		this.server = server;

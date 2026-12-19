@@ -31,7 +31,9 @@ import com.github.mjeanroy.junit.servers.tomcat.EmbeddedTomcat;
 import com.github.mjeanroy.junit.servers.tomcat.EmbeddedTomcatFactory;
 import org.junit.runners.model.InitializationError;
 
-/// Rule that can be used to start and stop embedded tomcat server.
+/// Runner that can be used to start and stop embedded tomcat server.
+///
+/// Since this runner extends [JunitServerRunner], it has exactly the same features (field injections, etc.).
 ///
 /// @deprecated Use `junit-servers-tomcat-8` instead.
 @Deprecated
@@ -43,7 +45,7 @@ public class TomcatServerJunit4Runner extends JunitServerRunner {
 	/// Create runner.
 	///
 	/// @param klass Running class.
-	/// @throws InitializationError If an error occurred while starting embedded server.
+	/// @throws InitializationError If the test class is malformed.
 	public TomcatServerJunit4Runner(Class<?> klass) throws InitializationError {
 		super(klass, instantiate(klass));
 		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", TomcatServerJunit4Runner.class);

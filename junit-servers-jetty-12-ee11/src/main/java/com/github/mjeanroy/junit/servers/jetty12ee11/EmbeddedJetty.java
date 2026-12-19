@@ -41,7 +41,7 @@ import java.net.URI;
 
 import static com.github.mjeanroy.junit.servers.jetty.EmbeddedJettyConfiguration.defaultConfiguration;
 
-/// Jetty 12 Embedded Server.
+/// Jetty 12 Embedded Server (using the Jakarta EE 11 environment).
 public class EmbeddedJetty extends AbstractBaseEmbeddedJetty<WebAppContext, EmbeddedJettyConfiguration> {
 
 	/// Build default embedded jetty server.
@@ -52,6 +52,7 @@ public class EmbeddedJetty extends AbstractBaseEmbeddedJetty<WebAppContext, Embe
 	/// Build embedded jetty server.
 	///
 	/// @param configuration Server configuration.
+	/// @throws NullPointerException If `configuration` is `null`.
 	public EmbeddedJetty(EmbeddedJettyConfiguration configuration) {
 		super(configuration);
 	}

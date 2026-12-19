@@ -24,8 +24,9 @@
 
 package com.github.mjeanroy.junit.servers.exceptions;
 
-/// Exception thrown when reflection api throws exception (such
-/// as IllegalAccessException) in annotations handlers.
+/// Exception thrown when reflection API throws an exception (such
+/// as [IllegalAccessException]), for example when a field annotated with a
+/// Junit-Servers annotation cannot be set.
 @SuppressWarnings("serial")
 public class ReflectionException extends AbstractException {
 

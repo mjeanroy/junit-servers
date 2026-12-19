@@ -32,7 +32,7 @@ import okhttp3.ResponseBody;
 
 import java.io.IOException;
 
-/// Factory that produce [HttpResponse] from [Response].
+/// Factory that produces [HttpResponse] from [Response].
 ///
 /// @see com.github.mjeanroy.junit.servers.client.HttpClientStrategy#OK_HTTP3
 final class OkHttpResponseFactory {
@@ -41,10 +41,10 @@ final class OkHttpResponseFactory {
 	private OkHttpResponseFactory() {
 	}
 
-	/// Create the final [DefaultHttpResponse] instance.
+	/// Create the final [OkHttpResponse] instance (the response body is fully read).
 	///
 	/// @param response The OkHttp response.
-	/// @param duration The request duration.
+	/// @param duration The request duration (in nanoseconds).
 	/// @return The HTTP response.
 	static HttpResponse of(Response response, long duration) {
 		return new OkHttpResponse(

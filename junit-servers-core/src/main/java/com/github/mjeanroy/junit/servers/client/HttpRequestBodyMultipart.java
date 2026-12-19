@@ -48,7 +48,7 @@ final class HttpRequestBodyMultipart implements HttpRequestBody {
 	/// The value added before boundaries in multipart request.
 	private static final byte[] DASH_DASH = Ios.toUtf8Bytes("--");
 
-	/// The default boundaries that will be used if no one is defined.
+	/// The default boundaries that will be used if none is defined.
 	private static final String DEFAULT_BOUNDARIES = "---------------------------974767299852498929531610575";
 
 	/// The content-type, starts with `"multipart/"`.
@@ -62,7 +62,8 @@ final class HttpRequestBodyMultipart implements HttpRequestBody {
 
 	/// Create multipart request body.
 	///
-	/// @param boundaries Multipart boundaries (may be `null`).
+	/// @param contentType Multipart content type (may be `null`, defaults to `"multipart/form-data"`).
+	/// @param boundaries Multipart boundaries (may be `null`, in which case default boundaries are used).
 	/// @param parts The request parts.
 	HttpRequestBodyMultipart(String contentType, String boundaries, Collection<HttpRequestBodyPart> parts) {
 		this.contentType = firstNonNull(contentType, MediaType.MULTIPART_FORM_DATA);
@@ -99,14 +100,14 @@ final class HttpRequestBodyMultipart implements HttpRequestBody {
 		return bos.toByteArray();
 	}
 
-	/// Get [#boundaries]
+	/// Get [#boundaries].
 	///
 	/// @return [#boundaries]
 	String getBoundaries() {
 		return boundaries;
 	}
 
-	/// Get [#parts]
+	/// Get [#parts].
 	///
 	/// @return [#parts]
 	List<HttpRequestBodyPart> getParts() {

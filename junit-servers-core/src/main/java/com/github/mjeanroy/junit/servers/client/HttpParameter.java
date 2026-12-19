@@ -32,18 +32,18 @@ import static com.github.mjeanroy.junit.servers.commons.core.Encoders.urlEncode;
 import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notBlank;
 import static com.github.mjeanroy.junit.servers.commons.lang.Strings.nullToEmpty;
 
-/// Parameter object that could be sent in an http request as:
-/// - Query parameters (following `?` character in URL.
+/// Parameter object that could be sent in an HTTP request as:
+/// - Query parameters (following `?` character in URL).
 /// - Form parameters (such as HTML forms, with [MediaType#APPLICATION_FORM_URL_ENCODED] media type).
 public class HttpParameter {
 
 	/// Create new parameter object.
 	///
 	/// @param name Parameter name.
-	/// @param value Parameter value.
+	/// @param value Parameter value (may be `null`).
 	/// @return Parameter object.
-	/// @throws NullPointerException if `name` is `null`.
-	/// @throws IllegalArgumentException if `name` is empty or blank.
+	/// @throws NullPointerException If `name` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
 	public static HttpParameter of(String name, String value) {
 		return param(name, value);
 	}
@@ -51,10 +51,10 @@ public class HttpParameter {
 	/// Create new parameter object.
 	///
 	/// @param name Parameter name.
-	/// @param value Parameter value.
+	/// @param value Parameter value (may be `null`).
 	/// @return Parameter object.
-	/// @throws NullPointerException if `name` is `null`.
-	/// @throws IllegalArgumentException if `name` is empty or blank.
+	/// @throws NullPointerException If `name` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
 	public static HttpParameter param(String name, String value) {
 		return new HttpParameter(name, value);
 	}
@@ -64,7 +64,7 @@ public class HttpParameter {
 	private final String name;
 
 	/// Parameter value.
-	/// Must not be null.
+	/// May be `null`.
 	private final String value;
 
 	private HttpParameter(String name, String value) {
@@ -95,13 +95,13 @@ public class HttpParameter {
 
 	/// Get the URL encoded parameter value.
 	///
-	/// @return URL encoded parameter value.
+	/// @return URL encoded parameter value, `null` if parameter value is `null`.
 	public String getEncodedValue() {
 		return value == null ? null : urlEncode(value);
 	}
 
-	/// Serialize parameter to the `key=value` format, and url encode
-	/// name and value.
+	/// Serialize parameter to the `key=value` format, and URL encode
+	/// name and value (a `null` value is serialized as an empty string).
 	///
 	/// @return The encoded serialization.
 	public String asEncodedString() {
