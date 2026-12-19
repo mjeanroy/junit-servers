@@ -43,7 +43,7 @@ public final class EmbeddedTomcatFactory extends AbstractEmbeddedTomcatFactory<E
 	/// @param testClass The test class.
 	/// @return Created embedded tomcat instance.
 	public static EmbeddedTomcat createFrom(Class<?> testClass) {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedTomcatFactory.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", EmbeddedTomcatFactory.class);
 		return INSTANCE.instantiateFrom(testClass, null);
 	}
 
@@ -54,7 +54,7 @@ public final class EmbeddedTomcatFactory extends AbstractEmbeddedTomcatFactory<E
 	/// @return Created embedded tomcat instance.
 	/// @throws IllegalTomcatConfigurationException If `configuration` is not an instance of [EmbeddedTomcatConfiguration].
 	public static EmbeddedTomcat createFrom(Class<?> testClass, AbstractConfiguration configuration) {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedTomcatFactory.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", EmbeddedTomcatFactory.class);
 
 		if (configuration == null) {
 			return createFrom(testClass);

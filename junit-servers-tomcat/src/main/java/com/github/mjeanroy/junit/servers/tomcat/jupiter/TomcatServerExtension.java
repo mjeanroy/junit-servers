@@ -51,7 +51,7 @@ public class TomcatServerExtension extends JunitServerExtension {
 	private static final Logger log = LoggerFactory.getLogger(TomcatServerExtension.class);
 
 	static {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", TomcatServerExtension.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", TomcatServerExtension.class);
 	}
 
 	/// Create the extension with default behavior.
@@ -109,7 +109,7 @@ public class TomcatServerExtension extends JunitServerExtension {
 	}
 
 	private static void logDeprecationWarning() {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", TomcatServerExtension.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", TomcatServerExtension.class);
 	}
 
 	@Override

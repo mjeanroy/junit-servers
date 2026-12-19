@@ -48,7 +48,7 @@ public class TomcatServerJunit4Runner extends JunitServerRunner {
 	/// @throws InitializationError If the test class is malformed.
 	public TomcatServerJunit4Runner(Class<?> klass) throws InitializationError {
 		super(klass, instantiate(klass));
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", TomcatServerJunit4Runner.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", TomcatServerJunit4Runner.class);
 	}
 
 	/// Instantiate embedded tomcat to be used in tests.

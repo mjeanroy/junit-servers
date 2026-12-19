@@ -44,13 +44,13 @@ public class TomcatServerJunit4Rule extends ServerRule {
 	/// @throws NullPointerException If `tomcat` is `null`.
 	public TomcatServerJunit4Rule(EmbeddedTomcat tomcat) {
 		super(tomcat);
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", TomcatServerJunit4Rule.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", TomcatServerJunit4Rule.class);
 	}
 
 	/// Create rule using tomcat as embedded server.
 	public TomcatServerJunit4Rule() {
 		this(new EmbeddedTomcat());
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", TomcatServerJunit4Rule.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", TomcatServerJunit4Rule.class);
 	}
 
 	/// Create rule.
@@ -59,6 +59,6 @@ public class TomcatServerJunit4Rule extends ServerRule {
 	/// @throws NullPointerException If `configuration` is `null`.
 	public TomcatServerJunit4Rule(EmbeddedTomcatConfiguration configuration) {
 		this(new EmbeddedTomcat(configuration));
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", TomcatServerJunit4Rule.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", TomcatServerJunit4Rule.class);
 	}
 }

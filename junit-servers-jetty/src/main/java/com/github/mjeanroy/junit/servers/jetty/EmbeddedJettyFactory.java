@@ -43,7 +43,7 @@ public final class EmbeddedJettyFactory extends AbstractEmbeddedJettyFactory<Emb
 	/// @param testClass The test class.
 	/// @return Created embedded jetty instance.
 	public static EmbeddedJetty createFrom(Class<?> testClass) {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJettyFactory.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead", EmbeddedJettyFactory.class);
 		return INSTANCE.instantiateFrom(testClass, null);
 	}
 
@@ -54,7 +54,7 @@ public final class EmbeddedJettyFactory extends AbstractEmbeddedJettyFactory<Emb
 	/// @return Created embedded jetty instance.
 	/// @throws IllegalJettyConfigurationException If `configuration` is not an instance of [EmbeddedJettyConfiguration].
 	public static EmbeddedJetty createFrom(Class<?> testClass, AbstractConfiguration configuration) {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJettyFactory.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead", EmbeddedJettyFactory.class);
 
 		if (configuration == null) {
 			return createFrom(testClass);

@@ -48,7 +48,7 @@ public class JettyServerJunit4Runner extends JunitServerRunner {
 	/// @throws InitializationError If the test class is malformed.
 	public JettyServerJunit4Runner(Class<?> klass) throws InitializationError {
 		super(klass, instantiate(klass));
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", JettyServerJunit4Runner.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead", JettyServerJunit4Runner.class);
 	}
 
 	/// Instantiate embedded jetty to be used in tests.

@@ -42,13 +42,13 @@ public class EmbeddedTomcatProvider implements EmbeddedServerProvider<EmbeddedTo
 
 	@Override
 	public EmbeddedTomcat instantiate() {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedTomcatProvider.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", EmbeddedTomcatProvider.class);
 		return new EmbeddedTomcat();
 	}
 
 	@Override
 	public EmbeddedTomcat instantiate(EmbeddedTomcatConfiguration configuration) {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedTomcatProvider.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead", EmbeddedTomcatProvider.class);
 		return new EmbeddedTomcat(configuration);
 	}
 }
