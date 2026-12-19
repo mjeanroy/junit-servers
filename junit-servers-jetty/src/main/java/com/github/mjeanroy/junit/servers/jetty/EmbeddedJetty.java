@@ -41,7 +41,7 @@ public class EmbeddedJetty extends AbstractEmbeddedJetty<EmbeddedJettyConfigurat
 	/// Build default embedded jetty server.
 	public EmbeddedJetty() {
 		this(defaultConfiguration());
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJetty.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJetty.class);
 	}
 
 	/// Build embedded jetty server.
@@ -50,7 +50,7 @@ public class EmbeddedJetty extends AbstractEmbeddedJetty<EmbeddedJettyConfigurat
 	/// @throws NullPointerException If `configuration` is `null`.
 	public EmbeddedJetty(EmbeddedJettyConfiguration configuration) {
 		super(configuration);
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJetty.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJetty.class);
 	}
 
 	@Override

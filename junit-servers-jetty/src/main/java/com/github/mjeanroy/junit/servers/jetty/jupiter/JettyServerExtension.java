@@ -110,7 +110,7 @@ public class JettyServerExtension extends JunitServerExtension {
 	}
 
 	private static void logDeprecationWarning() {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", JettyServerExtension.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", JettyServerExtension.class);
 	}
 
 	@Override

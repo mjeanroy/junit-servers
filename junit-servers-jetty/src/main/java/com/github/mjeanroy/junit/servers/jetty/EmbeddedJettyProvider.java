@@ -42,13 +42,13 @@ public class EmbeddedJettyProvider implements EmbeddedServerProvider<EmbeddedJet
 
 	@Override
 	public EmbeddedJetty instantiate() {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJettyProvider.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJettyProvider.class);
 		return new EmbeddedJetty();
 	}
 
 	@Override
 	public EmbeddedJetty instantiate(EmbeddedJettyConfiguration configuration) {
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJettyProvider.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", EmbeddedJettyProvider.class);
 		return new EmbeddedJetty(configuration);
 	}
 }

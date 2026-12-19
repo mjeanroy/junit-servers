@@ -44,13 +44,13 @@ public class JettyServerJunit4Rule extends ServerRule {
 	/// @throws NullPointerException If `jetty` is `null`.
 	public JettyServerJunit4Rule(EmbeddedJetty jetty) {
 		super(jetty);
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", JettyServerJunit4Rule.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", JettyServerJunit4Rule.class);
 	}
 
 	/// Create rule using jetty as embedded server.
 	public JettyServerJunit4Rule() {
 		this(new EmbeddedJetty());
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", JettyServerJunit4Rule.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", JettyServerJunit4Rule.class);
 	}
 
 	/// Create rule.
@@ -59,6 +59,6 @@ public class JettyServerJunit4Rule extends ServerRule {
 	/// @throws NullPointerException If `configuration` is `null`.
 	public JettyServerJunit4Rule(EmbeddedJettyConfiguration configuration) {
 		this(new EmbeddedJetty(configuration));
-		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", JettyServerJunit4Rule.class);
+		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-jetty-9 instead, see https://mjeanroy.dev/junit-servers", JettyServerJunit4Rule.class);
 	}
 }
