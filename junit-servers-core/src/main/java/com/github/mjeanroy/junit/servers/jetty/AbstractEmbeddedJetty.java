@@ -105,7 +105,7 @@ public abstract class AbstractEmbeddedJetty<
 
 	@Override
 	protected final void setAttribute(WebAppContext webAppContext, String name, String value) {
-		webAppContext.setAttribute(containerJarPatternPropertyName(), value);
+		webAppContext.setAttribute(name, value);
 	}
 
 	@Override

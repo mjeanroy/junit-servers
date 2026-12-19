@@ -142,6 +142,22 @@ class EmbeddedJettyTest {
 		});
 	}
 
+	@Test
+	void it_should_set_container_and_web_inf_jar_patterns() {
+		String containerJarPattern = ".*/container-[^/]*\\.jar$";
+		String webInfJarPattern = ".*/webinf-[^/]*\\.jar$";
+		EmbeddedJettyConfiguration configuration = EmbeddedJettyConfiguration.builder()
+			.withContainerJarPattern(containerJarPattern)
+			.withWebInfJarPattern(webInfJarPattern)
+			.build();
+
+		run(configuration, (jetty) -> {
+			WebAppContext ctx = (WebAppContext) jetty.getDelegate().getHandler();
+			assertThat(ctx.getAttribute(jetty.containerJarPatternPropertyName())).isEqualTo(containerJarPattern);
+			assertThat(ctx.getAttribute(jetty.webInfJarPatternPropertyName())).isEqualTo(webInfJarPattern);
+		});
+	}
+
 	private static void run(Consumer<EmbeddedJetty> testFn) {
 		EmbeddedJetty jetty = new EmbeddedJetty();
 		doRun(jetty, () -> testFn.accept(jetty));
