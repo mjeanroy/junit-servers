@@ -25,6 +25,7 @@
 package com.github.mjeanroy.junit.servers.tomcat;
 
 import com.github.mjeanroy.junit.servers.annotations.TestServerConfiguration;
+import com.github.mjeanroy.junit.servers.jetty.EmbeddedJettyConfiguration;
 import com.github.mjeanroy.junit.servers.servers.AbstractConfiguration;
 import org.junit.jupiter.api.Test;
 
@@ -67,6 +68,16 @@ class EmbeddedTomcatFactoryTest {
 	@Test
 	void it_should_fail_to_create_embedded_tomcat_from_class_using_non_valid_configuration() {
 		assertThatThrownBy(() -> EmbeddedTomcatFactory.createFrom(ClassUsingNonTomcatConfiguration.class))
+			.isInstanceOf(IllegalTomcatConfigurationException.class)
+			.hasMessage(
+				"Embedded tomcat server requires a configuration that is an instance of com.github.mjeanroy.junit.servers.tomcat.EmbeddedTomcatConfiguration, please fix it."
+			);
+	}
+
+	@Test
+	void it_should_fail_to_create_embedded_tomcat_from_class_with_non_tomcat_configuration() {
+		EmbeddedJettyConfiguration configuration = EmbeddedJettyConfiguration.defaultConfiguration();
+		assertThatThrownBy(() -> EmbeddedTomcatFactory.createFrom(ClassUsingDefaultConfiguration.class, configuration))
 			.isInstanceOf(IllegalTomcatConfigurationException.class)
 			.hasMessage(
 				"Embedded tomcat server requires a configuration that is an instance of com.github.mjeanroy.junit.servers.tomcat.EmbeddedTomcatConfiguration, please fix it."

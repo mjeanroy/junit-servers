@@ -24,11 +24,10 @@
 
 package com.github.mjeanroy.junit.servers.tomcat8;
 
-import com.github.mjeanroy.junit.servers.jetty.EmbeddedJettyConfiguration;
-import com.github.mjeanroy.junit.servers.jetty.IllegalJettyConfigurationException;
 import com.github.mjeanroy.junit.servers.servers.AbstractConfiguration;
 import com.github.mjeanroy.junit.servers.tomcat.AbstractEmbeddedTomcatFactory;
 import com.github.mjeanroy.junit.servers.tomcat.EmbeddedTomcatConfiguration;
+import com.github.mjeanroy.junit.servers.tomcat.IllegalTomcatConfigurationException;
 
 /// Static factories for [EmbeddedTomcat] that can be used in JUnit 4 Runner implementation
 /// or JUnit Jupiter Extension.
@@ -49,14 +48,14 @@ public final class EmbeddedTomcatFactory extends AbstractEmbeddedTomcatFactory<E
 	/// @param testClass The test class.
 	/// @param configuration The configuration to use, may be `null`.
 	/// @return Created embedded tomcat instance.
-	/// @throws com.github.mjeanroy.junit.servers.exceptions.IllegalConfigurationException If `configuration` is not an instance of [EmbeddedTomcatConfiguration].
+	/// @throws IllegalTomcatConfigurationException If `configuration` is not an instance of [EmbeddedTomcatConfiguration].
 	public static EmbeddedTomcat createFrom(Class<?> testClass, AbstractConfiguration configuration) {
 		if (configuration == null) {
 			return createFrom(testClass);
 		}
 
 		if (!(configuration instanceof EmbeddedTomcatConfiguration)) {
-			throw new IllegalJettyConfigurationException(EmbeddedJettyConfiguration.class);
+			throw new IllegalTomcatConfigurationException(EmbeddedTomcatConfiguration.class);
 		}
 
 		return INSTANCE.instantiateFrom(testClass, (EmbeddedTomcatConfiguration) configuration);

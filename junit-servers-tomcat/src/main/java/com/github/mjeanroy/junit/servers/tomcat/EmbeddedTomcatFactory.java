@@ -24,8 +24,6 @@
 
 package com.github.mjeanroy.junit.servers.tomcat;
 
-import com.github.mjeanroy.junit.servers.jetty.EmbeddedJettyConfiguration;
-import com.github.mjeanroy.junit.servers.jetty.IllegalJettyConfigurationException;
 import com.github.mjeanroy.junit.servers.loggers.Logger;
 import com.github.mjeanroy.junit.servers.loggers.LoggerFactory;
 import com.github.mjeanroy.junit.servers.servers.AbstractConfiguration;
@@ -54,7 +52,7 @@ public final class EmbeddedTomcatFactory extends AbstractEmbeddedTomcatFactory<E
 	/// @param testClass The test class.
 	/// @param configuration The configuration to use, may be `null`.
 	/// @return Created embedded tomcat instance.
-	/// @throws com.github.mjeanroy.junit.servers.exceptions.IllegalConfigurationException If `configuration` is not an instance of [EmbeddedTomcatConfiguration].
+	/// @throws IllegalTomcatConfigurationException If `configuration` is not an instance of [EmbeddedTomcatConfiguration].
 	public static EmbeddedTomcat createFrom(Class<?> testClass, AbstractConfiguration configuration) {
 		log.warn("{} is deprecated and will be removed in the next major release, use junit-servers-tomcat-8 instead, see https://mjeanroy.dev/junit-servers", EmbeddedTomcatFactory.class);
 
@@ -63,7 +61,7 @@ public final class EmbeddedTomcatFactory extends AbstractEmbeddedTomcatFactory<E
 		}
 
 		if (!(configuration instanceof EmbeddedTomcatConfiguration)) {
-			throw new IllegalJettyConfigurationException(EmbeddedJettyConfiguration.class);
+			throw new IllegalTomcatConfigurationException(EmbeddedTomcatConfiguration.class);
 		}
 
 		return INSTANCE.instantiateFrom(testClass, (EmbeddedTomcatConfiguration) configuration);
