@@ -1,0 +1,114 @@
+/*
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2014-2026 <mickael.jeanroy@gmail.com>
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
+
+package com.github.mjeanroy.junit.servers.tomcat11.jupiter;
+
+import com.github.mjeanroy.junit.servers.jupiter.JunitServerExtension;
+import com.github.mjeanroy.junit.servers.jupiter.JunitServerExtensionLifecycle;
+import com.github.mjeanroy.junit.servers.loggers.Logger;
+import com.github.mjeanroy.junit.servers.loggers.LoggerFactory;
+import com.github.mjeanroy.junit.servers.servers.AbstractConfiguration;
+import com.github.mjeanroy.junit.servers.tomcat.EmbeddedTomcatConfiguration;
+import com.github.mjeanroy.junit.servers.tomcat11.EmbeddedTomcat;
+import com.github.mjeanroy.junit.servers.tomcat11.EmbeddedTomcatFactory;
+import org.junit.jupiter.api.extension.RegisterExtension;
+
+import java.util.Optional;
+
+import static org.junit.platform.commons.support.AnnotationSupport.findAnnotation;
+
+/// A specialized [JunitServerExtension] that will instantiate an [EmbeddedTomcat]
+/// server automatically instead of using the Service Provider API.
+///
+/// Since this extension extends [JunitServerExtension], it has exactly the same features (parameter
+/// injections, etc.).
+///
+/// The extension lifecycle can be configured using the [TomcatTest] annotation.
+///
+/// @see JunitServerExtension
+public class TomcatServerExtension extends JunitServerExtension {
+
+	/// Class Logger.
+	private static final Logger log = LoggerFactory.getLogger(TomcatServerExtension.class);
+
+	/// Create the extension with default behavior.
+	public TomcatServerExtension() {
+		super();
+	}
+
+
+	/// Create the extension with default behavior.
+	///
+	/// @param lifecycle The extension lifecycle.
+	/// @throws NullPointerException If `lifecycle` is `null`.
+	public TomcatServerExtension(JunitServerExtensionLifecycle lifecycle) {
+		super(lifecycle);
+	}
+
+	/// Create the extension and specify the embedded tomcat instance to use.
+	///
+	/// @param tomcat The embedded tomcat instance to use.
+	/// @throws NullPointerException If `tomcat` is `null`.
+	public TomcatServerExtension(EmbeddedTomcat tomcat) {
+		super(tomcat);
+	}
+
+	/// Create the extension and specify the embedded tomcat instance to use.
+	///
+	/// @param lifecycle The extension lifecycle.
+	/// @param tomcat The embedded tomcat instance to use.
+	/// @throws NullPointerException If `lifecycle` or `tomcat` is `null`.
+	public TomcatServerExtension(JunitServerExtensionLifecycle lifecycle, EmbeddedTomcat tomcat) {
+		super(lifecycle, tomcat);
+	}
+
+	/// Create the extension and specify the embedded tomcat configuration to use (when using
+	/// the extension with [RegisterExtension]).
+	///
+	/// @param configuration The embedded tomcat configuration to use (if `null`, the configuration is read from the test class).
+	public TomcatServerExtension(EmbeddedTomcatConfiguration configuration) {
+		super(configuration);
+	}
+
+	/// Create the extension and specify the embedded tomcat configuration to use (when using
+	/// the extension with [RegisterExtension]).
+	///
+	/// @param lifecycle The extension lifecycle.
+	/// @param configuration The embedded tomcat configuration to use (if `null`, the configuration is read from the test class).
+	/// @throws NullPointerException If `lifecycle` is `null`.
+	public TomcatServerExtension(JunitServerExtensionLifecycle lifecycle, EmbeddedTomcatConfiguration configuration) {
+		super(lifecycle, configuration);
+	}
+
+	@Override
+	protected EmbeddedTomcat instantiateServer(Class<?> testClass, AbstractConfiguration configuration) {
+		log.debug("Instantiating embedded tomcat for test class: {}", testClass);
+		return EmbeddedTomcatFactory.createFrom(testClass, configuration);
+	}
+
+	@Override
+	protected Optional<JunitServerExtensionLifecycle> findLifecycle(Class<?> testClass) {
+		return findAnnotation(testClass, TomcatTest.class).map(TomcatTest::lifecycle);
+	}
+}

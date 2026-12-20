@@ -64,6 +64,7 @@
         <module>junit-servers-samples-jupiter-spring-jetty-12-ee10</module>
         <module>junit-servers-samples-jupiter-spring-jetty-12-ee11</module>
         <module>junit-servers-samples-jupiter-spring-tomcat-8</module>
+        <module>junit-servers-samples-jupiter-spring-tomcat-11</module>
       </modules>
     </profile>
   </profiles>

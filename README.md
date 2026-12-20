@@ -24,6 +24,7 @@ Pick the module that matches your container and add it with the `test` scope:
 | `junit-servers-tomcat-8`      | Tomcat 8.5 (`javax.servlet`)  | 8            |
 | `junit-servers-tomcat-9`      | Tomcat 9 (`javax.servlet`)    | 8            |
 | `junit-servers-tomcat-10`     | Tomcat 10.1 (`jakarta.servlet`) | 11           |
+| `junit-servers-tomcat-11`     | Tomcat 11 (`jakarta.servlet`) | 17           |
 
 `junit-servers-jetty-12` uses the Jakarta EE 10 environment, like `junit-servers-jetty-12-ee10`.
 The `junit-servers-jetty` and `junit-servers-tomcat` modules are deprecated and will be removed in the next major
@@ -192,7 +193,7 @@ The project is built with the Maven wrapper:
 ```
 
 The modules that are built depend on the JDK used: Jetty 10/11 and Tomcat 10 modules require JDK 11+, and
-Jetty 12 modules require JDK 17+.
+Jetty 12 and Tomcat 11 modules require JDK 17+.
 
 ## License
 

@@ -100,6 +100,7 @@
     <tomcat8.version>8.5.100</tomcat8.version>
     <tomcat9.version>9.0.125</tomcat9.version>
     <tomcat10.version>10.1.63</tomcat10.version>
+    <tomcat11.version>11.0.30</tomcat11.version>
 
     <junit.version>4.13.2</junit.version>
     <junit-jupiter.version>5.14.5</junit-jupiter.version>
@@ -513,6 +514,7 @@
         <module>junit-servers-tomcat-8</module>
         <module>junit-servers-tomcat-9</module>
         <module>junit-servers-tomcat-10</module>
+        <module>junit-servers-tomcat-11</module>
         <module>junit-servers-samples</module>
       </modules>
     </profile>
