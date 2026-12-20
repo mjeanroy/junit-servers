@@ -26,9 +26,12 @@ package com.github.mjeanroy.junit.servers.engine;
 
 import com.github.mjeanroy.junit.servers.annotations.TestHttpClient;
 import com.github.mjeanroy.junit.servers.client.HttpClient;
+import com.github.mjeanroy.junit.servers.client.HttpClientConfiguration;
+import com.github.mjeanroy.junit.servers.client.HttpClientConfigurationFactory;
 import com.github.mjeanroy.junit.servers.client.HttpClientStrategy;
 import com.github.mjeanroy.junit.servers.commons.lang.ToStringBuilder;
 import com.github.mjeanroy.junit.servers.commons.reflect.Annotations;
+import com.github.mjeanroy.junit.servers.commons.reflect.Classes;
 import com.github.mjeanroy.junit.servers.loggers.Logger;
 import com.github.mjeanroy.junit.servers.loggers.LoggerFactory;
 import com.github.mjeanroy.junit.servers.servers.EmbeddedServer;
@@ -71,7 +74,9 @@ class HttpClientAnnotationHandler extends AbstractAnnotationHandler {
 		TestHttpClient httpClient = Annotations.findAnnotation(field, TestHttpClient.class);
 		if (httpClient != null) {
 			HttpClientStrategy strategy = httpClient.strategy();
-			setter(target, field, strategy.build(server));
+			HttpClientConfigurationFactory factory = Classes.instantiate(httpClient.configuration());
+			HttpClientConfiguration configuration = factory.build();
+			setter(target, field, strategy.build(configuration, server));
 		}
 	}
 

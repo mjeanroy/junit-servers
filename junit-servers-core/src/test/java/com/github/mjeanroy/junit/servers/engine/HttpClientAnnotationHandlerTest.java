@@ -26,6 +26,8 @@ package com.github.mjeanroy.junit.servers.engine;
 
 import com.github.mjeanroy.junit.servers.annotations.TestHttpClient;
 import com.github.mjeanroy.junit.servers.client.HttpClient;
+import com.github.mjeanroy.junit.servers.client.HttpClientConfiguration;
+import com.github.mjeanroy.junit.servers.client.HttpClientConfigurationFactory;
 import com.github.mjeanroy.junit.servers.client.HttpClientStrategy;
 import com.github.mjeanroy.junit.servers.servers.EmbeddedServer;
 import com.github.mjeanroy.junit.servers.utils.builders.EmbeddedServerMockBuilder;
@@ -65,6 +67,19 @@ class HttpClientAnnotationHandlerTest {
 		AnnotationHandler handler = newHttpClientAnnotationHandler(server);
 
 		HttpClient client = verifyBeforeTest(target, field, handler);
+
+		verifyAfterTest(target, field, handler, client);
+	}
+
+	@Test
+	void it_should_set_client_instance_with_custom_configuration() {
+		EmbeddedServer<?> server = new EmbeddedServerMockBuilder().build();
+		TestClassWithCustomConfiguration target = new TestClassWithCustomConfiguration();
+		Field field = extractClientField(TestClassWithCustomConfiguration.class);
+		AnnotationHandler handler = newHttpClientAnnotationHandler(server);
+
+		HttpClient client = verifyBeforeTest(target, field, handler);
+		assertThat(client.getConfiguration().isFollowRedirect()).isFalse();
 
 		verifyAfterTest(target, field, handler, client);
 	}
@@ -142,6 +157,18 @@ class HttpClientAnnotationHandlerTest {
 	}
 
 	private static class TestInheritedClassWithAnnotatedField extends TestClassWithAnnotatedField {
+	}
+
+	static class TestClassWithCustomConfiguration {
+		@TestHttpClient(configuration = NoFollowRedirectConfigurationFactory.class)
+		public HttpClient client;
+	}
+
+	public static class NoFollowRedirectConfigurationFactory implements HttpClientConfigurationFactory {
+		@Override
+		public HttpClientConfiguration build() {
+			return new HttpClientConfiguration.Builder().disableFollowRedirect().build();
+		}
 	}
 
 	static class TestClassWithMetaAnnotationField {
