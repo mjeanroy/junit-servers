@@ -138,6 +138,17 @@ public abstract class BaseHttpClientTest {
 	}
 
 	@Test
+	void it_should_create_request_with_empty_server_path() {
+		when(server.getPath()).thenReturn("");
+
+		useHttpClient((client) -> {
+			assertThat(client.prepareGet("/users").getEndpoint().getPath()).isEqualTo("/users");
+			assertThat(client.prepareGet("users").getEndpoint().getPath()).isEqualTo("/users");
+			assertThat(client.prepareGet("/").getEndpoint().getPath()).isEqualTo("/");
+		});
+	}
+
+	@Test
 	void it_should_create_request_and_do_not_prepend_server_url() {
 		useHttpClient((client) -> {
 			String endpoint = "/foo";

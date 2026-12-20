@@ -113,7 +113,7 @@ public final class Urls {
 		}
 
 		StringBuilder sb = new StringBuilder(firstSegment);
-		if (path.charAt(path.length() - 1) != PATH_SEPARATOR) {
+		if (firstSegment.charAt(firstSegment.length() - 1) != PATH_SEPARATOR) {
 			sb.append(PATH_SEPARATOR);
 		}
 

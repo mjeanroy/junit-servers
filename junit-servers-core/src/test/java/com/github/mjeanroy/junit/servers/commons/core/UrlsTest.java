@@ -117,6 +117,11 @@ class UrlsTest {
 		assertThat(Urls.concatenatePath("/foo", "/bar")).isEqualTo("/foo/bar");
 		assertThat(Urls.concatenatePath("/foo/", "/bar")).isEqualTo("/foo/bar");
 		assertThat(Urls.concatenatePath("foo", "bar")).isEqualTo("/foo/bar");
+
+		assertThat(Urls.concatenatePath("", "/foo")).isEqualTo("/foo");
+		assertThat(Urls.concatenatePath("", "foo")).isEqualTo("/foo");
+		assertThat(Urls.concatenatePath(null, "/foo")).isEqualTo("/foo");
+		assertThat(Urls.concatenatePath(null, "foo")).isEqualTo("/foo");
 	}
 
 	@Test
