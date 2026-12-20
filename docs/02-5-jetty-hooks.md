@@ -1,17 +1,17 @@
 ##### Using hooks
 
-Hooks are class that can execute code during server lifecyle:
-- Before server starts.
-- When server is started.
-- After server shutdown.
+Hooks are classes that can execute code during the server lifecycle:
+- Before the server starts (`pre` method): note that system properties defined in the configuration are already set.
+- When the server is fully started (`onStarted` method).
+- Before the server stops (`post` method).
 
 For example, this can be useful:
 - To manage external resources (temporary directories, external storage, etc.).
-- To populate a database before starting server.
+- To populate a database before starting the server.
 - To initialize an HTTP client.
 - Etc.
 
-The example below (using [JUnit Jupiter](https://junit.org/junit5/docs/current/user-guide/) API) use a hook to log server events:
+The example below (using the [JUnit Jupiter](https://junit.org/junit5/docs/current/user-guide/) API) uses a hook to log server events:
 
 ```java
 import com.github.mjeanroy.junit.servers.jetty.EmbeddedJettyConfiguration;
@@ -19,14 +19,18 @@ import com.github.mjeanroy.junit.servers.jupiter.JunitServerExtension;
 import com.github.mjeanroy.junit.servers.servers.EmbeddedServer;
 import com.github.mjeanroy.junit.servers.servers.Hook;
 
-import javax.servlet.ServletContext;
+// If you're using `junit-servers-jetty-9`
+import com.github.mjeanroy.junit.servers.jetty9.EmbeddedJetty;
 
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
 
-import org.junit.jupiter.api.RegisterExtension;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
+
+import java.io.IOException;
 
 class MyTest {
 
@@ -38,15 +42,15 @@ class MyTest {
   );
 
   @Test
-  void should_have_index(EmbeddedJetty jetty) {
+  void should_have_index(EmbeddedJetty jetty) throws IOException {
     OkHttpClient client = new OkHttpClient();
     Request request = new Request.Builder()
       .url(jetty.getUrl())
       .build();
 
-    Response response = client.newCall(request).execute();
-
-    Assert.assertEquals(200, response.code());
+    try (Response response = client.newCall(request).execute()) {
+      Assertions.assertEquals(200, response.code());
+    }
   }
 
   private static class LogHook implements Hook {
@@ -61,9 +65,11 @@ class MyTest {
     }
 
     @Override
-    public void onStarted(EmbeddedServer<?> server, ServletContext servletContext) {
+    public void onStarted(EmbeddedServer<?> server, Object servletContext) {
       System.out.println("ON STARTED");
     }
   }
 }
 ```
+
+Note that, since version 3.0.0, the servlet context given to the `onStarted` method is declared as an `Object`: depending on the module you use, it is an instance of `javax.servlet.ServletContext` or `jakarta.servlet.ServletContext`, so you can cast it if needed.

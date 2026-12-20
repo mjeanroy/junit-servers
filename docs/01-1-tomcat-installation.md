@@ -1,18 +1,21 @@
 ##### Installation
 
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/com.github.mjeanroy/junit-servers/badge.svg)](https://maven-badges.herokuapp.com/maven-central/com.github.mjeanroy/junit-servers)
+[![Maven Central](https://img.shields.io/maven-central/v/com.github.mjeanroy/junit-servers-core)](https://central.sonatype.com/namespace/com.github.mjeanroy)
 
-First of all, you need to add JUnit-Servers dependency which is available on [maven repositories](http://search.maven.org/#search%7Cga%7C1%7Ca%3A%22junit-servers-tomcat%22).
+First of all, you need to add the JUnit-Servers dependency, which is available on [Maven Central](https://central.sonatype.com/search?q=g:com.github.mjeanroy%20junit-servers-tomcat).
 
-Starting with version **3.0.0**, you can now choose the major Tomcat version: just import the right dependency:
+Starting with version **3.0.0**, you can choose the major Tomcat version: just import the right dependency:
 
-- Tomcat 8: `junit-servers-tomcat-8`
-- Tomcat 9: `junit-servers-tomcat-9`
-- Tomcat 10: `junit-servers-tomcat-10`
+{:.table .table-bordered .table-sm}
+| Module                    | Container                         | Minimum Java |
+|---------------------------|-----------------------------------|--------------|
+| `junit-servers-tomcat-8`  | Tomcat 8.5 (`javax.servlet`)      | 8            |
+| `junit-servers-tomcat-9`  | Tomcat 9 (`javax.servlet`)        | 8            |
+| `junit-servers-tomcat-10` | Tomcat 10.1 (`jakarta.servlet`)   | 11           |
 
-The dependency `junit-servers-tomcat` still exists, mainly for backward compatibility, and will provide Tomcat 8.
+The `junit-servers-tomcat` dependency still exists for backward compatibility and provides Tomcat 8 under the hood, but it is deprecated and will be removed in the next major release: use `junit-servers-tomcat-8` instead.
 
-If you are using Junit-Servers **< 3.0.0**, then just import `just-servers-tomcat` (use Tomcat 8 under the hood).
+If you are using JUnit-Servers **< 3.0.0**, just import `junit-servers-tomcat` (it uses Tomcat 8 under the hood).
 
 **Maven**
 
@@ -22,8 +25,7 @@ If you are using Junit-Servers **< 3.0.0**, then just import `just-servers-tomca
   <artifactId>junit-servers-tomcat-8</artifactId>
   <!-- <artifactId>junit-servers-tomcat-9</artifactId> -->
   <!-- <artifactId>junit-servers-tomcat-10</artifactId> -->
-  <!-- <artifactId>junit-servers-tomcat</artifactId> -->
-  <version>[LATEST VERSION]</version>
+  <version>3.5.1</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -31,14 +33,17 @@ If you are using Junit-Servers **< 3.0.0**, then just import `just-servers-tomca
 **Gradle**
 
 ```groovy
-testCompile 'com.github.mjeanroy:junit-servers-tomcat-8:[LATEST VERSION]'
-// testCompile 'com.github.mjeanroy:junit-servers-tomcat-9:[LATEST VERSION]'
-// testCompile 'com.github.mjeanroy:junit-servers-tomcat-10:[LATEST VERSION]'
-// testCompile 'com.github.mjeanroy:junit-servers-tomcat:[LATEST VERSION]'
+testImplementation 'com.github.mjeanroy:junit-servers-tomcat-8:3.5.1'
+// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-9:3.5.1'
+// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-10:3.5.1'
 ```
 
-The Javadoc is available on [javadoc.io](https://javadoc.io/): see [here](https://javadoc.io/doc/com.github.mjeanroy/junit-servers-tomcat) and [here](https://javadoc.io/doc/com.github.mjeanroy/junit-servers-core) for the core library.
+Note that:
+- JUnit itself is not brought in by JUnit-Servers: add `junit:junit` (JUnit 4) or `org.junit.jupiter:junit-jupiter` (JUnit Jupiter) to your test dependencies, as usual.
+- If you want to use the JUnit-Servers [HTTP client]({{ '/httpclient' | prepend: site.baseurl }}), you also need to add an HTTP client library (such as OkHttp) to your test dependencies.
+
+The Javadoc is available on [javadoc.io](https://javadoc.io/): see, for example, [junit-servers-tomcat-9](https://javadoc.io/doc/com.github.mjeanroy/junit-servers-tomcat-9), and [junit-servers-core](https://javadoc.io/doc/com.github.mjeanroy/junit-servers-core) for the core library.
 
 Once installed, let's see how to use it:
-- [JUnit Jupiter]({{ '/tomcat/jupiter' | prepend: site.baseurl }}).
-- [JUnit 4]({{ '/tomcat/junit4' | prepend: site.baseurl }}).
+- [JUnit Jupiter]({{ '/tomcat/jupiter' | prepend: site.baseurl }})
+- [JUnit 4]({{ '/tomcat/junit4' | prepend: site.baseurl }})
