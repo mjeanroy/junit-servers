@@ -136,8 +136,16 @@ public enum HttpClientStrategy {
 	/// 3. Try [HttpClientStrategy#NING_ASYNC_HTTP_CLIENT].
 	/// 4. Try [HttpClientStrategy#APACHE_HTTP_CLIENT].
 	AUTO("OkHttp OR AsyncHttpClient OR Apache HttpComponent") {
+		/// Supported if a custom [HttpClientProvider] is registered, or if at least one HTTP client library
+		/// is available on the classpath.
+		///
+		/// @return `true` if an HTTP client can be created, `false` otherwise.
 		@Override
 		public boolean support() {
+			if (findProviders() != null) {
+				return true;
+			}
+
 			for (HttpClientStrategy strategy : HttpClientStrategy.values()) {
 				if (strategy != this && strategy.support()) {
 					return true;
@@ -157,7 +165,7 @@ public enum HttpClientStrategy {
 
 			// Then, use classpath detection.
 			for (HttpClientStrategy strategy : HttpClientStrategy.values()) {
-				if (strategy.support()) {
+				if (strategy != this && strategy.support()) {
 					return strategy.instantiate(server);
 				}
 			}
@@ -177,7 +185,7 @@ public enum HttpClientStrategy {
 
 			// Then, use classpath detection.
 			for (HttpClientStrategy strategy : HttpClientStrategy.values()) {
-				if (strategy.support()) {
+				if (strategy != this && strategy.support()) {
 					return strategy.instantiate(configuration, server);
 				}
 			}
