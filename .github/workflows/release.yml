@@ -42,28 +42,56 @@ on:
           - 'true'
           - 'false'
 
-permissions:
-  contents: write
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
 
     runs-on: ubuntu-latest
 
+    environment: release
+
+    permissions:
+      contents: write
+
     steps:
-      - name: Enable long paths on Windows
-        if: runner.os == 'Windows'
-        run: git config --system core.longpaths true
+      - name: Validate inputs
+        run: |
+          semver='^[0-9]+\.[0-9]+\.[0-9]+$'
+          errors=0
+
+          if [[ ! "${RELEASE_VERSION}" =~ $semver ]]; then
+            echo "::error title=Invalid releaseVersion::'${RELEASE_VERSION}' is not in X.Y.Z format"
+            errors=1
+          fi
+
+          if [[ ! "${DEVELOPMENT_VERSION}" =~ $semver ]]; then
+            echo "::error title=Invalid developmentVersion::'${DEVELOPMENT_VERSION}' is not in X.Y.Z format (do not add -SNAPSHOT)"
+            errors=1
+          fi
+
+          if [[ "${errors}" -eq 0 ]]; then
+            latest="$(printf '%s\n%s\n' "${RELEASE_VERSION}" "${DEVELOPMENT_VERSION}" | sort -V | tail -n 1)"
+            if [[ "${RELEASE_VERSION}" == "${DEVELOPMENT_VERSION}" || "${latest}" != "${DEVELOPMENT_VERSION}" ]]; then
+              echo "::error title=Invalid versions::developmentVersion (${DEVELOPMENT_VERSION}) must be greater than releaseVersion (${RELEASE_VERSION})"
+              errors=1
+            fi
+          fi
+
+          exit "${errors}"
+        env:
+          RELEASE_VERSION: ${{ inputs.releaseVersion }}
+          DEVELOPMENT_VERSION: ${{ inputs.developmentVersion }}
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: true
           allow-unsafe-pr-checkout: false
-      - name: Import GPG Key
-        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
-        with:
-          gpg_private_key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
-          passphrase: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
 
       - name: Set up JDK
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
@@ -87,10 +115,20 @@ jobs:
           # Environment variable name for the GPG private key passphrase.
           gpg-passphrase: MAVEN_GPG_PASSPHRASE
 
-      - name: Configure Git User
+      - name: Configure Git
         run: |
+          mkdir -p -m 700 ~/.ssh
+          (umask 077 && printf '%s\n' "${SSH_GIT_SIGNING_KEY}" > ~/.ssh/signing_key)
+          ssh-keygen -y -f ~/.ssh/signing_key > ~/.ssh/signing_key.pub
+
+          git config --global gpg.format ssh
+          git config --global user.signingkey ~/.ssh/signing_key.pub
+          git config --global commit.gpgsign true
+          git config --global tag.gpgSign true
           git config user.email "mickael.jeanroy@gmail.com"
           git config user.name "Mickael Jeanroy"
+        env:
+          SSH_GIT_SIGNING_KEY: ${{ secrets.SSH_GIT_SIGNING_KEY }}
 
       - name: Release
         run: |
@@ -100,11 +138,11 @@ jobs:
             release:perform \
             "-DdryRun=${DRY_RUN}" \
             "-DreleaseVersion=${RELEASE_VERSION}" \
-            "-DdevelopmentVersion=${DEVELOPMENT_VERSION}-SNAPSHOT" \
+            "-DdevelopmentVersion=${DEVELOPMENT_VERSION}-SNAPSHOT"
         env:
           DRY_RUN: ${{ inputs.dry_run }}
-          RELEASE_VERSION: ${{ github.event.inputs.releaseVersion }}
-          DEVELOPMENT_VERSION: ${{ github.event.inputs.developmentVersion }}
+          RELEASE_VERSION: ${{ inputs.releaseVersion }}
+          DEVELOPMENT_VERSION: ${{ inputs.developmentVersion }}
           MAVEN_USERNAME: ${{ secrets.OSSRH_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.OSSRH_TOKEN }}
           MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}

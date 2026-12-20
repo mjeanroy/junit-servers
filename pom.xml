@@ -44,9 +44,8 @@
   </licenses>
 
   <scm>
-    <connection>scm:git:git@github.com:mjeanroy/junit-servers.git</connection>
-    <developerConnection>scm:git:git@github.com:mjeanroy/junit-servers.git
-    </developerConnection>
+    <connection>scm:git:https://github.com/mjeanroy/junit-servers.git</connection>
+    <developerConnection>scm:git:https://github.com/mjeanroy/junit-servers.git</developerConnection>
     <url>https://github.com/mjeanroy/junit-servers</url>
     <tag>HEAD</tag>
   </scm>
