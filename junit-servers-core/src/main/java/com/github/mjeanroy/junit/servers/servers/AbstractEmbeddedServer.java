@@ -88,13 +88,28 @@ public abstract class AbstractEmbeddedServer<
 				log.debug("Lock acquired, starting server (current status is: {})", status);
 				if (status != ServerStatus.STARTED) {
 					status = ServerStatus.STARTING;
-					initEnvironment();
-					execHooks(true);
-					doStart();
-					status = ServerStatus.STARTED;
 
-					// Server is fully initialized
-					onStarted();
+					// Track what has been done, to be able to undo it if something fails.
+					boolean preHooksExecuted = false;
+					boolean doStartCalled = false;
+
+					try {
+						initEnvironment();
+						execHooks(true);
+						preHooksExecuted = true;
+
+						doStartCalled = true;
+						doStart();
+						status = ServerStatus.STARTED;
+
+						// Server is fully initialized
+						onStarted();
+					}
+					catch (RuntimeException | Error ex) {
+						log.error("Failed to start embedded server, rolling back", ex);
+						rollbackStart(ex, preHooksExecuted, doStartCalled);
+						throw ex;
+					}
 				}
 			}
 
@@ -160,18 +175,58 @@ public abstract class AbstractEmbeddedServer<
 		}
 	}
 
-	/// Reset custom system properties.
-	/// Initial values stored in [#oldProperties] will be restored
-	/// or cleared.
-	private void destroyEnvironment() {
-		log.debug("Resetting environment properties");
-		for (Map.Entry<String, String> property : configuration.getEnvProperties().entrySet()) {
-			resetSystemProperty(property.getKey());
+	/// Undo a failed start, so that the server is left stopped, as if `start` had never been called:
+	/// - Execute the `post` hooks, if all the `pre` hooks have been executed.
+	/// - Stop the server, if it has been (even partially) started.
+	/// - Restore the system properties.
+	///
+	/// Errors thrown during the rollback are added as suppressed exceptions of the original error.
+	///
+	/// @param cause The error that made the start fail.
+	/// @param executePostHooks `true` if the `post` hooks must be executed.
+	/// @param stopServer `true` if the server must be stopped.
+	private void rollbackStart(Throwable cause, boolean executePostHooks, boolean stopServer) {
+		status = ServerStatus.STOPPING;
+
+		if (executePostHooks) {
+			runQuietly(cause, () -> execHooks(false));
+		}
+
+		if (stopServer) {
+			runQuietly(cause, this::doStop);
+		}
+
+		runQuietly(cause, this::destroyEnvironment);
+		status = ServerStatus.STOPPED;
+	}
+
+	/// Run given task, and add any exception it throws as a suppressed exception of `cause`.
+	///
+	/// @param cause The original error.
+	/// @param task The task to run.
+	private static void runQuietly(Throwable cause, Runnable task) {
+		try {
+			task.run();
+		}
+		catch (RuntimeException ex) {
+			log.error(ex.getMessage(), ex);
+			cause.addSuppressed(ex);
 		}
 	}
 
-	private void resetSystemProperty(String name) {
-		updateSystemPropery(name, oldProperties.remove(name));
+	/// Reset custom system properties.
+	/// Initial values stored in [#oldProperties] will be restored
+	/// or cleared.
+	///
+	/// Only the properties that have actually been set (and saved in [#oldProperties]) are reset, so
+	/// this is safe to call after a partial initialization.
+	private void destroyEnvironment() {
+		log.debug("Resetting environment properties");
+		for (Map.Entry<String, String> property : oldProperties.entrySet()) {
+			updateSystemPropery(property.getKey(), property.getValue());
+		}
+
+		oldProperties.clear();
 	}
 
 	private static void updateSystemPropery(String name, String value) {

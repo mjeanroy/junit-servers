@@ -37,8 +37,10 @@ import static com.github.mjeanroy.junit.servers.servers.FakeWorker.startWorker;
 import static com.github.mjeanroy.junit.servers.servers.FakeWorker.stopWorker;
 import static com.github.mjeanroy.junit.servers.testing.HttpTestUtils.localhost;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
@@ -305,6 +307,99 @@ class AbstractEmbeddedServerTest {
 		server.stop();
 		assertThat(server.isStarted()).isFalse();
 		assertThat(server.getNbStop()).isEqualTo(1);
+	}
+
+	@Test
+	void it_should_rollback_if_server_fails_to_start() {
+		System.setProperty("it.rollback.existing", "old");
+		System.clearProperty("it.rollback.new");
+
+		Hook hook = mock(Hook.class);
+		FakeEmbeddedServerConfiguration configuration = new FakeEmbeddedServerConfigurationBuilder()
+			.withProperty("it.rollback.existing", "new")
+			.withProperty("it.rollback.new", "new")
+			.withHook(hook)
+			.build();
+
+		IllegalStateException failure = new IllegalStateException("port already in use");
+		FakeEmbeddedServer failingServer = new FakeEmbeddedServer(configuration) {
+			@Override
+			protected void doStart() {
+				throw failure;
+			}
+		};
+
+		try {
+			assertThatThrownBy(failingServer::start).isSameAs(failure);
+
+			assertThat(failingServer.isStarted()).isFalse();
+			assertThat(failingServer.getNbStop()).isEqualTo(1);
+			assertThat(System.getProperty("it.rollback.existing")).isEqualTo("old");
+			assertThat(System.getProperty("it.rollback.new")).isNull();
+
+			verify(hook).pre(failingServer);
+			verify(hook).post(failingServer);
+			verify(hook, never()).onStarted(any(EmbeddedServer.class), any());
+		}
+		finally {
+			System.clearProperty("it.rollback.existing");
+			System.clearProperty("it.rollback.new");
+		}
+	}
+
+	@Test
+	void it_should_rollback_if_on_started_hook_fails() {
+		System.clearProperty("it.rollback.hook");
+
+		Hook hook = mock(Hook.class);
+		IllegalStateException failure = new IllegalStateException("hook failure");
+		doThrow(failure).when(hook).onStarted(any(EmbeddedServer.class), any());
+
+		FakeEmbeddedServerConfiguration configuration = new FakeEmbeddedServerConfigurationBuilder()
+			.withProperty("it.rollback.hook", "new")
+			.withHook(hook)
+			.build();
+
+		server = new FakeEmbeddedServer(configuration);
+
+		try {
+			assertThatThrownBy(server::start).isSameAs(failure);
+
+			assertThat(server.isStarted()).isFalse();
+			assertThat(server.getNbStart()).isEqualTo(1);
+			assertThat(server.getNbStop()).isEqualTo(1);
+			assertThat(System.getProperty("it.rollback.hook")).isNull();
+			verify(hook).post(server);
+		}
+		finally {
+			System.clearProperty("it.rollback.hook");
+		}
+	}
+
+	@Test
+	void it_should_start_server_after_a_failed_start() {
+		FakeEmbeddedServer flakyServer = new FakeEmbeddedServer() {
+			private boolean failed = false;
+
+			@Override
+			protected void doStart() {
+				if (!failed) {
+					failed = true;
+					throw new IllegalStateException("port already in use");
+				}
+
+				super.doStart();
+			}
+		};
+
+		assertThatThrownBy(flakyServer::start).isInstanceOf(IllegalStateException.class);
+		assertThat(flakyServer.isStarted()).isFalse();
+
+		flakyServer.start();
+		assertThat(flakyServer.isStarted()).isTrue();
+
+		flakyServer.stop();
+		assertThat(flakyServer.isStarted()).isFalse();
 	}
 
 	@Test

@@ -35,6 +35,10 @@ public interface EmbeddedServer<CONFIGURATION extends AbstractConfiguration> {
 
 	/// Start embedded server.
 	/// If server is already started, this method should do nothing.
+	///
+	/// If the server fails to start, the failure is rethrown and the server is left stopped: implementations
+	/// extending [AbstractEmbeddedServer] stop the partially started server, execute the `post` hooks
+	/// and restore the system properties before rethrowing.
 	void start();
 
 	/// Stop embedded server.
