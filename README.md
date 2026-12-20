@@ -35,7 +35,7 @@ For example, with Maven:
 <dependency>
   <groupId>com.github.mjeanroy</groupId>
   <artifactId>junit-servers-jetty-12-ee10</artifactId>
-  <version>3.5.0</version>
+  <version>3.5.2</version>
   <scope>test</scope>
 </dependency>
 ```
