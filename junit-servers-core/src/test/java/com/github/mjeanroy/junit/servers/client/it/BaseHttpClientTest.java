@@ -46,6 +46,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
@@ -156,6 +157,38 @@ public abstract class BaseHttpClientTest {
 			assertThat(rq.getEndpoint().getPath()).isEqualTo(endpoint);
 
 			assertThat(rq.getMethod()).isEqualTo(HttpMethod.GET);
+		});
+	}
+
+	@Test
+	void testGetUtf8BodyWithoutCharset() {
+		String endpoint = ENDPOINT;
+		int status = 200;
+		Collection<Pair> headers = singleton(pair(CONTENT_TYPE, APPLICATION_JSON));
+		String body = "[{\"id\": 1, \"name\": \"\u00c9lodie \u2013 caf\u00e9\"}]";
+
+		stubGetRequest(endpoint, status, headers, body);
+
+		useHttpClient((client) -> {
+			HttpResponse rsp = client.prepareGet(endpoint).execute();
+			assertThat(rsp.status()).isEqualTo(status);
+			assertThat(rsp.body()).isEqualTo(body);
+		});
+	}
+
+	@Test
+	void testGetBodyWithExplicitCharset() {
+		String endpoint = ENDPOINT;
+		int status = 200;
+		Collection<Pair> headers = singleton(pair(CONTENT_TYPE, "text/plain; charset=ISO-8859-1"));
+		String body = "\u00c9lodie caf\u00e9";
+
+		stubGetRequest(endpoint, status, headers, body.getBytes(StandardCharsets.ISO_8859_1));
+
+		useHttpClient((client) -> {
+			HttpResponse rsp = client.prepareGet(endpoint).execute();
+			assertThat(rsp.status()).isEqualTo(status);
+			assertThat(rsp.body()).isEqualTo(body);
 		});
 	}
 

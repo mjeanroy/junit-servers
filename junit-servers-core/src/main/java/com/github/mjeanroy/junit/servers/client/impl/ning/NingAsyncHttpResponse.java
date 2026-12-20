@@ -30,8 +30,10 @@ import com.github.mjeanroy.junit.servers.client.impl.AbstractHttpResponse;
 import com.github.mjeanroy.junit.servers.commons.lang.ToStringBuilder;
 import com.ning.http.client.FluentCaseInsensitiveStringsMap;
 import com.ning.http.client.Response;
+import com.ning.http.util.AsyncHttpProviderUtils;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -63,7 +65,12 @@ final class NingAsyncHttpResponse extends AbstractHttpResponse {
 
 	@Override
 	protected String readResponseBody() throws IOException {
-		return response.getResponseBody();
+		// Ning decodes the body as ISO-8859-1 when the Content-Type has no charset: use UTF-8 instead, as the
+		// other HTTP client implementations do. Note that a charset given to Ning takes precedence over the
+		// Content-Type, so the Content-Type charset, when present, must be given explicitly.
+		String contentType = response.getContentType();
+		String charset = contentType == null ? null : AsyncHttpProviderUtils.parseCharset(contentType);
+		return response.getResponseBody(charset == null ? StandardCharsets.UTF_8.name() : charset);
 	}
 
 	@Override

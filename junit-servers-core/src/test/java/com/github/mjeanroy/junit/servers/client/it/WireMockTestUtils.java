@@ -85,6 +85,17 @@ final class WireMockTestUtils {
 		stubRequest(GET, endpoint, status, headers, body);
 	}
 
+	/// Stub `GET` request, with a raw (binary) response body: unlike a string body, the response bytes are sent
+	/// as is, whatever the charset declared in the `Content-Type` header.
+	///
+	/// @param endpoint Request endpoint.
+	/// @param status Response HTTP status code.
+	/// @param headers Response headers.
+	/// @param body Response body.
+	static void stubGetRequest(String endpoint, int status, Collection<Pair> headers, byte[] body) {
+		stubFor(request(GET, urlEqualTo(endpoint)).willReturn(response(status, headers).withBody(body)));
+	}
+
 	/// Stub `HEAD` request.
 	///
 	/// @param endpoint Request endpoint.
@@ -241,6 +252,16 @@ final class WireMockTestUtils {
 		UrlPattern urlPattern = urlEqualTo(endpoint);
 		MappingBuilder request = request(method, urlPattern);
 
+		ResponseDefinitionBuilder response = response(status, headers);
+
+		if (body != null) {
+			response.withBody(body);
+		}
+
+		stubFor(request.willReturn(response));
+	}
+
+	private static ResponseDefinitionBuilder response(int status, Collection<Pair> headers) {
 		ResponseDefinitionBuilder response = aResponse().withStatus(status);
 
 		HttpHeaders httpHeaders = new HttpHeaders();
@@ -252,12 +273,6 @@ final class WireMockTestUtils {
 			httpHeaders = httpHeaders.plus(h);
 		}
 
-		response.withHeaders(httpHeaders);
-
-		if (body != null) {
-			response.withBody(body);
-		}
-
-		stubFor(request.willReturn(response));
+		return response.withHeaders(httpHeaders);
 	}
 }
