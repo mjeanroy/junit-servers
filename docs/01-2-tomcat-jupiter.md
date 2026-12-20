@@ -5,7 +5,7 @@
 The [JUnit Jupiter](https://junit.org/junit5/docs/current/user-guide/) extension is available since version `0.10.0`.
 
 Starting with version 3.0.0, you can choose the major Tomcat version:
-  - This means that the code samples below might be slightly different if you are using `junit-servers-tomcat-8`, `junit-servers-tomcat-9` or `junit-servers-tomcat-10`.
+  - This means that the code samples below might be slightly different if you are using `junit-servers-tomcat-8`, `junit-servers-tomcat-9`, `junit-servers-tomcat-10` or `junit-servers-tomcat-11`.
   - The following examples assume that you are using `junit-servers-tomcat-8`: check the commented code to adapt them.
 
 Here is a simple example using the JUnit Jupiter extension:
@@ -22,6 +22,9 @@ import com.github.mjeanroy.junit.servers.tomcat8.EmbeddedTomcat;
 
 // If you're using `junit-servers-tomcat-10`
 // import com.github.mjeanroy.junit.servers.tomcat10.EmbeddedTomcat;
+
+// If you're using `junit-servers-tomcat-11`
+// import com.github.mjeanroy.junit.servers.tomcat11.EmbeddedTomcat;
 
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -81,6 +84,10 @@ import com.github.mjeanroy.junit.servers.tomcat8.jupiter.TomcatTest;
 // import com.github.mjeanroy.junit.servers.tomcat10.EmbeddedTomcat;
 // import com.github.mjeanroy.junit.servers.tomcat10.jupiter.TomcatTest;
 
+// If you're using `junit-servers-tomcat-11`
+// import com.github.mjeanroy.junit.servers.tomcat11.EmbeddedTomcat;
+// import com.github.mjeanroy.junit.servers.tomcat11.jupiter.TomcatTest;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -136,6 +143,9 @@ import com.github.mjeanroy.junit.servers.tomcat8.EmbeddedTomcat;
 // If you're using `junit-servers-tomcat-10`
 // import com.github.mjeanroy.junit.servers.tomcat10.EmbeddedTomcat;
 
+// If you're using `junit-servers-tomcat-11`
+// import com.github.mjeanroy.junit.servers.tomcat11.EmbeddedTomcat;
+
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -190,6 +200,9 @@ import com.github.mjeanroy.junit.servers.tomcat8.EmbeddedTomcat;
 // If you're using `junit-servers-tomcat-10`
 // import com.github.mjeanroy.junit.servers.tomcat10.EmbeddedTomcat;
 
+// If you're using `junit-servers-tomcat-11`
+// import com.github.mjeanroy.junit.servers.tomcat11.EmbeddedTomcat;
+
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
@@ -227,6 +240,6 @@ class MyTest {
 }
 ```
 
-*Note: the dedicated `TomcatServerExtension` (in the `tomcat8.jupiter`, `tomcat9.jupiter` or `tomcat10.jupiter` package) can be used exactly the same way.*
+*Note: the dedicated `TomcatServerExtension` (in the `tomcat8.jupiter`, `tomcat9.jupiter`, `tomcat10.jupiter` or `tomcat11.jupiter` package) can be used exactly the same way.*
 
 *Note: available options are documented [here]({{ '/tomcat/configuration' | prepend: site.baseurl }}).*

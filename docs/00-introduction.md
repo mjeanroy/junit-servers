@@ -7,7 +7,7 @@ JUnit-Servers is an easy-to-use library that allows you to test your web applica
 
 JUnit-Servers is simple and lightweight: just add the module matching your servlet container and you are ready to go. It is also open source: if you find a bug or think some features are missing, feel free to submit an issue or, even better, open a pull request!
 
-The latest version is **3.5.2**.
+The latest version is **3.6.0**.
 
 #### Supported containers
 
@@ -24,6 +24,7 @@ Pick the module that matches your container (and your servlet API), and add it w
 | `junit-servers-tomcat-8`      | Tomcat 8.5 (`javax.servlet`)      | 8            |
 | `junit-servers-tomcat-9`      | Tomcat 9 (`javax.servlet`)        | 8            |
 | `junit-servers-tomcat-10`     | Tomcat 10.1 (`jakarta.servlet`)   | 11           |
+| `junit-servers-tomcat-11`     | Tomcat 11 (`jakarta.servlet`)     | 17           |
 
 Notes:
 - `junit-servers-jetty-12` uses the Jakarta EE 10 environment, like `junit-servers-jetty-12-ee10`.

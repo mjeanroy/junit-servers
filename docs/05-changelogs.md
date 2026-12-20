@@ -1,3 +1,13 @@
+##### 3.6.0
+
+###### Features
+
+- Add the `junit-servers-tomcat-11` module (Tomcat 11, `jakarta.servlet`, requires Java 17+).
+
+###### Dependencies
+
+- Tomcat 11: 11.0.30
+
 ##### 3.5.2
 
 ###### Fixes

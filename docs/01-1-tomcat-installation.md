@@ -12,6 +12,9 @@ Starting with version **3.0.0**, you can choose the major Tomcat version: just i
 | `junit-servers-tomcat-8`  | Tomcat 8.5 (`javax.servlet`)      | 8            |
 | `junit-servers-tomcat-9`  | Tomcat 9 (`javax.servlet`)        | 8            |
 | `junit-servers-tomcat-10` | Tomcat 10.1 (`jakarta.servlet`)   | 11           |
+| `junit-servers-tomcat-11` | Tomcat 11 (`jakarta.servlet`)     | 17           |
+
+The `junit-servers-tomcat-11` module has been available since version 3.6.0.
 
 The `junit-servers-tomcat` dependency still exists for backward compatibility and provides Tomcat 8 under the hood, but it is deprecated and will be removed in the next major release: use `junit-servers-tomcat-8` instead.
 
@@ -25,7 +28,8 @@ If you are using JUnit-Servers **< 3.0.0**, just import `junit-servers-tomcat` (
   <artifactId>junit-servers-tomcat-8</artifactId>
   <!-- <artifactId>junit-servers-tomcat-9</artifactId> -->
   <!-- <artifactId>junit-servers-tomcat-10</artifactId> -->
-  <version>3.5.2</version>
+  <!-- <artifactId>junit-servers-tomcat-11</artifactId> -->
+  <version>3.6.0</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -33,9 +37,10 @@ If you are using JUnit-Servers **< 3.0.0**, just import `junit-servers-tomcat` (
 **Gradle**
 
 ```groovy
-testImplementation 'com.github.mjeanroy:junit-servers-tomcat-8:3.5.2'
-// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-9:3.5.2'
-// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-10:3.5.2'
+testImplementation 'com.github.mjeanroy:junit-servers-tomcat-8:3.6.0'
+// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-9:3.6.0'
+// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-10:3.6.0'
+// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-11:3.6.0'
 ```
 
 Note that:
