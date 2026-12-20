@@ -38,9 +38,9 @@ import com.github.mjeanroy.junit.servers.loggers.LoggerFactory;
 import com.github.mjeanroy.junit.servers.servers.EmbeddedServer;
 
 import static com.github.mjeanroy.junit.servers.commons.core.Urls.concatenatePath;
+import static com.github.mjeanroy.junit.servers.commons.core.Urls.removePathPrefix;
 import static com.github.mjeanroy.junit.servers.commons.core.Urls.startsWithHttpScheme;
 import static com.github.mjeanroy.junit.servers.commons.lang.Preconditions.notNull;
-import static com.github.mjeanroy.junit.servers.commons.lang.Strings.removePrefix;
 
 /// Abstract skeleton of [HttpClient] interface.
 ///
@@ -148,7 +148,7 @@ public abstract class AbstractHttpClient implements HttpClient {
 				.withScheme(server.getScheme())
 				.withHost(server.getHost())
 				.withPort(server.getPort())
-				.withPath(concatenatePath(serverPath, removePrefix(endpoint, serverPath)))
+				.withPath(concatenatePath(serverPath, removePathPrefix(endpoint, serverPath)))
 				.build();
 		}
 

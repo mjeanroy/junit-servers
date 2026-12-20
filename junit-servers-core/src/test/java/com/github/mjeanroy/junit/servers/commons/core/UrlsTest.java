@@ -87,6 +87,26 @@ class UrlsTest {
 	}
 
 	@Test
+	void it_should_remove_path_prefix() {
+		assertThat(Urls.removePathPrefix("/app/users", "/app")).isEqualTo("/users");
+		assertThat(Urls.removePathPrefix("/app", "/app")).isEmpty();
+		assertThat(Urls.removePathPrefix("/app?q=1", "/app")).isEqualTo("?q=1");
+		assertThat(Urls.removePathPrefix("/app#top", "/app")).isEqualTo("#top");
+		assertThat(Urls.removePathPrefix("/app/users", "/app/")).isEqualTo("users");
+		assertThat(Urls.removePathPrefix("/users", "/")).isEqualTo("users");
+	}
+
+	@Test
+	void it_should_not_remove_partial_path_prefix() {
+		assertThat(Urls.removePathPrefix("/application/users", "/app")).isEqualTo("/application/users");
+		assertThat(Urls.removePathPrefix("/apples", "/app")).isEqualTo("/apples");
+		assertThat(Urls.removePathPrefix("/users", "/app")).isEqualTo("/users");
+		assertThat(Urls.removePathPrefix("/users", "")).isEqualTo("/users");
+		assertThat(Urls.removePathPrefix("/users", null)).isEqualTo("/users");
+		assertThat(Urls.removePathPrefix(null, "/app")).isNull();
+	}
+
+	@Test
 	void it_should_concatenate_path() {
 		assertThat(Urls.concatenatePath(null, null)).isEqualTo("/");
 		assertThat(Urls.concatenatePath("", "")).isEqualTo("/");

@@ -74,6 +74,32 @@ public final class Urls {
 		return path.charAt(0) == PATH_SEPARATOR ? path : PATH_SEPARATOR + path;
 	}
 
+	/// Remove a path prefix from a path, but only if the path starts with the whole prefix, i.e. if the
+	/// prefix is followed by a `'/'`, a query string (`'?'`), a fragment (`'#'`), or nothing.
+	///
+	/// For example, with the prefix `/app`:
+	/// - `/app/users` gives `/users`.
+	/// - `/app` gives an empty string.
+	/// - `/application/users` is returned unchanged.
+	///
+	/// @param path The path, may be `null`.
+	/// @param prefix The path prefix to remove, may be `null`.
+	/// @return The path without the prefix, or the original path if it does not start with the whole prefix.
+	public static String removePathPrefix(String path, String prefix) {
+		if (path == null || prefix == null || prefix.isEmpty() || !path.startsWith(prefix)) {
+			return path;
+		}
+
+		int prefixLength = prefix.length();
+		if (path.length() == prefixLength || prefix.charAt(prefixLength - 1) == PATH_SEPARATOR) {
+			return path.substring(prefixLength);
+		}
+
+		char next = path.charAt(prefixLength);
+		boolean isWholePrefix = next == PATH_SEPARATOR || next == '?' || next == '#';
+		return isWholePrefix ? path.substring(prefixLength) : path;
+	}
+
 	/// Concatenate two path values, ensuring that exactly one `'/'` separates both segments,
 	/// and that the result is an absolute path.
 	///
