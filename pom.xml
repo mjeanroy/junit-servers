@@ -31,7 +31,7 @@
   <artifactId>junit-servers</artifactId>
   <packaging>pom</packaging>
   <name>junit-servers</name>
-  <version>3.5.1-SNAPSHOT</version>
+  <version>3.5.1</version>
   <url>https://github.com/mjeanroy/junit-servers</url>
   <description>Add Embedded Server to your junit tests case.</description>
 
@@ -47,7 +47,7 @@
     <connection>scm:git:https://github.com/mjeanroy/junit-servers.git</connection>
     <developerConnection>scm:git:https://github.com/mjeanroy/junit-servers.git</developerConnection>
     <url>https://github.com/mjeanroy/junit-servers</url>
-    <tag>HEAD</tag>
+    <tag>junit-servers-3.5.1</tag>
   </scm>
 
   <developers>
