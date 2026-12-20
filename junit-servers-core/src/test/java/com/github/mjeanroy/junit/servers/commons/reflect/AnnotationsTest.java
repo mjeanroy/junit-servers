@@ -108,6 +108,35 @@ class AnnotationsTest {
 		assertThat(annotations.get(1).annotationType()).isEqualTo(TestAnnotation.class);
 	}
 
+	@Test
+	void it_should_find_annotations_on_field_with_self_annotated_annotation() {
+		Field field = field("field4");
+		assertThat(Annotations.findAnnotation(field, TestAnnotation.class)).isNull();
+		assertThat(Annotations.findAnnotations(field))
+			.extracting(Annotation::annotationType)
+			.containsExactly(TestSelfAnnotatedAnnotation.class);
+	}
+
+	@Test
+	void it_should_find_annotation_through_cyclic_meta_annotations() {
+		Field field = field("field5");
+
+		TestAnnotation annotation = Annotations.findAnnotation(field, TestAnnotation.class);
+		assertThat(annotation).isNotNull();
+		assertThat(annotation.value()).isEqualTo(7);
+
+		assertThat(Annotations.findAnnotations(field))
+			.extracting(Annotation::annotationType)
+			.containsExactlyInAnyOrder(TestCyclicAnnotationA.class, TestCyclicAnnotationB.class, TestAnnotation.class);
+	}
+
+	@Test
+	void it_should_find_annotation_on_class_through_cyclic_meta_annotations() {
+		TestAnnotation annotation = Annotations.findAnnotation(TestClassWithCyclicMetaAnnotation.class, TestAnnotation.class);
+		assertThat(annotation).isNotNull();
+		assertThat(annotation.value()).isEqualTo(7);
+	}
+
 	private static Field field(String name) {
 		try {
 			return TestClass.class.getDeclaredField(name);
@@ -142,6 +171,32 @@ class AnnotationsTest {
 	private @interface TestMetaAnnotation {
 	}
 
+	/// An annotation annotated with itself.
+	@Retention(RetentionPolicy.RUNTIME)
+	@Target({ElementType.TYPE, ElementType.FIELD})
+	@TestSelfAnnotatedAnnotation
+	private @interface TestSelfAnnotatedAnnotation {
+	}
+
+	/// Annotation annotated with [TestCyclicAnnotationB], itself annotated with this annotation.
+	@Retention(RetentionPolicy.RUNTIME)
+	@Target({ElementType.TYPE, ElementType.FIELD})
+	@TestCyclicAnnotationB
+	@TestAnnotation(7)
+	private @interface TestCyclicAnnotationA {
+	}
+
+	/// Annotation annotated with [TestCyclicAnnotationA], itself annotated with this annotation.
+	@Retention(RetentionPolicy.RUNTIME)
+	@Target({ElementType.TYPE, ElementType.FIELD})
+	@TestCyclicAnnotationA
+	private @interface TestCyclicAnnotationB {
+	}
+
+	@TestCyclicAnnotationB
+	private static class TestClassWithCyclicMetaAnnotation {
+	}
+
 	@TestAnnotation(1)
 	private static class TestClassWithAnnotation {
 	}
@@ -169,6 +224,12 @@ class AnnotationsTest {
 
 		@TestMetaAnnotation
 		private static int field3;
+
+		@TestSelfAnnotatedAnnotation
+		private static int field4;
+
+		@TestCyclicAnnotationB
+		private static int field5;
 
 		@TestAnnotation(6)
 		private static int method1() {

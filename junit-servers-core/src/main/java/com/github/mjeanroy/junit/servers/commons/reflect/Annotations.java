@@ -30,6 +30,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
@@ -81,7 +82,7 @@ public final class Annotations {
 	/// @param field The field.
 	/// @return All found annotations.
 	public static Collection<Annotation> findAnnotations(Field field) {
-		return findAnnotationOn(field);
+		return findAnnotationOn(field, new HashSet<>());
 	}
 
 	/// Find expected annotation on class, or a class in the hierarchy: the annotation is searched on the class
@@ -93,7 +94,7 @@ public final class Annotations {
 	/// @param <T> Type of annotation.
 	/// @return Annotation if found, `null` otherwise.
 	public static <T extends Annotation> T findAnnotation(Class<?> klass, Class<T> annotationClass) {
-		Collection<T> annotations = findAnnotationOn(klass, annotationClass);
+		Collection<T> annotations = findAnnotationOn(klass, annotationClass, new HashSet<>());
 		return annotations.isEmpty() ? null : annotations.iterator().next();
 	}
 
@@ -104,30 +105,22 @@ public final class Annotations {
 	/// @param <T> Type of annotation.
 	/// @return Annotation if found, `null` otherwise.
 	public static <T extends Annotation> T findAnnotation(Field field, Class<T> annotationClass) {
-		Collection<T> annotations = findAnnotationOn(field, annotationClass);
+		Collection<T> annotations = findAnnotationOn(field, annotationClass, new HashSet<>());
 		return annotations.isEmpty() ? null : annotations.iterator().next();
-	}
-
-	/// Find all expected annotations on class, or a class in the hierarchy.
-	///
-	/// @param klass Class.
-	/// @param annotationClass Annotation class to look for.
-	/// @param <T> Type of annotation.
-	/// @return Found annotations, empty if none is found.
-	private static <T extends Annotation> Collection<T> findAnnotations(Class<?> klass, Class<T> annotationClass) {
-		return findAnnotationOn(klass, annotationClass);
 	}
 
 	/// Find all expected annotations on given element.
 	///
 	/// @param element Annotated element.
 	/// @param annotationClass Annotation class to look for.
+	/// @param visited The elements already scanned, used to stop on cycles (for example, an annotation
+	///                annotated with itself): an element is scanned at most once.
 	/// @param <T> Type of annotation.
 	/// @return Found annotations, empty if none is found.
-	private static <T extends Annotation> Collection<T> findAnnotationOn(AnnotatedElement element, Class<T> annotationClass) {
+	private static <T extends Annotation> Collection<T> findAnnotationOn(AnnotatedElement element, Class<T> annotationClass, Set<AnnotatedElement> visited) {
 		final List<T> results = new ArrayList<>();
 
-		if (element == null) {
+		if (element == null || !visited.add(element)) {
 			return emptyList();
 		}
 
@@ -140,9 +133,9 @@ public final class Annotations {
 		for (Annotation candidate : element.getAnnotations()) {
 			Class<? extends Annotation> candidateAnnotationType = candidate.annotationType();
 			if (shouldScan(candidateAnnotationType)) {
-				T result = findAnnotation(candidateAnnotationType, annotationClass);
-				if (result != null) {
-					results.add(result);
+				Collection<T> subResults = findAnnotationOn(candidateAnnotationType, annotationClass, visited);
+				if (!subResults.isEmpty()) {
+					results.add(subResults.iterator().next());
 				}
 			}
 		}
@@ -153,7 +146,7 @@ public final class Annotations {
 			// Look on interfaces.
 			for (Class<?> intf : klass.getInterfaces()) {
 				if (shouldScan(intf)) {
-					final Collection<T> subResults = findAnnotationOn(intf, annotationClass);
+					final Collection<T> subResults = findAnnotationOn(intf, annotationClass, visited);
 					if (!subResults.isEmpty()) {
 						results.addAll(subResults);
 					}
@@ -163,7 +156,7 @@ public final class Annotations {
 			// Go up in the class hierarchy.
 			Class<?> superClass = klass.getSuperclass();
 			if (shouldScan(superClass)) {
-				final Collection<T> subResults = findAnnotations(superClass, annotationClass);
+				final Collection<T> subResults = findAnnotationOn(superClass, annotationClass, visited);
 				if (!subResults.isEmpty()) {
 					results.addAll(subResults);
 				}
@@ -172,7 +165,7 @@ public final class Annotations {
 			// Search in outer class.
 			Class<?> declaringClass = klass.getDeclaringClass();
 			if (shouldScan(declaringClass)) {
-				final Collection<T> subResults = findAnnotations(declaringClass, annotationClass);
+				final Collection<T> subResults = findAnnotationOn(declaringClass, annotationClass, visited);
 				if (!subResults.isEmpty()) {
 					results.addAll(subResults);
 				}
@@ -185,9 +178,11 @@ public final class Annotations {
 	/// Find **all** annotations on given element.
 	///
 	/// @param element Annotated element.
+	/// @param visited The elements already scanned, used to stop on cycles (for example, an annotation
+	///                annotated with itself): an element is scanned at most once.
 	/// @return Found annotations, empty if none is found.
-	private static Collection<Annotation> findAnnotationOn(AnnotatedElement element) {
-		if (element == null) {
+	private static Collection<Annotation> findAnnotationOn(AnnotatedElement element, Set<AnnotatedElement> visited) {
+		if (element == null || !visited.add(element)) {
 			return emptySet();
 		}
 
@@ -199,7 +194,7 @@ public final class Annotations {
 		for (Annotation candidate : elementAnnotations) {
 			Class<? extends Annotation> candidateAnnotationType = candidate.annotationType();
 			if (shouldScan(candidateAnnotationType)) {
-				results.addAll(findAnnotationOn(candidateAnnotationType));
+				results.addAll(findAnnotationOn(candidateAnnotationType, visited));
 			}
 		}
 
@@ -209,20 +204,20 @@ public final class Annotations {
 			// Look on interfaces.
 			for (Class<?> intf : klass.getInterfaces()) {
 				if (shouldScan(intf)) {
-					results.addAll(findAnnotationOn(intf));
+					results.addAll(findAnnotationOn(intf, visited));
 				}
 			}
 
 			// Go up in the class hierarchy.
 			Class<?> superClass = klass.getSuperclass();
 			if (shouldScan(superClass)) {
-				results.addAll(findAnnotationOn(superClass));
+				results.addAll(findAnnotationOn(superClass, visited));
 			}
 
 			// Search in outer class.
 			Class<?> declaringClass = klass.getDeclaringClass();
 			if (shouldScan(declaringClass)) {
-				results.addAll(findAnnotationOn(declaringClass));
+				results.addAll(findAnnotationOn(declaringClass, visited));
 			}
 		}
 
