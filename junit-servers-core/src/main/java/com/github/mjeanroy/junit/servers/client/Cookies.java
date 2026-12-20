@@ -177,7 +177,8 @@ public final class Cookies {
 			maxAge = 0L;
 		}
 		else if (maxAge == null) {
-			maxAge = expires - System.currentTimeMillis();
+			// Expires is a timestamp in milliseconds, but max-age is in seconds.
+			maxAge = (expires - System.currentTimeMillis()) / 1000;
 		}
 
 		return Cookies.cookie(name, value, domain, path, expires, maxAge, secure, httpOnly);

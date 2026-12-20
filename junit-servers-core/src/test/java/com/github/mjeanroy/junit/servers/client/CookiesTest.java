@@ -26,6 +26,11 @@ package com.github.mjeanroy.junit.servers.client;
 
 import org.junit.jupiter.api.Test;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Locale;
+import java.util.TimeZone;
+
 import static java.util.Arrays.asList;
 import static java.util.Collections.singleton;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -192,6 +197,19 @@ class CookiesTest {
 		assertThat(cookie.isHttpOnly()).isTrue();
 		assertThat(cookie.getExpires()).isEqualTo(1610576581000L);
 		assertThat(cookie.getMaxAge()).isEqualTo(3600);
+	}
+
+	@Test
+	void it_should_compute_max_age_in_seconds_from_expires_date() {
+		SimpleDateFormat df = new SimpleDateFormat("EEE, d MMM yyyy HH:mm:ss Z", Locale.ENGLISH);
+		df.setTimeZone(TimeZone.getTimeZone("GMT"));
+
+		// One hour from now.
+		String expires = df.format(new Date(System.currentTimeMillis() + 3600 * 1000L));
+		Cookie cookie = Cookies.read("name=value; Expires=" + expires);
+
+		// Allow a few seconds for the date precision and the test duration.
+		assertThat(cookie.getMaxAge()).isBetween(3590L, 3600L);
 	}
 
 	@Test
