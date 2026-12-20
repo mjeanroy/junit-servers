@@ -74,7 +74,7 @@ class OkHttpRequest extends AbstractHttpRequest {
 			.addPathSegments(endpoint.getPath().substring(1));
 
 		// Append all query parameters.
-		for (HttpParameter queryParam : queryParams.values()) {
+		for (HttpParameter queryParam : queryParams) {
 			httpUrlBuilder.addEncodedQueryParameter(queryParam.getEncodedName(), queryParam.getEncodedValue());
 		}
 

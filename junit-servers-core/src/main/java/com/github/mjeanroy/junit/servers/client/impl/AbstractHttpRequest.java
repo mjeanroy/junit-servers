@@ -76,9 +76,9 @@ public abstract class AbstractHttpRequest implements HttpRequest {
 	/// The request method.
 	private final HttpMethod method;
 
-	/// Request query parameters (indexed by name).
+	/// Request query parameters, in insertion order (several parameters may have the same name).
 	/// Query parameters are the parameters following `?` character in the URL.
-	protected final Map<String, HttpParameter> queryParams;
+	protected final List<HttpParameter> queryParams;
 
 	/// The request body.
 	protected HttpRequestBody body;
@@ -98,7 +98,7 @@ public abstract class AbstractHttpRequest implements HttpRequest {
 		this.endpoint = notNull(endpoint, "endpoint");
 		this.method = notNull(method, "method");
 
-		this.queryParams = new LinkedHashMap<>();
+		this.queryParams = new ArrayList<>();
 		this.headers = new LinkedHashMap<>();
 		this.cookies = new ArrayList<>(10);
 	}
@@ -209,17 +209,46 @@ public abstract class AbstractHttpRequest implements HttpRequest {
 		notNull(parameter, "parameter");
 
 		// Add first parameter.
-		queryParams.put(parameter.getName(), parameter);
+		replaceQueryParam(parameter);
 
 		// Add other parameters if available
 		if (parameters != null) {
 			for (HttpParameter p : parameters) {
 				notNull(p, "parameter");
-				queryParams.put(p.getName(), p);
+				replaceQueryParam(p);
 			}
 		}
 
 		return this;
+	}
+
+	@Override
+	public HttpRequest appendQueryParam(String name, String value) {
+		queryParams.add(param(name, value));
+		return this;
+	}
+
+	/// Add query parameter, replacing all the parameters with the same name: the new parameter takes the
+	/// position of the first replaced one (or is added at the end if there is none).
+	///
+	/// @param parameter The parameter.
+	private void replaceQueryParam(HttpParameter parameter) {
+		int position = -1;
+
+		// Iterate backwards, so that removing an element does not shift the next indexes to check.
+		for (int i = queryParams.size() - 1; i >= 0; i--) {
+			if (queryParams.get(i).getName().equals(parameter.getName())) {
+				queryParams.remove(i);
+				position = i;
+			}
+		}
+
+		if (position < 0) {
+			queryParams.add(parameter);
+		}
+		else {
+			queryParams.add(position, parameter);
+		}
 	}
 
 	@Override

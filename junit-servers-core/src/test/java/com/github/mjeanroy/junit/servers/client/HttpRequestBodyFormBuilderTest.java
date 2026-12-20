@@ -79,6 +79,34 @@ class HttpRequestBodyFormBuilderTest {
 	}
 
 	@Test
+	void it_should_append_parameters_with_same_name() {
+		HttpRequestBody bodyForm = new HttpRequestBodyFormBuilder().append("tag", "a").append("tag", "b").build();
+		assertThat(((HttpRequestBodyForm) bodyForm).getParameters())
+			.extracting("name", "value")
+			.containsExactly(
+				tuple("tag", "a"),
+				tuple("tag", "b")
+			);
+	}
+
+	@Test
+	void it_should_replace_all_appended_parameters_with_same_name_in_place() {
+		HttpRequestBody bodyForm = new HttpRequestBodyFormBuilder()
+			.append("tag", "a")
+			.add("id", "1")
+			.append("tag", "b")
+			.add("tag", "c")
+			.build();
+
+		assertThat(((HttpRequestBodyForm) bodyForm).getParameters())
+			.extracting("name", "value")
+			.containsExactly(
+				tuple("tag", "c"),
+				tuple("id", "1")
+			);
+	}
+
+	@Test
 	void it_should_implement_equals_and_hash_code() {
 		EqualsVerifier.forClass(HttpRequestBodyFormBuilder.class).verify();
 	}
@@ -91,16 +119,16 @@ class HttpRequestBodyFormBuilderTest {
 
 		assertThat(builder).hasToString(
 			"HttpRequestBodyFormBuilder{" +
-				"parameters: {" +
-					"id: HttpParameter{" +
+				"parameters: [" +
+					"HttpParameter{" +
 						"name: \"id\", " +
 						"value: \"1\"" +
 					"}, " +
-					"name: HttpParameter{" +
+					"HttpParameter{" +
 						"name: \"name\", " +
 						"value: \"John Doe\"" +
 					"}" +
-				"}" +
+				"]" +
 			"}"
 		);
 	}

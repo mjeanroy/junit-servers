@@ -51,6 +51,9 @@ public interface HttpRequest {
 
 	/// Add header: if a header with the same name has already been added, it is replaced.
 	///
+	/// To send several values for the same header, use a header with several values, for example
+	/// `HttpHeader.of("Accept", asList("application/json", "text/plain"))`.
+	///
 	/// @param header The header.
 	/// @return Http request that can be used for chaining.
 	/// @throws NullPointerException If `header` is `null`.
@@ -67,6 +70,28 @@ public interface HttpRequest {
 	/// @throws NullPointerException If `name` is `null`.
 	/// @throws IllegalArgumentException If `name` is empty or blank.
 	HttpRequest addQueryParam(String name, String value);
+
+	/// Append query parameter: a query parameter is a parameter that will
+	/// follow the `?` character in the request URL ([RFC 3986](https://tools.ietf.org/html/rfc3986#section-3.4)).
+	///
+	/// Unlike [#addQueryParam(String, String)], parameters with the same name that have already been added are
+	/// kept, so this method can be used to send several values for the same parameter, for example:
+	///
+	/// ```
+	/// request.appendQueryParam("tag", "a").appendQueryParam("tag", "b"); // ?tag=a&tag=b
+	/// ```
+	///
+	/// The default implementation throws [UnsupportedOperationException]: it is implemented by all the
+	/// HTTP requests created by junit-servers.
+	///
+	/// @param name Parameter name.
+	/// @param value Parameter value.
+	/// @return Http request that can be used for chaining.
+	/// @throws NullPointerException If `name` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
+	default HttpRequest appendQueryParam(String name, String value) {
+		throw new UnsupportedOperationException("appendQueryParam is not supported by " + getClass().getName());
+	}
 
 	/// Add collection of query parameters: a query parameter is a parameter that will
 	/// follow the `?` character in the request URL ([RFC 3986](https://tools.ietf.org/html/rfc3986#section-3.4)).

@@ -28,7 +28,6 @@ import com.github.mjeanroy.junit.servers.commons.lang.ToStringBuilder;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -40,12 +39,12 @@ import static java.util.Collections.singleton;
 /// A builder for [HttpRequestBodyForm].
 public final class HttpRequestBodyFormBuilder {
 
-	/// Request body parameters.
-	private final Map<String, HttpParameter> parameters;
+	/// Request body parameters, in insertion order (several parameters may have the same name).
+	private final List<HttpParameter> parameters;
 
 	/// Create builder without any parameters.
 	HttpRequestBodyFormBuilder() {
-		this.parameters = new LinkedHashMap<>();
+		this.parameters = new ArrayList<>();
 	}
 
 	/// Add parameter: if a parameter with the same name has already been added, it is replaced.
@@ -71,6 +70,20 @@ public final class HttpRequestBodyFormBuilder {
 		return add(
 			HttpParameter.of(name, value)
 		);
+	}
+
+	/// Append parameter: unlike [#add(String, String)], parameters with the same name that have already
+	/// been added are kept, so this method can be used to send several values for the same parameter
+	/// (for example, a group of checkboxes).
+	///
+	/// @param name Parameter name.
+	/// @param value Parameter value.
+	/// @return The builder.
+	/// @throws NullPointerException If `name` is `null`.
+	/// @throws IllegalArgumentException If `name` is empty or blank.
+	public HttpRequestBodyFormBuilder append(String name, String value) {
+		this.parameters.add(HttpParameter.of(name, value));
+		return this;
 	}
 
 	/// Add all parameters: parameters with the same name as an already added parameter will replace it.
@@ -109,17 +122,40 @@ public final class HttpRequestBodyFormBuilder {
 		doesNotContainNull(parameters, "parameters");
 
 		for (HttpParameter parameter : parameters) {
-			this.parameters.put(parameter.getName(), parameter);
+			replace(parameter);
 		}
 
 		return this;
+	}
+
+	/// Add parameter, replacing all the parameters with the same name: the new parameter takes the
+	/// position of the first replaced one (or is added at the end if there is none).
+	///
+	/// @param parameter The parameter.
+	private void replace(HttpParameter parameter) {
+		int position = -1;
+
+		// Iterate backwards, so that removing an element does not shift the next indexes to check.
+		for (int i = parameters.size() - 1; i >= 0; i--) {
+			if (parameters.get(i).getName().equals(parameter.getName())) {
+				parameters.remove(i);
+				position = i;
+			}
+		}
+
+		if (position < 0) {
+			parameters.add(parameter);
+		}
+		else {
+			parameters.add(position, parameter);
+		}
 	}
 
 	/// Build request body.
 	///
 	/// @return The request body.
 	public HttpRequestBody build() {
-		return new HttpRequestBodyForm(parameters.values());
+		return new HttpRequestBodyForm(parameters);
 	}
 
 	@Override

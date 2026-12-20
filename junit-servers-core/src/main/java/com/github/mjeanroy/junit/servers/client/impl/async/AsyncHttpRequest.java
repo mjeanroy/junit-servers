@@ -104,7 +104,7 @@ class AsyncHttpRequest extends AbstractHttpRequest {
 	/// @param builder The pending HTTP request.
 	/// @see RequestBuilder#addQueryParam(String, String)
 	private void handleQueryParameters(RequestBuilder builder) {
-		for (HttpParameter p : queryParams.values()) {
+		for (HttpParameter p : queryParams) {
 			builder.addQueryParam(p.getEncodedName(), p.getEncodedValue());
 		}
 	}

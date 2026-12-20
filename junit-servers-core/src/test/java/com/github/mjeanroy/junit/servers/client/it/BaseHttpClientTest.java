@@ -58,6 +58,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 import static com.github.mjeanroy.junit.servers.client.HttpParameter.param;
+import static com.github.mjeanroy.junit.servers.client.HttpRequestBodies.formBuilder;
 import static com.github.mjeanroy.junit.servers.client.HttpRequestBodies.formUrlEncodedBody;
 import static com.github.mjeanroy.junit.servers.client.HttpRequestBodies.jsonBody;
 import static com.github.mjeanroy.junit.servers.client.HttpRequestBodies.multipartBuilder;
@@ -924,6 +925,25 @@ public abstract class BaseHttpClientTest {
 		);
 	}
 
+	@Test
+	void testRequest_append_query_params_with_same_name() {
+		String expectedUrl = ENDPOINT + "?tag=a&tag=b";
+		testQueryParams(expectedUrl, rq ->
+			rq.appendQueryParam("tag", "a").appendQueryParam("tag", "b")
+		);
+	}
+
+	@Test
+	void testRequest_add_query_param_replaces_appended_values() {
+		String expectedUrl = ENDPOINT + "?tag=c&page=1";
+		testQueryParams(expectedUrl, rq ->
+			rq.appendQueryParam("tag", "a")
+				.appendQueryParam("page", "1")
+				.appendQueryParam("tag", "b")
+				.addQueryParam("tag", "c")
+		);
+	}
+
 	private void testQueryParams(String expectedUrl, Function<HttpRequest> func) {
 		// GIVEN
 		int rspStatus = 200;
@@ -1048,6 +1068,14 @@ public abstract class BaseHttpClientTest {
 		HttpRequestBody body = formUrlEncodedBody(p1, p2);
 
 		testRequestBody(expectedBody, rq ->
+			rq.setBody(body)
+		);
+	}
+
+	@Test
+	void testRequest_append_form_params_with_same_name() {
+		HttpRequestBody body = formBuilder().append("tag", "a").append("tag", "b").build();
+		testRequestBody("tag=a&tag=b", rq ->
 			rq.setBody(body)
 		);
 	}

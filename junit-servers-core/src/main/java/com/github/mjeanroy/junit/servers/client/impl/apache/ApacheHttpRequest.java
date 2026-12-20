@@ -130,7 +130,7 @@ class ApacheHttpRequest extends AbstractHttpRequest {
 	private URI createRequestURI() throws URISyntaxException {
 		URI uri = getEndpoint().toURI();
 		URIBuilder builder = new URIBuilder(uri).setCharset(StandardCharsets.UTF_8);
-		for (HttpParameter parameter : queryParams.values()) {
+		for (HttpParameter parameter : queryParams) {
 			builder.addParameter(parameter.getName(), parameter.getValue());
 		}
 
