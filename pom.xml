@@ -98,7 +98,7 @@
     <jetty12.version>12.1.16</jetty12.version>
 
     <tomcat8.version>8.5.100</tomcat8.version>
-    <tomcat9.version>9.0.115</tomcat9.version>
+    <tomcat9.version>9.0.125</tomcat9.version>
     <tomcat10.version>10.1.63</tomcat10.version>
 
     <junit.version>4.13.2</junit.version>
