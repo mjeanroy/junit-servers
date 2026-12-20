@@ -1,0 +1,33 @@
+// Syntax highlighting in dark mode (GitHub dark palette), overriding _github.scss.
+
+[data-bs-theme=dark] .highlight {
+  .hll { background-color: #3a3a1a; }
+
+  .c, .cm, .c1, .cs, .cp { color: #8b949e; }
+  .err { color: #ffa198; background-color: transparent; }
+
+  .k, .kc, .kd, .kn, .kp, .kr, .ow { color: #ff7b72; }
+  .o, .p { color: #e6edf3; }
+  .kt { color: #ff7b72; }
+
+  .gd { color: #ffdcd7; background-color: #67060c; }
+  .gi { color: #aff5b4; background-color: #033a16; }
+  .ge, .gs { color: inherit; }
+  .gr, .gt { color: #ffa198; }
+  .gh, .gu, .go, .gp { color: #8b949e; }
+
+  .m, .mf, .mh, .mi, .mo, .il { color: #79c0ff; }
+  .s, .sb, .sc, .sd, .s2, .se, .sh, .si, .sx, .s1 { color: #a5d6ff; }
+  .sr { color: #7ee787; }
+  .ss { color: #a5d6ff; }
+
+  .na, .no, .nb, .nv, .vc, .vg, .vi { color: #79c0ff; }
+  .nc { color: #ffa657; }
+  .nd { color: #d2a8ff; }
+  .ni { color: #ffa657; }
+  .ne, .nf, .nl { color: #d2a8ff; }
+  .nn { color: #e6edf3; }
+  .nt { color: #7ee787; }
+  .bp { color: #8b949e; }
+  .w { color: #6e7681; }
+}
