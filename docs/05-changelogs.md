@@ -1,3 +1,9 @@
+##### 3.5.2
+
+###### Fixes
+
+- Fix the Java module name of the `junit-servers-jetty-12-ee11` module: it is now `com.github.mjeanroy.junit.servers.jetty12ee11` (it was `com.github.mjeanroy.junit.servers.jetty12ee10`, the same name as the `junit-servers-jetty-12-ee10` module).
+
 ##### 3.5.1
 
 ###### Features

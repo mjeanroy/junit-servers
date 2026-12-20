@@ -25,7 +25,7 @@ If you are using JUnit-Servers **< 3.0.0**, just import `junit-servers-tomcat` (
   <artifactId>junit-servers-tomcat-8</artifactId>
   <!-- <artifactId>junit-servers-tomcat-9</artifactId> -->
   <!-- <artifactId>junit-servers-tomcat-10</artifactId> -->
-  <version>3.5.1</version>
+  <version>3.5.2</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -33,9 +33,9 @@ If you are using JUnit-Servers **< 3.0.0**, just import `junit-servers-tomcat` (
 **Gradle**
 
 ```groovy
-testImplementation 'com.github.mjeanroy:junit-servers-tomcat-8:3.5.1'
-// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-9:3.5.1'
-// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-10:3.5.1'
+testImplementation 'com.github.mjeanroy:junit-servers-tomcat-8:3.5.2'
+// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-9:3.5.2'
+// testImplementation 'com.github.mjeanroy:junit-servers-tomcat-10:3.5.2'
 ```
 
 Note that:

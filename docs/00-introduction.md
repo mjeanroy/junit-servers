@@ -7,7 +7,7 @@ JUnit-Servers is an easy-to-use library that allows you to test your web applica
 
 JUnit-Servers is simple and lightweight: just add the module matching your servlet container and you are ready to go. It is also open source: if you find a bug or think some features are missing, feel free to submit an issue or, even better, open a pull request!
 
-The latest version is **3.5.1**.
+The latest version is **3.5.2**.
 
 #### Supported containers
 

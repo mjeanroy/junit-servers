@@ -32,7 +32,7 @@ If you are using JUnit-Servers **< 3.0.0**, just import `junit-servers-jetty` (i
   <!-- <artifactId>junit-servers-jetty-11</artifactId> -->
   <!-- <artifactId>junit-servers-jetty-12-ee10</artifactId> -->
   <!-- <artifactId>junit-servers-jetty-12-ee11</artifactId> -->
-  <version>3.5.1</version>
+  <version>3.5.2</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -40,11 +40,11 @@ If you are using JUnit-Servers **< 3.0.0**, just import `junit-servers-jetty` (i
 **Gradle**
 
 ```groovy
-testImplementation 'com.github.mjeanroy:junit-servers-jetty-9:3.5.1'
-// testImplementation 'com.github.mjeanroy:junit-servers-jetty-10:3.5.1'
-// testImplementation 'com.github.mjeanroy:junit-servers-jetty-11:3.5.1'
-// testImplementation 'com.github.mjeanroy:junit-servers-jetty-12-ee10:3.5.1'
-// testImplementation 'com.github.mjeanroy:junit-servers-jetty-12-ee11:3.5.1'
+testImplementation 'com.github.mjeanroy:junit-servers-jetty-9:3.5.2'
+// testImplementation 'com.github.mjeanroy:junit-servers-jetty-10:3.5.2'
+// testImplementation 'com.github.mjeanroy:junit-servers-jetty-11:3.5.2'
+// testImplementation 'com.github.mjeanroy:junit-servers-jetty-12-ee10:3.5.2'
+// testImplementation 'com.github.mjeanroy:junit-servers-jetty-12-ee11:3.5.2'
 ```
 
 Note that:
